@@ -1,0 +1,14 @@
+{
+  "teacher": "Maria Farias",
+  "maxSlides": 20,
+  "maxImages": 8,
+  "language": {"es": ["A1", "A2", "B1"], "en": ["B2", "C1", "C2"]},
+  "images": {
+    "provider": "openai",
+    "fallback": "openverse",
+    "model": "gpt-image-2",
+    "style": "colorful school-textbook illustration, simple shapes, friendly, not photorealistic, white background"
+  },
+  "animations": {"maxSequencesPerSlide": 1, "transition": "fade", "sectionTransition": "morph"},
+  "answers": "end"
+}

@@ -1,0 +1,16 @@
+# entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# contenido de media (solo se versionan los .gitkeep)
+media/**/*
+!media/**/
+!media/**/.gitkeep
+
+# temporales de Office
+~$*
+*.tmp.pptx
+*.tmp.pdf

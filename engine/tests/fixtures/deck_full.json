@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "FULL",
+  "source": {"file": "media/input/A2/past_simple.pptx", "kind": "pptx"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Past simple", "class": 3, "module": "Módulo 1", "level": "A2", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover"},
+    {"layout": "section", "title": "Past simple", "subtitle": "Acciones terminadas"},
+    {"layout": "text", "title": "What is the past simple?", "bullets": ["Usamos el pasado simple para acciones terminadas.", "Example: I walked home yesterday."], "image": {"prompt": "a calendar showing yesterday"}},
+    {"layout": "vocab", "title": "Vocabulary", "items": [
+      {"word": "yesterday", "hint": "ayer", "image": {"prompt": "a calendar showing yesterday"}},
+      {"word": "walked", "hint": "caminé", "image": {"search": "person walking"}},
+      {"word": "played", "hint": "jugué"}
+    ]},
+    {"layout": "grammar", "title": "¿Cuándo se usa?", "rule": "Para acciones terminadas en el pasado.", "formula": ["Sujeto", "verbo + ed", "complemento"], "notes": ["Verbos regulares: añade -ed."]},
+    {"layout": "table", "title": "Verbos regulares", "header": ["Base", "Past"], "rows": [["walk", "walked"], ["play", "played"]]},
+    {"layout": "examples", "title": "Examples", "items": [{"en": "I walked home.", "es": "Caminé a casa."}, {"en": "She played tennis.", "es": "Ella jugó tenis."}]},
+    {"layout": "exercise", "kind": "gap", "id": "ex1", "title": "Complete", "instructions": "Escribe el verbo en pasado.", "items": [{"q": "I ___ (play) tennis.", "a": "played"}, {"q": "She ___ (walk) home.", "a": "walked"}]},
+    {"layout": "exercise", "kind": "choice", "id": "ex2", "title": "Choose", "items": [{"q": "He ___ the door.", "options": ["open", "opened", "opens"], "a": 1}]},
+    {"layout": "exercise", "kind": "match", "id": "ex3", "title": "Match", "pairs": [{"left": "walk", "right": "walked"}, {"left": "play", "right": "played"}]},
+    {"layout": "exercise", "kind": "order", "id": "ex4", "title": "Order the words", "items": [{"words": ["I", "walked", "home"]}]},
+    {"layout": "exercise", "kind": "translate", "id": "ex5", "title": "Translate", "items": [{"q": "Caminé a casa.", "a": "I walked home."}]},
+    {"layout": "exercise", "kind": "truefalse", "id": "ex6", "title": "True or false", "items": [{"q": "Walked is a past form.", "a": true}]},
+    {"layout": "exercise", "kind": "speak", "id": "ex7", "title": "Speak", "prompts": ["What did you do yesterday?"]},
+    {"layout": "quiz", "id": "q1", "question": "Which one is past?", "options": ["walk", "walked"], "a": 1, "emoji": "🎯"},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "ex5", "ex6", "q1"]},
+    {"layout": "credits", "items": ["Foto: Autor, CC BY 4.0, Openverse"]},
+    {"layout": "closing", "title": "Great job!", "text": "See you next class."}
+  ],
+  "keyTerms": ["yesterday", "walked", "played"]
+}

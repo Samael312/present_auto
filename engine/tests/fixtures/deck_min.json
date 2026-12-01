@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "MIN",
+  "source": null,
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Past simple", "class": 3, "level": "A2"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover"},
+    {"layout": "text", "title": "What is the past simple?", "bullets": ["We use it for finished actions.", "Example: I walked home."]},
+    {"layout": "closing", "title": "Great job!", "text": "See you next class."}
+  ],
+  "keyTerms": ["walked"]
+}

@@ -1,0 +1,38 @@
+"""Las skills de Claude Code existen, tienen frontmatter y cubren el esquema real."""
+import re
+from pathlib import Path
+
+import pytest
+
+from engine.schema import EXERCISE_KINDS, LAYOUT_RULES
+
+SKILLS = Path(__file__).resolve().parents[2] / ".claude" / "skills"
+NAMES = ("deck-base", "deck-router", "deck-improve", "deck-edit", "analyze-reference")
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_skill_has_frontmatter(name):
+    text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    assert m, f"{name}: falta el frontmatter"
+    assert re.search(rf"^name: {re.escape(name)}$", m.group(1), re.M)
+    assert re.search(r"^description: \S", m.group(1), re.M)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_skill_never_commits(name):
+    text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+    assert "git commit" not in text and "git add" not in text
+
+
+def test_base_files_exist():
+    for f in ("brand.md", "layouts.md", "references.md"):
+        assert (SKILLS / "deck-base" / f).is_file()
+
+
+def test_layouts_doc_covers_schema():
+    text = (SKILLS / "deck-base" / "layouts.md").read_text(encoding="utf-8")
+    for layout in LAYOUT_RULES:
+        assert f"`{layout}`" in text, f"layouts.md no menciona el layout {layout}"
+    for kind in EXERCISE_KINDS:
+        assert f"`{kind}`" in text, f"layouts.md no menciona el ejercicio {kind}"
