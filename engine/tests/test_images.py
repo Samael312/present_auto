@@ -219,3 +219,39 @@ def test_build_images_none_no_key_no_network(tmp_root, cfg, monkeypatch, capsys)
     assert "sin imagen para 'a cat'" in capsys.readouterr().err
     prs = Presentation(str(out))
     assert not [sh for sh in prs.slides[0].shapes if sh.shape_type == 13]
+
+
+class SlowOpenAI:
+    """Cuenta cuántas generaciones van a la vez."""
+
+    def __init__(self):
+        import threading
+        self.lock = threading.Lock()
+        self.now = 0
+        self.peak = 0
+        self.calls = []
+
+    def generate(self, prompt, style, model):
+        import time
+        with self.lock:
+            self.now += 1
+            self.peak = max(self.peak, self.now)
+            self.calls.append(prompt)
+        time.sleep(0.05)
+        with self.lock:
+            self.now -= 1
+        return PNG
+
+
+def test_resolve_deck_images_parallel_and_progress(cfg, tmp_path):
+    deck = {"slides": [{"layout": "vocab", "items": [{"image": {"prompt": f"p{i}"}} for i in range(6)]},
+                       {"layout": "cover", "image": {"prompt": "p0"}}]}
+    fake = SlowOpenAI()
+    seen = []
+    res = resolve_deck_images(deck, cfg, cache_dir=tmp_path, openai=fake, workers=4,
+                              on_progress=lambda i, n: seen.append((i, n)))
+    assert set(res) == {(0, j) for j in range(6)} | {(1, -1)}
+    assert all(r.path and r.path.is_file() for r in res.values())
+    assert 2 <= fake.peak <= 4
+    assert sorted(fake.calls) == [f"p{i}" for i in range(6)]  # p0 repetido: una sola generación
+    assert seen[-1] == (6, 6) and [i for i, _ in seen] == list(range(1, 7))

@@ -19,11 +19,11 @@ _SEPARATORS = ("-", "\u2013", "\u2014", ":")
 
 
 def extract(src: Path, name: str | None = None) -> dict:
-    """Extrae `src` (.pdf/.pptx) a media/work/<name>/ y devuelve el contenido."""
+    """Extrae `src` (.pdf/.pptx/.md/.txt/.docx) a media/work/<name>/ y devuelve el contenido."""
     src = Path(src)
     ext = src.suffix.lower()
-    if ext not in (".pdf", ".pptx"):
-        raise EngineError(f"formato no soportado: {ext} (usa .pptx o .pdf)")
+    if ext not in (".pdf", ".pptx", ".md", ".txt", ".docx"):
+        raise EngineError(f"formato no soportado: {ext} (usa .pptx, .pdf, .md, .txt o .docx)")
     if not src.is_file():
         raise EngineError(f"no existe el archivo: {src}")
     name = name or paths.safe_name(src.name)
@@ -35,6 +35,10 @@ def extract(src: Path, name: str | None = None) -> dict:
     try:
         if ext == ".pdf":
             data = _extract_pdf(src, tmp)
+        elif ext in (".md", ".txt"):
+            data = _extract_text(src, tmp)
+        elif ext == ".docx":
+            data = _extract_text(src, tmp, lines=_docx_lines(src), is_md=True)
         else:
             data = _extract_pptx(src, tmp)
         data["name"] = name
@@ -111,6 +115,195 @@ def _quoted(text: str) -> list[str]:
 
 def _table_terms(tables: list[list[list[str]]]) -> list[str]:
     return [row[0].strip() for t in tables for row in t if row and row[0].strip()]
+
+
+# ---------------------------------------------------------------- guion .md/.txt
+_MD_HEADING = re.compile(r"^#{1,6}\s+")
+_BULLET = re.compile(r"^(?:[-*+]|\d+[.)])\s+")
+_TABLE_SEP = re.compile(r"^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$")
+_BOLD_LABELS = _LABELS | {"vocabulary", "vocabulario", "remember", "recuerda", "note", "nota",
+                          "grammar", "gramática", "gramatica", "tip", "rule", "regla"}
+_CELL_SPLIT = re.compile(r"(?<!\\)\|")
+_BOLD_RE = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
+
+
+def _read_script(src: Path) -> list[str]:
+    raw = src.read_bytes()
+    encs = ("utf-16",) if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else ("utf-8-sig", "cp1252")
+    for enc in encs:
+        try:
+            text = raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+        if "\x00" not in text:
+            return text.splitlines()
+    raise EngineError("no puedo leer el guion (codificación)")
+
+
+def _strip_marks(s: str) -> str:
+    return s.replace("**", "").replace("__", "").strip()
+
+
+def _is_txt_heading(line: str, nxt: str | None) -> bool:
+    s = line.strip()
+    if not s or not nxt or not nxt.strip():
+        return False
+    return (s.isupper() and sum(c.isalpha() for c in s) >= 3) or s.endswith(":")
+
+
+def _indent(line: str) -> int:
+    lead = line[: len(line) - len(line.lstrip(" \t"))]
+    return len(lead) + lead.count("\t")  # tab = 2 espacios
+
+
+def _extract_text(src: Path, out: Path, *, lines: list[str] | None = None,
+                  is_md: bool | None = None) -> dict:
+    """Guion en texto. `lines`/`is_md` permiten pasar texto ya convertido (p. ej. desde Word)."""
+    if lines is None:
+        lines = _read_script(src)
+    if is_md is None:
+        is_md = src.suffix.lower() == ".md"
+    sections: list[dict] = []
+    terms: list[str] = []
+
+    def section() -> dict:
+        if not sections:
+            sections.append({"texts": [], "tables": []})
+        return sections[-1]
+
+    # niveles por rango de sangría (0/2/4 o 0/4/8 → 1/2/3)
+    widths = sorted({_indent(l) for l in lines if l.strip() and not l.strip().startswith("|")})
+    rank = {w: r for r, w in enumerate(widths)}
+    table: dict | None = None
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if s.startswith("|"):
+            if _TABLE_SEP.match(s):
+                if table is not None and len(table["rows"]) == 1:
+                    table["header"] = True
+                continue
+            cells = [_strip_marks(c.replace("\\|", "|")) for c in _CELL_SPLIT.split(s.strip("|"))]
+            if table is None:
+                table = {"rows": [], "header": False}
+                section()["tables"].append(table)
+            table["rows"].append(cells)
+            continue
+        table = None
+        if not s:
+            continue
+        nxt = next((l for l in lines[i + 1:] if l.strip()), None)
+        heading = bool(_MD_HEADING.match(s)) if is_md else _is_txt_heading(line, nxt)
+        if heading:
+            sections.append({"texts": [], "tables": []})
+            text, level = _MD_HEADING.sub("", s), 0
+            if is_md:
+                text = re.sub(r"\s+#+\s*$", "", text)
+        else:
+            text, level = _BULLET.sub("", s), 1 + rank[_indent(line)]
+        bold = bool(re.fullmatch(r"\*\*[^*]+\*\*|__[^_]+__", text))
+        for m in ([] if heading else _BOLD_RE.finditer(text)):
+            term = (m.group(1) or m.group(2)).strip().rstrip(" :-\u2013\u2014").strip()
+            if term.casefold() not in _BOLD_LABELS:
+                terms.append(term)
+        clean = _strip_marks(text)
+        terms.extend(_quoted(clean))
+        if clean:
+            section()["texts"].append({"text": clean, "size": None, "bold": bold, "level": level})
+
+    pages = [sec for sec in sections if sec["texts"] or sec["tables"]]
+    if not any(p["texts"] or any(any(c for c in r) for t in p["tables"] for r in t["rows"]) for p in pages):
+        raise EngineError("el guion está vacío")
+    out_pages = []
+    for n, p in enumerate(pages, 1):
+        # la fila de cabecera (seguida de |---|) no es contenido de clase
+        terms.extend(_table_terms([t["rows"][1:] if t["header"] else t["rows"] for t in p["tables"]]))
+        out_pages.append({"n": n, "texts": p["texts"], "tables": [t["rows"] for t in p["tables"]],
+                          "images": [], "imageOnly": False, "png": None})
+    terms = [t for t in terms if TERM_MIN <= len(t) <= TERM_MAX]
+    return {"source": str(src), "kind": "script", "size": None, "pages": out_pages, "_terms": terms}
+
+
+# ---------------------------------------------------------------- Word .docx
+_W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+# ids de estilo de título en Word (inglés y español: "Ttulo1" = "Título 1")
+_DOCX_HEADING = re.compile(r"(?i)^(heading|t[ií]?tulo|ttulo|title|subtitle|subt[ií]tulo)\s*(\d*)$")
+
+
+def _docx_runs(p) -> str:
+    """Texto de un párrafo; las palabras en negrita salen como **x** (keyTerms)."""
+    out = []
+    for r in p.iter(f"{_W}r"):
+        parts = []
+        for ch in r:
+            if ch.tag == f"{_W}t":
+                parts.append(ch.text or "")
+            elif ch.tag in (f"{_W}br", f"{_W}cr"):
+                parts.append("\n")  # salto de línea dentro del párrafo
+            elif ch.tag == f"{_W}tab":
+                parts.append(" ")
+        text = "".join(parts)
+        if not text:
+            continue
+        b = r.find(f"{_W}rPr/{_W}b")
+        bold = b is not None and b.get(f"{_W}val", "true") not in ("0", "false")
+        if bold and text.strip():
+            lead, core, trail = text[: len(text) - len(text.lstrip())], text.strip(), text[len(text.rstrip()):]
+            out.append(f"{lead}**{core}**{trail}")
+        else:
+            out.append(text)
+    return re.sub(r"\*\*\*\*", "", "".join(out)).strip()
+
+
+def _docx_cell(tc) -> str:
+    """Texto de una celda: párrafos y saltos de línea separados con ' — ' (p. ej. 'Unidad 1 — Alfabeto')."""
+    trozos = []
+    for p in tc.iter(f"{_W}p"):
+        for linea in _docx_runs(p).replace("**", "").split("\n"):
+            if linea.strip():
+                trozos.append(linea.strip())
+    return " — ".join(trozos)
+
+
+def _docx_lines(src: Path) -> list[str]:
+    """Convierte un .docx en líneas markdown: títulos (#), listas con sangría, tablas (|)."""
+    import zipfile
+
+    from lxml import etree
+
+    try:
+        with zipfile.ZipFile(src) as z:
+            xml = z.read("word/document.xml")
+        root = etree.fromstring(xml)
+    except (zipfile.BadZipFile, KeyError, etree.XMLSyntaxError) as e:
+        raise EngineError(f"no puedo leer el Word (¿está dañado o es .doc antiguo?): {src.name}") from e
+    body = root.find(f"{_W}body")
+    lines: list[str] = []
+    for el in (body if body is not None else []):
+        if el.tag == f"{_W}p":
+            text = re.sub(r"\s*\n\s*", " ", _docx_runs(el)).strip()
+            if not text:
+                continue
+            style = el.find(f"{_W}pPr/{_W}pStyle")
+            sid = style.get(f"{_W}val", "") if style is not None else ""
+            m = _DOCX_HEADING.match(sid)
+            ilvl = el.find(f"{_W}pPr/{_W}numPr/{_W}ilvl")
+            if m:
+                n = int(m.group(2)) if m.group(2) else 1
+                lines.append("#" * max(1, min(6, n)) + " " + text.replace("**", ""))
+            elif ilvl is not None or el.find(f"{_W}pPr/{_W}numPr") is not None:
+                lvl = int(ilvl.get(f"{_W}val", "0")) if ilvl is not None else 0
+                lines.append("  " * (lvl + 1) + "- " + text)
+            else:
+                lines.append(text)
+            lines.append("")
+        elif el.tag == f"{_W}tbl":
+            for k, row in enumerate(el.iter(f"{_W}tr")):
+                if k == 1:  # en Word la 1.ª fila suele ser cabecera: no da keyTerms
+                    lines.append("|---|")
+                cells = [_docx_cell(tc).replace("|", "\\|") for tc in row.iter(f"{_W}tc")]
+                lines.append("| " + " | ".join(cells) + " |")
+            lines.append("")
+    return lines
 
 
 # ---------------------------------------------------------------- PDF

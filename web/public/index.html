@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentaciones</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='18' rx='4' fill='%23E91E8C'/%3E%3Crect x='8' y='11' width='12' height='3' rx='1.5' fill='white'/%3E%3Crect x='8' y='16' width='8' height='3' rx='1.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="lateral">
+    <a href="#/" class="marca">
+      <span class="marca-logo" aria-hidden="true"></span>
+      <span>Presentaciones</span>
+    </a>
+    <nav id="nav" aria-label="Secciones">
+      <a href="#/" data-ruta="inicio">Crear</a>
+      <a href="#/mis" data-ruta="mis">Mis presentaciones</a>
+      <a href="#/pendientes" data-ruta="pendientes">Pendientes <span id="cuenta" class="cuenta" hidden></span></a>
+    </nav>
+    <button id="tema" class="tema" type="button" aria-label="Cambiar entre claro y oscuro"></button>
+  </aside>
+  <div class="principal">
+    <div id="avisos" class="avisos"></div>
+    <main>
+      <section id="vista-inicio" class="vista" hidden></section>
+      <section id="vista-deck" class="vista" hidden></section>
+      <section id="vista-curso" class="vista" hidden></section>
+      <section id="vista-mis" class="vista" hidden></section>
+      <section id="vista-pendientes" class="vista" hidden></section>
+    </main>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

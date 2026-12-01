@@ -27,3 +27,15 @@ def test_path_helpers_do_not_create(tmp_root):
 def test_constants():
     assert paths.IMAGE_CACHE.parts[-3:] == ("media", "cache", "images")
     assert paths.FONTS_DIR.parts[-2:] == ("assets", "fonts")
+
+
+@pytest.mark.parametrize("s,expected", [
+    ("Past simple vs. present perfect", "Past_simple_vs_present_perfect"),
+    ("Unit 2.1 Food", "Unit_2_1_Food"),
+    ("A.B", "A_B"),
+    ("plantilla.potx", "plantilla"),
+    ("guion.md", "guion"),
+    ("notas.txt", "notas"),
+])
+def test_safe_name_only_strips_file_extensions(s, expected):
+    assert paths.safe_name(s) == expected

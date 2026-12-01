@@ -193,3 +193,46 @@ def test_malformed_refs_and_kind_do_not_crash(cfg, full):
     errs = validate(full, cfg)
     assert any("refs[" in e for e in errs)
     assert any(".kind:" in e for e in errs)
+
+
+# ---- source.kind (fase 2)
+def _with_source(source):
+    d = load_fix("deck_min.json")
+    d["source"] = source
+    return d
+
+
+def test_source_kind_script_ok(cfg):
+    assert validate(_with_source({"file": "media/input/g.md", "kind": "script"}), cfg) == []
+
+
+def test_source_kind_course_ok(cfg, tmp_path):
+    (tmp_path / "decks").mkdir()
+    (tmp_path / "decks" / "C.course.json").write_text("{}", encoding="utf-8")
+    d = _with_source({"file": "decks/C.course.json", "kind": "course"})
+    assert validate(d, cfg, root=tmp_path) == []
+
+
+def test_source_kind_course_missing(cfg, tmp_path):
+    d = _with_source({"file": "decks/X.course.json", "kind": "course"})
+    assert "source.file: no existe el curso 'decks/X.course.json'" in validate(d, cfg, root=tmp_path)
+
+
+def test_source_kind_unknown(cfg):
+    errs = validate(_with_source({"file": "a.docx", "kind": "docx"}), cfg)
+    assert "source.kind: debe ser uno de: pptx, pdf, script, course" in errs
+
+
+def test_source_file_missing(cfg):
+    assert "source.file: falta la ruta" in validate(_with_source({"kind": "script"}), cfg)
+
+
+def test_source_null_ok(cfg):
+    assert validate(_with_source(None), cfg) == []
+
+
+def test_source_kind_course_needs_course_file(cfg, tmp_path):
+    (tmp_path / "media" / "input").mkdir(parents=True)
+    (tmp_path / "media" / "input" / "x.md").write_text("x", encoding="utf-8")
+    d = _with_source({"file": "media/input/x.md", "kind": "course"})
+    assert "source.file: un curso debe ser decks/<curso>.course.json" in validate(d, cfg, root=tmp_path)

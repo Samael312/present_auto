@@ -1,0 +1,11 @@
+{
+  "name": "presentaciones",
+  "private": true,
+  "scripts": {
+    "web": "node web/server.js",
+    "test:web": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.0"
+  }
+}

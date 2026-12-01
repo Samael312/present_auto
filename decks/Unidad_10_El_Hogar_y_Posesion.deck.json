@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "name": "Unidad_10_El_Hogar_y_Posesion",
+  "source": null,
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "El Hogar y Posesión",
+    "class": 1,
+    "module": "Unidad 10",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": {"prompt": "a cozy small family house cut open like a dollhouse, showing a living room, kitchen, bedroom and bathroom"}
+    },
+    {
+      "layout": "text",
+      "title": "¿Qué vamos a aprender?",
+      "bullets": [
+        "Las partes de la casa en inglés.",
+        "Muebles y electrodomésticos: bed, sofa, fridge…",
+        "Decir lo que tenemos con have y have got.",
+        "Solo frases afirmativas: I have got a sofa."
+      ],
+      "image": {"prompt": "a happy girl standing at the open front door of her house, waving hello"}
+    },
+    {
+      "layout": "vocab",
+      "title": "Parts of the house",
+      "items": [
+        {"word": "living room", "hint": "sala / salón", "image": {"prompt": "a bright living room with a sofa, a rug and a window"}},
+        {"word": "kitchen", "hint": "cocina", "image": {"prompt": "a simple kitchen with a stove, a sink and cupboards"}},
+        {"word": "bedroom", "hint": "dormitorio", "image": {"prompt": "a child's bedroom with a bed, a pillow and a lamp"}},
+        {"word": "bathroom", "hint": "baño", "image": {"prompt": "a clean bathroom with a bathtub, a sink and a mirror"}}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Furniture and appliances",
+      "items": [
+        {"word": "bed", "hint": "cama"},
+        {"word": "sofa", "hint": "sofá"},
+        {"word": "table", "hint": "mesa"},
+        {"word": "fridge", "hint": "nevera / refrigerador"},
+        {"word": "TV", "hint": "televisor (tv)"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match the words",
+      "instructions": "Une cada palabra con su significado.",
+      "pairs": [
+        {"left": "kitchen", "right": "cocina"},
+        {"left": "bedroom", "right": "dormitorio"},
+        {"left": "living room", "right": "sala"},
+        {"left": "bathroom", "right": "baño"},
+        {"left": "fridge", "right": "nevera"},
+        {"left": "sofa", "right": "sofá"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Have got: tener",
+      "rule": "Usamos have got para decir lo que tenemos (cosas, casa, familia).",
+      "formula": ["Sujeto", "have got / has got", "cosa"],
+      "notes": [
+        "I have got a sofa. = Tengo un sofá.",
+        "She has got a big bedroom. = Ella tiene un dormitorio grande."
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "¿Have got o has got?",
+      "header": ["Sujeto", "Forma completa", "Forma corta"],
+      "rows": [
+        ["I", "I have got", "I've got"],
+        ["You", "You have got", "You've got"],
+        ["We / They", "We have got", "We've got"],
+        ["He", "He has got", "He's got"],
+        ["She", "She has got", "She's got"],
+        ["It", "It has got", "It's got"]
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "To have: igual significado",
+      "rule": "To have también significa tener. Es igual que have got.",
+      "formula": ["I / You / We / They + have", "He / She / It + has"],
+      "notes": [
+        "I have a kitchen. = I have got a kitchen.",
+        "He has a TV. = He has got a TV.",
+        "Con he, she, it: has (no have)."
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "I have got a big kitchen.", "es": "Tengo una cocina grande."},
+        {"en": "My house has got two bathrooms.", "es": "Mi casa tiene dos baños."},
+        {"en": "We have a sofa in the living room.", "es": "Tenemos un sofá en la sala."},
+        {"en": "She's got a TV in her bedroom.", "es": "Ella tiene un televisor en su dormitorio."},
+        {"en": "They have got a new fridge.", "es": "Ellos tienen una nevera nueva."},
+        {"en": "You have a nice table.", "es": "Tienes una mesa bonita."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex2",
+      "title": "Complete",
+      "instructions": "Completa con have got o has got.",
+      "items": [
+        {"q": "I ___ a small bedroom.", "a": "have got"},
+        {"q": "She ___ a red sofa.", "a": "has got"},
+        {"q": "We ___ a table in the kitchen.", "a": "have got"},
+        {"q": "My house ___ a big living room.", "a": "has got"},
+        {"q": "They ___ two TVs.", "a": "have got"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "choice",
+      "id": "ex3",
+      "title": "Have or has?",
+      "instructions": "Elige la opción correcta.",
+      "items": [
+        {"q": "He ___ a bed.", "options": ["have", "has"], "a": 1},
+        {"q": "You ___ a nice bathroom.", "options": ["have", "has"], "a": 0},
+        {"q": "The kitchen ___ a fridge.", "options": ["have", "has"], "a": 1},
+        {"q": "We ___ a sofa.", "options": ["have", "has"], "a": 0},
+        {"q": "My sister ___ a TV.", "options": ["have", "has"], "a": 1}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "order",
+      "id": "ex4",
+      "title": "Order the words",
+      "instructions": "Ordena las palabras para formar la frase.",
+      "items": [
+        {"words": ["I", "have", "got", "a", "bed"]},
+        {"words": ["She", "has", "got", "a", "kitchen"]},
+        {"words": ["We", "have", "a", "big", "table"]},
+        {"words": ["My", "house", "has", "got", "a", "bathroom"]}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex5",
+      "title": "Your turn!",
+      "instructions": "Describe tu casa con have got.",
+      "prompts": [
+        "Describe your house: I have got a kitchen, a…",
+        "Say what you have got in your bedroom: I have got a bed, …",
+        "Tell a partner about your living room: My living room has got…"
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "What is it?",
+      "emoji": "🛋️",
+      "options": ["bed", "sofa", "fridge"],
+      "a": 1
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Describe tu casa en inglés esta semana: I have got…"}
+  ],
+  "keyTerms": ["have", "have got", "has got", "living room", "kitchen", "bedroom", "bathroom", "bed", "sofa", "table", "fridge", "tv"]
+}

@@ -170,3 +170,102 @@ def test_console_output_is_utf8(tmp_root, monkeypatch):
     sys.stdout.flush()
     text = buf.getvalue().decode("utf-8")
     assert "plan de presentación" in text and "FALLO en el paso: validar" in text
+
+
+# ---- cursos (fase 2)
+def put_course(root: Path, mutate=None) -> None:
+    c = {
+        "version": 1, "name": "C", "source": None,
+        "meta": {"level": "A1"},
+        "items": [
+            {"class": 1, "topic": "To have", "notes": "", "deck": "C_01"},
+            {"class": 2, "topic": "La casa", "notes": "", "deck": "C_02"},
+        ],
+    }
+    if mutate:
+        mutate(c)
+    (root / "decks" / "C.course.json").write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
+
+
+def test_cli_validate_course_ok(tmp_root, capsys):
+    put_course(tmp_root)
+    assert cli.main(["validate-course", "C"]) == 0
+    out = capsys.readouterr().out
+    assert "== validar curso ==" in out and "OK" in out
+
+
+def test_cli_validate_course_errors(tmp_root, capsys):
+    put_course(tmp_root, lambda c: c["items"][1].update(deck="C_01"))
+    assert cli.main(["validate-course", "C"]) == 1
+    out = capsys.readouterr().out
+    assert "- items[1].deck: repetido" in out
+    assert "FALLO en el paso: validar curso" in out
+
+
+def test_cli_course_table(tmp_root, capsys):
+    put_course(tmp_root)
+    (tmp_root / "decks" / "C_01.deck.json").write_text("{}", encoding="utf-8")
+    assert cli.main(["course", "C"]) == 0
+    out = capsys.readouterr().out
+    assert "== curso ==" in out
+    line1 = next(l for l in out.splitlines() if "C_01" in l and "Siguiente" not in l)
+    assert "1" in line1 and "To have" in line1 and "plan" in line1
+    line2 = next(l for l in out.splitlines() if "C_02" in l)
+    assert "La casa" in line2 and "pendiente" in line2
+    assert "Siguiente: clase 1 (C_01, plan)" in out
+
+
+def test_cli_course_done(tmp_root, capsys):
+    put_course(tmp_root)
+    for d in ("C_01", "C_02"):
+        (tmp_root / "decks" / f"{d}.deck.json").write_text("{}", encoding="utf-8")
+        out_dir = tmp_root / "media" / "output" / d
+        out_dir.mkdir(parents=True)
+        (out_dir / f"{d}.pdf").write_text("x", encoding="utf-8")
+    assert cli.main(["course", "C"]) == 0
+    assert "Curso terminado" in capsys.readouterr().out
+
+
+def test_cli_course_accepts_filename(tmp_root, capsys):
+    put_course(tmp_root)
+    assert cli.main(["course", "decks/C.course.json"]) == 0
+
+
+def test_cli_course_missing(tmp_root, capsys):
+    assert cli.main(["course", "X"]) == 1
+    assert "no existe el curso decks/X.course.json" in capsys.readouterr().out
+
+
+def _stale_content(root: Path, name: str) -> None:
+    w = root / "media" / "work" / name
+    w.mkdir(parents=True, exist_ok=True)
+    (w / "content.json").write_text(json.dumps({"keyTerms": ["zzz nowhere"]}), encoding="utf-8")
+
+
+def test_cli_validate_ignores_stale_content_without_source(tmp_root, capsys):
+    name = put(tmp_root)  # deck_min: source null
+    _stale_content(tmp_root, name)
+    assert cli.main(["validate", name]) == 0
+
+
+def test_cli_validate_uses_content_for_script(tmp_root, capsys):
+    name = put(tmp_root, mutate=lambda d: d.update(source={"file": "media/input/g.md", "kind": "script"}))
+    _stale_content(tmp_root, name)
+    assert cli.main(["validate", name]) == 1
+    assert "zzz nowhere" in capsys.readouterr().out
+
+
+def test_cli_progress_file(tmp_root, capsys):
+    name = put(tmp_root)
+    assert cli.main(["images", name]) == 0
+    prog = json.loads((tmp_root / "media" / "work" / name / "progress.json").read_text(encoding="utf-8"))
+    assert prog["cmd"] == "images"
+    assert prog["paso"] == "fin" and prog["ok"] is True
+    assert "t" in prog
+
+    def bad(d):
+        d["slides"][0]["layout"] = "text"
+    put(tmp_root, mutate=bad)
+    assert cli.main(["images", name]) == 1
+    prog = json.loads((tmp_root / "media" / "work" / name / "progress.json").read_text(encoding="utf-8"))
+    assert prog["paso"] == "fin" and prog["ok"] is False

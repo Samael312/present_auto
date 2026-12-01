@@ -1,11 +1,11 @@
 ---
 name: deck-base
-description: Tratado base para hacer presentaciones de clase (.pptx + .pdf) de la profe de inglés en este repo (flujo validar → preview → pausa → exportar, esquema deck.json, reglas de contenido, resumen, checklist). La cargan deck-improve, deck-edit y deck-router; no se usa sola porque no decide el contenido.
+description: Tratado base para hacer presentaciones de clase (.pptx + .pdf) de la profe de inglés en este repo (flujo validar → preview → pausa → exportar, esquema deck.json, reglas de contenido, resumen, checklist). La cargan deck-improve, deck-create, deck-edit y deck-router; no se usa sola porque no decide el contenido.
 ---
 
 # deck-base: flujo y reglas comunes de las presentaciones
 
-Las skills de tarea (`deck-improve`, `deck-edit`) te mandaron aquí. Sigue este flujo; la tarea solo cambia **cómo** llegas al plan del paso 1.
+Las skills de tarea (`deck-improve`, `deck-create`, `deck-edit`) te mandaron aquí. Sigue este flujo; la tarea solo cambia **cómo** llegas al plan del paso 1.
 
 Antes de empezar lee también:
 - `brand.md` (en esta carpeta): público, tono y estilo visual. **Si contradice a una skill, gana `brand.md`.**
@@ -38,6 +38,15 @@ Si un comando falla imprime la causa en español y `FALLO en el paso: <paso>`: a
 
 No hagas commits ni prepares el stage: al terminar, si cambiaste archivos del repo (skills, motor), lista cuáles y propone el mensaje de commit; los commits los hace el usuario.
 
+## Modo web
+
+Si el mensaje dice **modo web** (lo lanza la web local, `web/`), nadie lee la terminal:
+- No preguntes ni esperes respuesta: decide con lo que tienes y dilo en **Avisos**.
+- Las pausas las hace la web. En la pausa de estructura, **para** y cierra con una línea `ESTRUCTURA:` y debajo el bloque. En la pausa de preview, **para** y cierra con una línea `RESUMEN:` y debajo el resumen (paso 5). Sin la pregunta final.
+- **Nunca exportes** (`engine export` lo corre la web cuando la profe aprueba).
+- Si falta algo que solo la profe puede resolver, cierra con una última línea `NECESITA_ACCION: <texto para la profe>`.
+- El nombre del deck (`<N>`) lo fija la web: usa exactamente el que te den.
+
 ## El plan (`decks/<N>.deck.json`)
 
 ```json
@@ -64,7 +73,7 @@ No hagas commits ni prepares el stage: al terminar, si cambiaste archivos del re
 |---|---|
 | `version` | siempre `1` |
 | `name` | igual que `<N>` |
-| `source` | `{"file": ..., "kind": "pptx"\|"pdf"}` del original, o `null` |
+| `source` | `{"file": ..., "kind": ...}` o `null` (tema libre). `kind`: `pptx` / `pdf` (mejora), `script` (guion `.md`/`.txt`), `course` (clase de un curso: `file` = `decks/<curso>.course.json`) |
 | `mode` | `"retocar"` (estilo de la plataforma, por defecto) o `"homogeneizar"` (usa la plantilla) |
 | `template` | ruta a `.pptx`/`.potx` (obligatoria en `homogeneizar`), si no `null` |
 | `meta.topic` | tema (sale en la portada) |

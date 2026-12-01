@@ -206,14 +206,39 @@ def resolve_image(spec: dict, config: Config, *, cache_dir: Path, openai=None,
                        f"sin imagen para '{label}': " + "; ".join(errors or ["sin proveedor"]))
 
 
-def resolve_deck_images(deck: dict, config: Config, **kw) -> dict[tuple[int, int], ImageResult]:
-    """Resuelve todas las imágenes del plan. Claves: (slide_idx, item_idx), -1 = la de la slide."""
+IMAGE_WORKERS = 4  # generaciones a la vez (OpenAI tarda 15–30 s por imagen)
+
+
+def resolve_deck_images(deck: dict, config: Config, *, workers: int = IMAGE_WORKERS,
+                        on_progress=None, **kw) -> dict[tuple[int, int], ImageResult]:
+    """Resuelve todas las imágenes del plan en paralelo. Claves: (slide_idx, item_idx), -1 = la de la slide.
+
+    Las imágenes con la misma especificación se resuelven una sola vez.
+    on_progress(hechas, total) se llama tras cada imagen distinta (en el hilo principal).
+    """
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
     kw.setdefault("cache_dir", paths.IMAGE_CACHE)
-    out: dict[tuple[int, int], ImageResult] = {}
+    where: dict[str, list[tuple[int, int]]] = {}
+    specs: dict[str, dict] = {}
     for i, s in enumerate(deck["slides"]):
-        if isinstance(s.get("image"), dict):
-            out[(i, -1)] = resolve_image(s["image"], config, **kw)
-        for j, it in enumerate(s.get("items") or []):
-            if isinstance(it, dict) and isinstance(it.get("image"), dict):
-                out[(i, j)] = resolve_image(it["image"], config, **kw)
+        found = [((i, -1), s.get("image"))]
+        found += [((i, j), it.get("image")) for j, it in enumerate(s.get("items") or []) if isinstance(it, dict)]
+        for key, spec in found:
+            if isinstance(spec, dict):
+                k = json.dumps(spec, sort_keys=True, ensure_ascii=False)
+                specs.setdefault(k, spec)
+                where.setdefault(k, []).append(key)
+    out: dict[tuple[int, int], ImageResult] = {}
+    total = len(specs)
+    if not total:
+        return out
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, total))) as pool:
+        futs = {pool.submit(resolve_image, spec, config, **kw): k for k, spec in specs.items()}
+        for n, fut in enumerate(as_completed(futs), 1):
+            res = fut.result()  # resolve_image nunca lanza
+            for key in where[futs[fut]]:
+                out[key] = res
+            if on_progress:
+                on_progress(n, total)
     return out

@@ -14,3 +14,10 @@ media/**/*
 ~$*
 *.tmp.pptx
 *.tmp.pdf
+.superpowers/
+
+# web
+node_modules/
+decks/*.estado.json
+decks/*.log
+.instalado

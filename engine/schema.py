@@ -9,6 +9,7 @@ from engine.errors import DeckError
 
 LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 MODES = ("retocar", "homogeneizar")
+SOURCE_KINDS = ("pptx", "pdf", "script", "course")
 TRANSITIONS = ("fade", "morph", "none")
 EXERCISE_KINDS = ("gap", "choice", "match", "order", "translate", "truefalse", "speak")
 IMAGE_KEYS = ("prompt", "search", "file")
@@ -311,8 +312,19 @@ def _check_top(ctx: _Ctx, deck: dict) -> None:
         ctx.err("version", "debe ser 1")
     if not _is_text(deck.get("name")):
         ctx.err("name", "falta el nombre")
-    if deck.get("source") is not None and not isinstance(deck["source"], dict):
+    src = deck.get("source")
+    if src is not None and not isinstance(src, dict):
         ctx.err("source", "debe ser un objeto o null")
+    elif isinstance(src, dict):
+        if src.get("kind") not in SOURCE_KINDS:
+            ctx.err("source.kind", f"debe ser uno de: {', '.join(SOURCE_KINDS)}")
+        if not _is_text(src.get("file")):
+            ctx.err("source.file", "falta la ruta")
+        elif src.get("kind") == "course":
+            if not src["file"].replace("\\", "/").startswith("decks/") or not src["file"].endswith(".course.json"):
+                ctx.err("source.file", "un curso debe ser decks/<curso>.course.json")
+            elif not (ctx.root / src["file"]).is_file():
+                ctx.err("source.file", f"no existe el curso '{src['file']}'")
     if deck.get("mode") not in MODES:
         ctx.err("mode", f"debe ser uno de: {', '.join(MODES)}")
     if deck.get("template") is not None and not isinstance(deck["template"], str):

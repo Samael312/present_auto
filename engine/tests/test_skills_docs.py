@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from engine.schema import EXERCISE_KINDS, LAYOUT_RULES
+from engine.schema import EXERCISE_KINDS, LAYOUT_RULES, SOURCE_KINDS
 
 SKILLS = Path(__file__).resolve().parents[2] / ".claude" / "skills"
-NAMES = ("deck-base", "deck-router", "deck-improve", "deck-edit", "analyze-reference")
+NAMES = ("deck-base", "deck-router", "deck-improve", "deck-edit", "deck-create", "analyze-reference")
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -36,3 +36,29 @@ def test_layouts_doc_covers_schema():
         assert f"`{layout}`" in text, f"layouts.md no menciona el layout {layout}"
     for kind in EXERCISE_KINDS:
         assert f"`{kind}`" in text, f"layouts.md no menciona el ejercicio {kind}"
+
+
+def test_create_covers_inputs():
+    text = (SKILLS / "deck-create" / "SKILL.md").read_text(encoding="utf-8")
+    for needle in ("deck-base", "validate-course", "course ", '"kind": "script"', '"kind": "course"',
+                   "Unidad", "pausa de estructura"):
+        assert needle in text, f"deck-create no menciona {needle}"
+
+
+def test_router_no_phase2_placeholder():
+    text = (SKILLS / "deck-router" / "SKILL.md").read_text(encoding="utf-8")
+    assert "aún no disponible" not in text
+    assert "deck-create" in text
+
+
+def test_base_mentions_source_kinds():
+    text = (SKILLS / "deck-base" / "SKILL.md").read_text(encoding="utf-8")
+    for k in SOURCE_KINDS:
+        assert f"`{k}`" in text or f'"{k}"' in text, f"deck-base no menciona source.kind {k}"
+
+
+def test_base_has_web_mode():
+    text = (SKILLS / "deck-base" / "SKILL.md").read_text(encoding="utf-8")
+    assert "## Modo web" in text
+    for cierre in ("ESTRUCTURA:", "RESUMEN:", "NECESITA_ACCION:"):
+        assert cierre in text, f"deck-base (modo web) no menciona {cierre}"

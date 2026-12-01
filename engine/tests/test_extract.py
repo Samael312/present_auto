@@ -102,7 +102,7 @@ def test_name_from_file(tmp_root):
 
 
 def test_unsupported(tmp_root):
-    f = tmp_root / "x.docx"
+    f = tmp_root / "x.doc"
     f.write_bytes(b"x")
-    with pytest.raises(EngineError, match=r"formato no soportado: \.docx \(usa \.pptx o \.pdf\)"):
+    with pytest.raises(EngineError, match=r"formato no soportado: \.doc \(usa \.pptx, \.pdf, \.md, \.txt o \.docx\)"):
         extract(f)

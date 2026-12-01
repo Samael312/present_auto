@@ -1,6 +1,6 @@
 ---
 name: deck-router
-description: Punto de entrada para hacer una presentación de clase de la profe de inglés. Mira qué entrada te dieron (.pptx/.pdf, guion .md/.txt, tema o esquema), elige la skill que toca y propone la estructura según la temática (vocabulario, gramática, idioms/expresiones, conversación, lectura). Úsala cuando no sepas por dónde empezar. Uso: /deck-router <archivo o tema>
+description: Punto de entrada para hacer una presentación de clase de la profe de inglés. Mira qué entrada te dieron (.pptx/.pdf, guion .md/.txt/.docx, tema o esquema), elige la skill que toca y propone la estructura según la temática (vocabulario, gramática, idioms/expresiones, conversación, lectura). Úsala cuando no sepas por dónde empezar. Uso: /deck-router <archivo o tema>
 ---
 
 # deck-router: qué hacer con esta entrada
@@ -13,10 +13,13 @@ No construye nada por sí sola: clasifica, recomienda, espera tu "sí" y luego s
 |---|---|
 | `.pptx` o `.pdf` (propio, de terceros, Canva, PDF solo texto) | **`deck-improve`** |
 | `.pptx`/`.pdf` + plantilla `.pptx`/`.potx` | **`deck-improve`** (preguntará retocar u homogeneizar) |
-| `.md` / `.txt` (guion), tema libre ("haz una de past simple"), esquema con varios puntos | **Fase 2, aún no disponible.** Dilo así y ofrece: si existe una presentación vieja del tema en `.pptx`/`.pdf`, mejorarla con `deck-improve`. |
+| `.md` / `.txt` (guion), tema libre ("haz una de past simple", bloque `Unidad N`), esquema con varios puntos o unidades | **`deck-create`** (ella distingue guion, tema y curso) |
+| Nombre de un curso (`decks/<curso>.course.json`) | **`deck-create`** (retomar el curso) |
 | Cambio sobre una presentación ya hecha ("la 5 con menos texto") | **`deck-edit`** |
 | Presentaciones para aprender estilo (`media/reference/`) | **`analyze-reference`** |
-| Otro formato (`.key`, `.docx`, imágenes sueltas) | No soportado: pide exportarlo a `.pdf` o `.pptx`. |
+| `.docx` (Word) | **`deck-create`** (guion o esquema; ver su tabla §1) |
+| `.pdf` que el usuario llama guion o esquema | **`deck-create`** |
+| Otro formato (`.key`, `.doc` antiguo, imágenes sueltas) | No soportado: pide exportarlo a `.pdf`, `.docx` o `.pptx`. |
 
 Si es `.pptx`/`.pdf`, extrae primero para poder ver el contenido (es el paso 1 de `deck-improve`, no lo repetirás):
 ```
@@ -51,4 +54,4 @@ Estructura propuesta: portada → ... → respuestas → cierre (~<n> diapositiv
 **Para y espera la respuesta.** Si el usuario cambia temática o estructura, usa la suya.
 
 ## 4. Continuar
-Carga la skill elegida y síguela. Si es `deck-improve`, empieza **en su paso 2** (el `extract` ya está hecho) usando la estructura aprobada.
+Carga la skill elegida y síguela. Si es `deck-improve`, empieza **en su paso 2** (el `extract` ya está hecho) usando la estructura aprobada. Si es `deck-create`, la estructura aprobada aquí cuenta como su pausa de estructura: sigue en el paso de escribir el plan.
