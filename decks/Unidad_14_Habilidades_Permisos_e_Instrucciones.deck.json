@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "name": "Unidad_14_Habilidades_Permisos_e_Instrucciones",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Habilidades, Permisos e Instrucciones",
+    "class": 14,
+    "module": "Unidad 14",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": {"prompt": "a group of happy children showing different skills: one swimming, one playing a guitar, one cooking and one running"}
+    },
+    {
+      "layout": "text",
+      "title": "¿Qué vamos a aprender?",
+      "bullets": [
+        "Decir lo que sabes hacer: I can swim.",
+        "Decir lo que no sabes hacer: I can't drive.",
+        "Pedir permiso de forma sencilla: Can I open the window?",
+        "Dar órdenes e instrucciones: Stop! Listen! Open your book."
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Abilities (1)",
+      "items": [
+        {"word": "swim", "hint": "nadar", "image": {"prompt": "a smiling boy swimming in a blue pool"}},
+        {"word": "drive", "hint": "conducir / manejar", "image": {"prompt": "a woman driving a small red car on a road"}},
+        {"word": "run", "hint": "correr", "image": {"prompt": "a girl running fast in a park"}}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Abilities (2)",
+      "items": [
+        {"word": "cook", "hint": "cocinar", "image": {"prompt": "a man cooking soup in a pot in a kitchen"}},
+        {"word": "speak languages", "hint": "hablar idiomas", "image": {"prompt": "two children from different countries talking happily, with a globe and small flags between them"}},
+        {"word": "play instruments", "hint": "tocar instrumentos", "image": {"prompt": "a child playing a guitar next to a drum and a piano"}}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match the words",
+      "instructions": "Une cada verbo con su significado.",
+      "pairs": [
+        {"left": "swim", "right": "nadar"},
+        {"left": "drive", "right": "conducir"},
+        {"left": "run", "right": "correr"},
+        {"left": "cook", "right": "cocinar"},
+        {"left": "speak languages", "right": "hablar idiomas"},
+        {"left": "play instruments", "right": "tocar instrumentos"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Can: sé / puedo",
+      "rule": "Usamos can para decir lo que sabemos o podemos hacer.",
+      "formula": ["Sujeto", "can", "verbo"],
+      "notes": [
+        "I can swim. = Sé nadar.",
+        "Can es igual para todos: He can cook (no 'cans').",
+        "El verbo va sin to: She can run (no 'can to run')."
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Can't: no sé / no puedo",
+      "rule": "Usamos can't (cannot) para decir lo que no sabemos o no podemos hacer.",
+      "formula": ["Sujeto", "can't", "verbo"],
+      "notes": [
+        "She can't drive. = Ella no sabe conducir.",
+        "Pregunta y permiso: Can I go out? = ¿Puedo salir?",
+        "Respuestas: Yes, you can. / No, you can't."
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "I can speak two languages.", "es": "Sé hablar dos idiomas."},
+        {"en": "My brother can play instruments.", "es": "Mi hermano sabe tocar instrumentos."},
+        {"en": "We can't drive.", "es": "No sabemos conducir."},
+        {"en": "Can you cook? Yes, I can.", "es": "¿Sabes cocinar? Sí."},
+        {"en": "Fish can't run.", "es": "Los peces no pueden correr."},
+        {"en": "Can I use your pen?", "es": "¿Puedo usar tu bolígrafo?"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex2",
+      "title": "Can or can't?",
+      "instructions": "Completa con can o can't.",
+      "items": [
+        {"q": "A fish ___ swim.", "a": "can"},
+        {"q": "A baby ___ drive a car.", "a": "can't"},
+        {"q": "A dog ___ play instruments.", "a": "can't"},
+        {"q": "A chef ___ cook very well.", "a": "can"},
+        {"q": "A horse ___ run fast.", "a": "can"}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Signs and instructions",
+      "items": [
+        {"word": "Stop!", "hint": "¡Para! / ¡Alto!", "image": {"prompt": "a red octagonal stop road sign without letters next to a crossing"}},
+        {"word": "Listen!", "hint": "¡Escucha!"},
+        {"word": "Open", "hint": "abre / abran"},
+        {"word": "Close", "hint": "cierra / cierren"},
+        {"word": "Sit down", "hint": "siéntate"},
+        {"word": "Look", "hint": "mira"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Imperativo: dar órdenes",
+      "rule": "Para dar una orden o instrucción usamos el verbo solo, sin sujeto.",
+      "formula": ["Verbo", "complemento"],
+      "notes": [
+        "Open your book. = Abre tu libro.",
+        "Negativo: Don't + verbo. Don't run! = ¡No corras!",
+        "Más amable con please: Listen, please."
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "Stop! The light is red.", "es": "¡Para! Está en rojo."},
+        {"en": "Listen to the teacher.", "es": "Escucha a la profesora."},
+        {"en": "Open the window, please.", "es": "Abre la ventana, por favor."},
+        {"en": "Don't run in the classroom!", "es": "¡No corras en el salón!"},
+        {"en": "Don't drive fast.", "es": "No conduzcas rápido."},
+        {"en": "Sit down and look at the board.", "es": "Siéntate y mira la pizarra."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "choice",
+      "id": "ex3",
+      "title": "Choose the instruction",
+      "instructions": "Elige la orden correcta para cada situación.",
+      "items": [
+        {"q": "The traffic light is red.", "options": ["Stop!", "Run!", "Open!"], "a": 0},
+        {"q": "The teacher is reading a story.", "options": ["Don't listen.", "Listen!", "Drive!"], "a": 1},
+        {"q": "It is very hot in the classroom.", "options": ["Close the window.", "Open the window."], "a": 1},
+        {"q": "You are at the swimming pool.", "options": ["Don't run!", "Cook!", "Drive!"], "a": 0},
+        {"q": "Class starts. Books on the table.", "options": ["Close your book.", "Don't look.", "Open your book."], "a": 2}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex4",
+      "title": "Your turn!",
+      "instructions": "Habla con un compañero.",
+      "prompts": [
+        "Ask your partner: Can you swim? Can you cook? Can you drive?",
+        "Say three things you can do and one thing you can't do.",
+        "Give your partner two instructions: Stand up! Open your book!",
+        "Ask for permission: Can I use your pen?"
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "Which sentence is correct?",
+      "emoji": "🏊‍♀️",
+      "options": ["She cans swim.", "She can swim.", "She can to swim."],
+      "a": 1
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Esta semana di en inglés tres cosas que sabes hacer: I can…"}
+  ],
+  "keyTerms": ["can", "can't", "swim", "drive", "speak languages", "play instruments", "run", "cook", "Stop", "Listen", "Open"]
+}

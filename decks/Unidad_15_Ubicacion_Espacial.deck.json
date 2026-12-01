@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "name": "Unidad_15_Ubicacion_Espacial",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Ubicación Espacial", "class": 15, "module": "Unidad 15", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a tidy bedroom with a cat sitting under the bed, a lamp on the desk and books on a shelf"}},
+    {"layout": "text", "title": "¿Qué vamos a aprender?", "bullets": [
+      "Nombrar objetos de la habitación y la oficina.",
+      "Decir dónde está algo: in, on, at, under...",
+      "Más preposiciones: next to, behind, in front of, between.",
+      "Preguntar: Where is the lamp? / Where are the books?",
+      "Your turn! Describe tu habitación en inglés."
+    ], "image": {"prompt": "a cozy home office with a desk, a chair, a computer, a lamp and a bookshelf"}},
+    {"layout": "vocab", "title": "Vocabulary (1)", "items": [
+      {"word": "bed", "hint": "cama", "image": {"prompt": "a single bed with a blue blanket and a pillow"}},
+      {"word": "desk", "hint": "escritorio", "image": {"prompt": "a wooden desk with drawers"}},
+      {"word": "chair", "hint": "silla", "image": {"prompt": "a simple office chair"}},
+      {"word": "lamp", "hint": "lámpara", "image": {"prompt": "a yellow desk lamp"}}
+    ]},
+    {"layout": "vocab", "title": "Vocabulary (2)", "items": [
+      {"word": "table", "hint": "mesa"},
+      {"word": "computer", "hint": "computadora"},
+      {"word": "bag", "hint": "bolso / mochila"},
+      {"word": "books", "hint": "libros"},
+      {"word": "shelf", "hint": "estante / repisa"},
+      {"word": "window", "hint": "ventana"}
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the words", "instructions": "Une cada palabra con su significado.", "pairs": [
+      {"left": "bed", "right": "cama"},
+      {"left": "desk", "right": "escritorio"},
+      {"left": "chair", "right": "silla"},
+      {"left": "lamp", "right": "lámpara"},
+      {"left": "table", "right": "mesa"},
+      {"left": "shelf", "right": "estante"},
+      {"left": "window", "right": "ventana"},
+      {"left": "bag", "right": "bolso"}
+    ]},
+    {"layout": "grammar", "title": "In, on, at", "rule": "Dicen dónde está algo. Van después de is / are.", "formula": ["Sujeto", "is / are", "in / on / at", "the + lugar"], "notes": [
+      "in = dentro de: The keys are in the bag.",
+      "on = encima de (tocando): The lamp is on the desk.",
+      "at = en un punto o sitio: She is at the desk.",
+      "at también para lugares: at home, at school, at work."
+    ]},
+    {"layout": "examples", "title": "Where is it?", "items": [
+      {"en": "Where is the lamp? It's on the table.", "es": "Está sobre la mesa."},
+      {"en": "Where are the books? On the shelf.", "es": "En el estante."},
+      {"en": "The pens are in the bag.", "es": "Los bolígrafos están dentro del bolso."},
+      {"en": "My dad is at work.", "es": "Mi papá está en el trabajo."},
+      {"en": "The teacher is at the door.", "es": "La profesora está en la puerta."}
+    ]},
+    {"layout": "grammar", "title": "Under, next to, behind", "rule": "Más posiciones de un objeto respecto a otro.", "formula": ["under = debajo de", "next to = al lado de", "behind = detrás de"], "notes": [
+      "The cat is under the bed.",
+      "The chair is next to the desk.",
+      "The bag is behind the door."
+    ]},
+    {"layout": "grammar", "title": "In front of, between", "rule": "in front of = delante de. between = entre dos cosas.", "formula": ["in front of + 1 cosa", "between A and B"], "notes": [
+      "The chair is in front of the computer.",
+      "The lamp is between the bed and the window.",
+      "Ojo: in front of son tres palabras."
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex2", "title": "Complete", "instructions": "Escribe la preposición: in, on, at, under, next to, behind, in front of, between.", "items": [
+      {"q": "The books are ___ the shelf. (encima)", "a": "on"},
+      {"q": "My phone is ___ my bag. (dentro)", "a": "in"},
+      {"q": "The cat is ___ the table. (debajo)", "a": "under"},
+      {"q": "The desk is ___ the bed and the window. (entre)", "a": "between"},
+      {"q": "The bag is ___ the door. (detrás)", "a": "behind"},
+      {"q": "I'm ___ home today. (lugar)", "a": "at"}
+    ]},
+    {"layout": "examples", "title": "My bedroom", "items": [
+      {"en": "My bed is next to the window.", "es": "Mi cama está al lado de la ventana."},
+      {"en": "The desk is in front of the bed.", "es": "El escritorio está delante de la cama."},
+      {"en": "The lamp is on the desk.", "es": "La lámpara está sobre el escritorio."},
+      {"en": "My shoes are under the bed.", "es": "Mis zapatos están debajo de la cama."},
+      {"en": "The chair is between the desk and the shelf.", "es": "La silla está entre el escritorio y el estante."}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex3", "title": "Choose the correct option", "items": [
+      {"q": "The computer is ___ the desk.", "options": ["on", "under", "at"], "a": 0},
+      {"q": "The keys are ___ my bag.", "options": ["between", "in", "behind"], "a": 1},
+      {"q": "She is ___ school now.", "options": ["on", "in front of", "at"], "a": 2},
+      {"q": "The chair is ___ the desk. (al lado)", "options": ["next to", "under", "on"], "a": 0},
+      {"q": "Where ___ the books?", "options": ["is", "are"], "a": 1}
+    ]},
+    {"layout": "table", "title": "Resumen", "header": ["Preposition", "Significado", "Example"], "rows": [
+      ["in", "dentro de", "in the bag"],
+      ["on", "encima de", "on the desk"],
+      ["at", "en (punto / sitio)", "at home, at the door"],
+      ["under", "debajo de", "under the bed"],
+      ["next to", "al lado de", "next to the window"],
+      ["behind", "detrás de", "behind the door"],
+      ["in front of", "delante de", "in front of the computer"],
+      ["between", "entre", "between the bed and the desk"]
+    ]},
+    {"layout": "exercise", "kind": "speak", "id": "ex4", "title": "Let's talk", "instructions": "En parejas: describe tu habitación u oficina.", "prompts": [
+      "Where is your bed? — It's next to ___.",
+      "What is on your desk?",
+      "What is under your bed?",
+      "Where are your books?"
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "El gato está debajo de la mesa. ¿Qué dices?", "emoji": "🐱", "options": ["The cat is on the table.", "The cat is under the table.", "The cat is behind the table.", "The cat is in the table."], "a": 1},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1"]},
+    {"layout": "closing", "title": "Well done!", "text": "Mira tu habitación y di dónde están tres cosas."}
+  ],
+  "keyTerms": ["in", "on", "at", "under", "next to", "behind", "in front of", "between", "bed", "desk", "chair", "lamp", "table", "computer", "bag", "books", "shelf", "window", "Where is the lamp?", "Where are the books?"]
+}

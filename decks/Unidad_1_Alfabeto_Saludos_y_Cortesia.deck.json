@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "name": "Unidad_1_Alfabeto_Saludos_y_Cortesia",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Alfabeto, Saludos y Cortesía",
+    "class": 1,
+    "module": "Unidad 1",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": {"prompt": "two smiling friends waving hello to each other in a sunny schoolyard"}
+    },
+    {
+      "layout": "text",
+      "title": "¿Qué vamos a aprender?",
+      "bullets": [
+        "El abecedario en inglés y cómo suena.",
+        "Deletrear tu nombre: How do you spell it?",
+        "Saludar y despedirte: Hello, Good morning, Goodbye.",
+        "Usar Mr., Mrs. y Ms. con respeto.",
+        "Ser amable: Please, Thank you, Excuse me."
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "The alphabet",
+      "header": ["Letras", "Suenan como…", "Pista"],
+      "rows": [
+        ["A, H, J, K", "ei", "como en \"day\""],
+        ["B, C, D, E, G, P, T, V, Z", "i", "como en \"see\""],
+        ["F, L, M, N, S, X", "e", "ef, el, em, en, es, eks"],
+        ["I, Y", "ai", "como en \"my\""],
+        ["O", "ou", "como en \"go\""],
+        ["Q, U, W", "iu", "kiu, iu, dábel-iu"],
+        ["R", "ar", "como en \"car\""]
+      ]
+    },
+    {
+      "layout": "text",
+      "title": "Letras que confunden",
+      "bullets": [
+        "E se dice \"i\" (como see).",
+        "I se dice \"ai\" (como my).",
+        "G se dice \"yi\"; J se dice \"yei\".",
+        "H se dice \"eich\".",
+        "W se dice \"dábel-iu\" (double u).",
+        "Y se dice \"uai\" (como why)."
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "How do you spell it?",
+      "items": [
+        {"en": "What's your name?", "es": "¿Cómo te llamas?"},
+        {"en": "My name is Laura.", "es": "Me llamo Laura."},
+        {"en": "How do you spell it?", "es": "¿Cómo se escribe?"},
+        {"en": "L - A - U - R - A.", "es": "Se dice: el, ei, iu, ar, ei."},
+        {"en": "B - E - double L - A.", "es": "Dos letras iguales: double L = dos L."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match the letters",
+      "instructions": "Une cada letra con su sonido.",
+      "pairs": [
+        {"left": "E", "right": "i"},
+        {"left": "I", "right": "ai"},
+        {"left": "G", "right": "yi"},
+        {"left": "J", "right": "yei"},
+        {"left": "H", "right": "eich"},
+        {"left": "Y", "right": "uai"},
+        {"left": "R", "right": "ar"}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Greetings",
+      "items": [
+        {"word": "Hello", "hint": "hola", "image": {"prompt": "a boy and a girl smiling and waving hello to each other"}},
+        {"word": "Hi", "hint": "hola (informal)"},
+        {"word": "Good morning", "hint": "buenos días", "image": {"prompt": "a woman stretching happily next to a window as the sun rises in the morning"}},
+        {"word": "Good afternoon", "hint": "buenas tardes"},
+        {"word": "Good evening", "hint": "buenas noches (al llegar)"}
+      ]
+    },
+    {
+      "layout": "text",
+      "title": "Goodbyes",
+      "bullets": [
+        "Goodbye = adiós.",
+        "Bye = chao (informal).",
+        "See you later = hasta luego.",
+        "See you tomorrow = hasta mañana.",
+        "Good night = buenas noches (al irte o al dormir)."
+      ],
+      "image": {"prompt": "a child waving goodbye to friends at the school gate in the afternoon"}
+    },
+    {
+      "layout": "grammar",
+      "title": "Mr., Mrs. y Ms.",
+      "rule": "Son títulos de respeto. Van antes del apellido, no del nombre.",
+      "formula": ["Saludo", "Mr. / Mrs. / Ms.", "Apellido"],
+      "notes": [
+        "Mr. = señor (un hombre).",
+        "Mrs. = señora (mujer casada).",
+        "Ms. = señora o señorita (sin decir si está casada).",
+        "Good morning, Mrs. Brown."
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Be polite!",
+      "items": [
+        {"word": "Please", "hint": "por favor"},
+        {"word": "Thank you", "hint": "gracias", "image": {"prompt": "a girl receiving a gift with both hands and smiling gratefully"}},
+        {"word": "You're welcome", "hint": "de nada"},
+        {"word": "Excuse me", "hint": "disculpe / con permiso", "image": {"prompt": "a young man politely raising his hand to get the attention of a woman on the street"}},
+        {"word": "Sorry", "hint": "perdón / lo siento"}
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "A short dialogue",
+      "items": [
+        {"en": "Good morning, Mrs. Brown.", "es": "Buenos días, señora Brown."},
+        {"en": "Hello! Excuse me, what's your name?", "es": "¡Hola! Disculpa, ¿cómo te llamas?"},
+        {"en": "I'm Mr. Ruiz. R - U - I - Z.", "es": "Soy el señor Ruiz. Ar, iu, ai, zi."},
+        {"en": "A pen, please.", "es": "Un bolígrafo, por favor."},
+        {"en": "Thank you! — You're welcome.", "es": "¡Gracias! — De nada."},
+        {"en": "Goodbye, Mr. Ruiz. See you tomorrow!", "es": "Adiós, señor Ruiz. ¡Hasta mañana!"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex2",
+      "title": "Complete the dialogue",
+      "instructions": "Completa con la palabra que falta.",
+      "items": [
+        {"q": "___ morning, Mr. Smith.", "a": "Good"},
+        {"q": "___ me, what's your name?", "a": "Excuse"},
+        {"q": "My name is Ana. How do you ___ it?", "a": "spell"},
+        {"q": "A coffee, ___.", "a": "please"},
+        {"q": "Thank you! — You're ___.", "a": "welcome"},
+        {"q": "Good ___! Sleep well.", "a": "night"}
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "Son las 8 a.m. ¿Qué dices?",
+      "emoji": "🌅",
+      "options": ["Good night", "Good morning", "Good evening"],
+      "a": 1
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex3",
+      "title": "Your turn!",
+      "instructions": "Practica en parejas.",
+      "prompts": [
+        "Say hello to a partner and spell your name.",
+        "Spell your last name: My last name is…",
+        "Greet your teacher: Good morning, Ms. / Mr. …",
+        "Ask for a pen. Use please and thank you."
+      ]
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Saluda en inglés esta semana: Hello, Good morning, Thank you!"}
+  ],
+  "keyTerms": [
+    "Hello", "Hi", "Good morning", "Good afternoon", "Good evening", "Good night",
+    "Goodbye", "Bye", "See you later", "See you tomorrow",
+    "Mr.", "Mrs.", "Ms.",
+    "Please", "Thank you", "You're welcome", "Excuse me", "Sorry",
+    "How do you spell it?", "double L"
+  ]
+}

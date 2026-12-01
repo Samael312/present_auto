@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "name": "Unidad_16_Acciones_en_el_Momento_Presente",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Acciones en el Momento Presente",
+    "class": 16,
+    "module": "Unidad 16",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {"layout": "cover"},
+    {
+      "layout": "text",
+      "title": "¿Qué es el Present Continuous?",
+      "bullets": [
+        "Sirve para hablar de lo que pasa ahora mismo.",
+        "En español: estoy leyendo, está lloviendo.",
+        "Se forma con am / is / are + verbo con -ing.",
+        "Example: I am reading now.",
+        "Hoy: afirmativas, negativas y preguntas."
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Action verbs",
+      "items": [
+        {"word": "reading", "hint": "leyendo", "image": {"prompt": "a boy sitting on a chair reading a book"}},
+        {"word": "talking", "hint": "hablando / conversando", "image": {"prompt": "two friends talking to each other and smiling"}},
+        {"word": "watching TV", "hint": "viendo la tele", "image": {"prompt": "a family sitting on a sofa watching television"}},
+        {"word": "working", "hint": "trabajando", "image": {"prompt": "a woman working on a laptop at a desk in an office"}}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match the words",
+      "instructions": "Une cada acción con su significado.",
+      "pairs": [
+        {"left": "reading", "right": "leyendo"},
+        {"left": "talking", "right": "hablando"},
+        {"left": "watching TV", "right": "viendo la tele"},
+        {"left": "working", "right": "trabajando"},
+        {"left": "eating", "right": "comiendo"},
+        {"left": "sleeping", "right": "durmiendo"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Afirmativa: ¿cómo se forma?",
+      "rule": "Sujeto + am / is / are + verbo con -ing.",
+      "formula": ["I + am", "He / She / It + is", "You / We / They + are", "verbo + -ing"],
+      "notes": [
+        "read → reading · talk → talking",
+        "Si termina en -e, quita la e: write → writing.",
+        "Algunos doblan la consonante: run → running, sit → sitting."
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "I am reading a book.", "es": "Estoy leyendo un libro."},
+        {"en": "She is talking on the phone.", "es": "Ella está hablando por teléfono."},
+        {"en": "We are watching TV.", "es": "Estamos viendo la tele."},
+        {"en": "My dad is working now.", "es": "Mi papá está trabajando ahora."},
+        {"en": "They're talking in the kitchen.", "es": "Ellos están hablando en la cocina."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex2",
+      "title": "Complete",
+      "instructions": "Completa con am, is o are + verbo con -ing.",
+      "items": [
+        {"q": "I ___ (read) a book.", "a": "am reading"},
+        {"q": "She ___ (work) at the office.", "a": "is working"},
+        {"q": "We ___ (watch) TV.", "a": "are watching"},
+        {"q": "Tom ___ (talk) to his friend.", "a": "is talking"},
+        {"q": "They ___ (eat) pizza.", "a": "are eating"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Negativa: no está pasando",
+      "rule": "Pon not después de am / is / are.",
+      "formula": ["Sujeto", "am not / isn't / aren't", "verbo + -ing"],
+      "notes": [
+        "is not = isn't · are not = aren't",
+        "Con I siempre: I'm not (nunca I amn't)."
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Negative examples",
+      "items": [
+        {"en": "I'm not working today.", "es": "Hoy no estoy trabajando."},
+        {"en": "He isn't watching TV.", "es": "Él no está viendo la tele."},
+        {"en": "We aren't talking.", "es": "No estamos hablando."},
+        {"en": "She isn't reading, she's sleeping.", "es": "Ella no está leyendo, está durmiendo."}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "The weather",
+      "items": [
+        {"word": "sunny", "hint": "soleado", "image": {"prompt": "a bright sun shining over a green park on a clear day"}},
+        {"word": "rainy", "hint": "lluvioso", "image": {"prompt": "a girl with a yellow umbrella walking in the rain"}},
+        {"word": "cold", "hint": "frío", "image": {"prompt": "a boy in a scarf and hat shivering in the snow"}},
+        {"word": "hot", "hint": "caluroso", "image": {"prompt": "a sweating man with an ice cream under a strong summer sun"}}
+      ]
+    },
+    {
+      "layout": "text",
+      "title": "¿Cómo está el tiempo?",
+      "bullets": [
+        "Pregunta: What's the weather like?",
+        "It's sunny. / It's rainy. / It's cold. / It's hot.",
+        "Ahora mismo: It is raining. = Está lloviendo.",
+        "It isn't raining, it's sunny.",
+        "Mezcla: It's cold, so I'm watching TV at home."
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "choice",
+      "id": "ex3",
+      "title": "Choose",
+      "instructions": "Elige la opción correcta.",
+      "items": [
+        {"q": "Take an umbrella! It's ___.", "options": ["sunny", "rainy", "hot"], "a": 1},
+        {"q": "It ___ raining now.", "options": ["is", "are", "am"], "a": 0},
+        {"q": "Wear a coat! It's ___.", "options": ["hot", "cold", "sunny"], "a": 1},
+        {"q": "It's raining. We ___ playing.", "options": ["isn't", "aren't", "am not"], "a": 1},
+        {"q": "Go to the beach! It's ___.", "options": ["cold", "hot", "rainy"], "a": 1}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Preguntas: ¿qué está pasando?",
+      "rule": "Pon am / is / are delante del sujeto.",
+      "formula": ["Am / Is / Are", "sujeto", "verbo + -ing", "?"],
+      "notes": [
+        "Is she reading? → Yes, she is. / No, she isn't.",
+        "Are you working? → Yes, I am. / No, I'm not.",
+        "What are you doing? = ¿Qué estás haciendo?"
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Questions and answers",
+      "items": [
+        {"en": "Are you watching TV? — Yes, I am.", "es": "¿Estás viendo la tele? — Sí."},
+        {"en": "Is it raining? — No, it isn't. It's sunny.", "es": "¿Está lloviendo? — No. Hace sol."},
+        {"en": "Is your mom working? — Yes, she is.", "es": "¿Tu mamá está trabajando? — Sí."},
+        {"en": "Are they talking? — No, they aren't.", "es": "¿Están hablando? — No."},
+        {"en": "What is he doing? — He's reading.", "es": "¿Qué está haciendo? — Está leyendo."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex4",
+      "title": "Your turn!",
+      "instructions": "Responde en voz alta con tu compañero.",
+      "prompts": [
+        "What are you doing now? I'm…",
+        "What's the weather like today? It's…",
+        "Is your family watching TV now?",
+        "What is your best friend doing now?"
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "What's the weather like?",
+      "emoji": "🌧️☂️",
+      "options": ["It's sunny.", "It's raining.", "It's hot."],
+      "a": 1
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Esta semana di en inglés qué estás haciendo: I'm…"}
+  ],
+  "keyTerms": ["Present Continuous", "reading", "talking", "watching TV", "working", "rainy", "sunny", "cold", "hot", "am", "is", "are", "isn't", "aren't", "-ing"]
+}

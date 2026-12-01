@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "name": "Unidad_9_Rutinas_Diarias_y_Habitos",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Rutinas Diarias y Hábitos", "class": 9, "module": "Unidad 9", "level": "A1"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a cheerful girl stretching next to her bed in the morning sun, an alarm clock on the nightstand"}},
+    {"layout": "text", "title": "¿Qué es el Present Simple?", "bullets": [
+      "Es el presente para hablar de rutinas y hábitos.",
+      "Cosas que hacemos todos los días o siempre.",
+      "Example: I wake up at 7.",
+      "Example: She studies English every day.",
+      "Palabras útiles: every day, every morning, at night."
+    ]},
+    {"layout": "vocab", "title": "Daily routine (1)", "items": [
+      {"word": "wake up", "hint": "despertarse", "image": {"prompt": "a boy waking up in bed and yawning, alarm clock ringing"}},
+      {"word": "have breakfast", "hint": "desayunar", "image": {"prompt": "a family eating breakfast at a kitchen table with cereal, toast and orange juice"}},
+      {"word": "go to work", "hint": "ir al trabajo", "image": {"prompt": "a woman with a briefcase walking to an office building"}}
+    ]},
+    {"layout": "vocab", "title": "Daily routine (2)", "items": [
+      {"word": "study", "hint": "estudiar", "image": {"prompt": "a student studying at a desk with books and a notebook"}},
+      {"word": "cook", "hint": "cocinar", "image": {"prompt": "a man cooking vegetables in a pan in a kitchen"}},
+      {"word": "sleep", "hint": "dormir", "image": {"prompt": "a child sleeping peacefully in bed at night with the moon in the window"}}
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the verbs", "instructions": "Une cada verbo con su significado.", "pairs": [
+      {"left": "wake up", "right": "despertarse"},
+      {"left": "have breakfast", "right": "desayunar"},
+      {"left": "go to work", "right": "ir al trabajo"},
+      {"left": "study", "right": "estudiar"},
+      {"left": "cook", "right": "cocinar"},
+      {"left": "sleep", "right": "dormir"}
+    ]},
+    {"layout": "grammar", "title": "I, you, we, they", "rule": "Con I, you, we y they el verbo va igual, sin cambios.", "formula": ["I / You / We / They", "verbo base", "complemento"], "notes": [
+      "I wake up at 7.",
+      "We have breakfast at home.",
+      "They go to work by bus."
+    ]},
+    {"layout": "grammar", "title": "He, she, it: ¡ojo!", "rule": "Con he, she e it el verbo lleva -s al final.", "formula": ["He / She / It", "verbo + s / es", "complemento"], "notes": [
+      "He wakes up at 6.",
+      "She cooks dinner.",
+      "It sleeps on the sofa. (the cat)"
+    ]},
+    {"layout": "table", "title": "Reglas de la tercera persona", "header": ["Regla", "Verbo", "He / She / It"], "rows": [
+      ["La mayoría: + s", "cook / sleep", "cooks / sleeps"],
+      ["Verbo con 2 palabras: + s al primero", "wake up", "wakes up"],
+      ["Termina en o, sh, ch, x: + es", "go / watch", "goes / watches"],
+      ["Consonante + y: y → ies", "study", "studies"],
+      ["Irregular", "have", "has"]
+    ]},
+    {"layout": "examples", "title": "Anna's routine", "items": [
+      {"en": "Anna wakes up at 7 every morning.", "es": "Anna se despierta a las 7 cada mañana."},
+      {"en": "She has breakfast with her family.", "es": "Desayuna con su familia."},
+      {"en": "She goes to work by bus.", "es": "Va al trabajo en autobús."},
+      {"en": "In the evening, she studies English.", "es": "Por la tarde, estudia inglés."},
+      {"en": "Her husband cooks dinner.", "es": "Su esposo cocina la cena."},
+      {"en": "They sleep at 11 at night.", "es": "Duermen a las 11 de la noche."}
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex2", "title": "Complete", "instructions": "Completa con el verbo en la forma correcta.", "items": [
+      {"q": "Tom ___ up at 6. (wake)", "a": "wakes"},
+      {"q": "I ___ breakfast at 8. (have)", "a": "have"},
+      {"q": "My mother ___ to work by car. (go)", "a": "goes"},
+      {"q": "Lucy ___ English every day. (study)", "a": "studies"},
+      {"q": "We ___ dinner together. (cook)", "a": "cook"},
+      {"q": "The baby ___ a lot. (sleep)", "a": "sleeps"}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex3", "title": "Choose the verb", "instructions": "Elige la opción correcta.", "items": [
+      {"q": "She ___ breakfast at home.", "options": ["have", "has"], "a": 1},
+      {"q": "They ___ to work at 9.", "options": ["go", "goes"], "a": 0},
+      {"q": "My brother ___ math.", "options": ["studys", "studies"], "a": 1},
+      {"q": "You ___ very well!", "options": ["cook", "cooks"], "a": 0},
+      {"q": "He ___ up early.", "options": ["wake", "wakes"], "a": 1}
+    ]},
+    {"layout": "exercise", "kind": "speak", "id": "ex4", "title": "Your turn!", "instructions": "Cuenta tu rutina y la de alguien de tu familia.", "prompts": [
+      "What time do you wake up?",
+      "Do you have breakfast at home?",
+      "What does your mother or father do in the morning?",
+      "When do you study English?"
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Which sentence is correct?", "emoji": "⏰☀️", "options": ["He wake up at 7.", "He wakes up at 7.", "He wakes ups at 7."], "a": 1},
+    {"layout": "quiz", "id": "q2", "question": "go → he ___", "emoji": "🚌💼", "options": ["gos", "goes", "go"], "a": 1},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1", "q2"]},
+    {"layout": "closing", "title": "Great job!", "text": "Escribe tu rutina con 5 frases esta semana."}
+  ],
+  "keyTerms": ["Present Simple", "wake up", "have breakfast", "go to work", "study", "cook", "sleep", "he", "she", "it", "wakes up", "has", "goes", "studies", "cooks", "sleeps", "every day"]
+}

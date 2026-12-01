@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "name": "Unidad_3_Informacion_Personal_y_Preguntas_Directas",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Información Personal y Preguntas Directas",
+    "class": 3,
+    "module": "Unidad 3",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": {"prompt": "a young woman with a clipboard interviewing a smiling man across a small table, no speech bubbles"}
+    },
+    {
+      "layout": "text",
+      "title": "¿Qué vamos a aprender?",
+      "bullets": [
+        "Negar con to be: I am not, he isn't…",
+        "Hacer preguntas: Are you…? Is she…?",
+        "Responder corto: Yes, I am. / No, I'm not.",
+        "Estado civil: single, married…",
+        "Personalidad: kind, quiet, friendly…",
+        "Datos de contacto: email, phone number, address."
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "To be en negativo",
+      "rule": "Para negar, ponemos not después de am, is o are.",
+      "formula": ["Sujeto", "am / is / are", "not", "complemento"],
+      "notes": [
+        "I am not → I'm not",
+        "he / she / it is not → isn't",
+        "you / we / they are not → aren't",
+        "✗ I amn't  ✓ I'm not"
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "I am not a teacher.", "es": "Yo no soy profesor/a."},
+        {"en": "I'm not married. I'm single.", "es": "No estoy casado/a. Estoy soltero/a."},
+        {"en": "She isn't quiet. She's very friendly.", "es": "Ella no es callada. Es muy simpática."},
+        {"en": "He isn't from Spain.", "es": "Él no es de España."},
+        {"en": "We aren't students.", "es": "Nosotros no somos estudiantes."},
+        {"en": "They aren't divorced.", "es": "Ellos no están divorciados."}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Marital status",
+      "items": [
+        {"word": "single", "hint": "soltero/a", "image": {"prompt": "a happy young man standing alone holding a cup of coffee"}},
+        {"word": "married", "hint": "casado/a", "image": {"prompt": "a smiling couple showing their wedding rings"}},
+        {"word": "divorced", "hint": "divorciado/a"}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Personality",
+      "items": [
+        {"word": "kind", "hint": "amable", "image": {"prompt": "a girl helping an old woman carry her shopping bags"}},
+        {"word": "quiet", "hint": "callado/a, tranquilo/a", "image": {"prompt": "a calm boy reading a book silently in a corner"}},
+        {"word": "friendly", "hint": "simpático/a", "image": {"prompt": "a smiling woman waving hello to her neighbors"}},
+        {"word": "funny", "hint": "divertido/a, gracioso/a"},
+        {"word": "shy", "hint": "tímido/a"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match",
+      "instructions": "Une cada palabra con su significado.",
+      "pairs": [
+        {"left": "single", "right": "soltero/a"},
+        {"left": "married", "right": "casado/a"},
+        {"left": "divorced", "right": "divorciado/a"},
+        {"left": "kind", "right": "amable"},
+        {"left": "quiet", "right": "callado/a"},
+        {"left": "friendly", "right": "simpático/a"},
+        {"left": "funny", "right": "divertido/a"},
+        {"left": "shy", "right": "tímido/a"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Preguntas con to be",
+      "rule": "Para preguntar, ponemos am, is o are antes del sujeto.",
+      "formula": ["Am / Is / Are", "sujeto", "complemento", "?"],
+      "notes": [
+        "You are single. → Are you single?",
+        "She is kind. → Is she kind?",
+        "They are married. → Are they married?"
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "Short answers",
+      "header": ["Pregunta", "Sí ✓", "No ✗"],
+      "rows": [
+        ["Are you single?", "Yes, I am.", "No, I'm not."],
+        ["Is he married?", "Yes, he is.", "No, he isn't."],
+        ["Is she friendly?", "Yes, she is.", "No, she isn't."],
+        ["Are you students?", "Yes, we are.", "No, we aren't."],
+        ["Are they quiet?", "Yes, they are.", "No, they aren't."]
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Contact information",
+      "items": [
+        {"word": "email", "hint": "correo electrónico"},
+        {"word": "phone number", "hint": "número de teléfono", "image": {"prompt": "a hand holding a smartphone showing a dial pad"}},
+        {"word": "address", "hint": "dirección", "image": {"prompt": "a small house with a mailbox in front of it on a quiet street"}}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex2",
+      "title": "Complete",
+      "instructions": "Completa con la forma correcta de to be.",
+      "items": [
+        {"q": "___ you married? — No, I'm not.", "a": "Are"},
+        {"q": "She ___ shy. She's very friendly.", "a": "isn't"},
+        {"q": "Is he kind? — Yes, he ___.", "a": "is"},
+        {"q": "We ___ divorced. We're married.", "a": "aren't"},
+        {"q": "___ this your phone number? — Yes, it is.", "a": "Is"}
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "A short interview",
+      "items": [
+        {"en": "Are you married? — No, I'm not.", "es": "¿Estás casado/a? — No."},
+        {"en": "Are you shy? — Yes, I am.", "es": "¿Eres tímido/a? — Sí."},
+        {"en": "What's your phone number?", "es": "¿Cuál es tu número de teléfono?"},
+        {"en": "What's your email?", "es": "¿Cuál es tu correo?"},
+        {"en": "What's your address?", "es": "¿Cuál es tu dirección?"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "choice",
+      "id": "ex3",
+      "title": "Choose",
+      "instructions": "Elige la opción correcta.",
+      "items": [
+        {"q": "___ she single?", "options": ["Are", "Is", "Am"], "a": 1},
+        {"q": "Are they friendly? — Yes, they ___.", "options": ["are", "is", "aren't"], "a": 0},
+        {"q": "I ___ married.", "options": ["isn't", "aren't", "am not"], "a": 2},
+        {"q": "Is your address 5 Main Street? — No, it ___.", "options": ["isn't", "aren't", "not"], "a": 0},
+        {"q": "Are you quiet? — No, I ___.", "options": ["am", "'m not", "isn't"], "a": 1}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex4",
+      "title": "Your turn!",
+      "instructions": "Pregunta a un compañero y responde con short answers.",
+      "prompts": [
+        "Are you married or single?",
+        "Are you shy? Are you friendly?",
+        "Is your best friend funny? Is he/she kind?",
+        "What's your email? What's your phone number?"
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "Is she quiet?",
+      "emoji": "🥳",
+      "options": ["Yes, she is.", "No, she isn't.", "No, she aren't."],
+      "a": 1
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1"]},
+    {"layout": "closing", "title": "Well done!", "text": "Practica: pregunta a alguien Are you…? esta semana."}
+  ],
+  "keyTerms": ["to be", "am not", "I'm not", "isn't", "aren't", "Are you", "Is she", "Yes, I am", "No, I'm not", "single", "married", "divorced", "kind", "quiet", "friendly", "funny", "shy", "email", "phone number", "address"]
+}

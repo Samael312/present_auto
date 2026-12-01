@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "name": "Unidad_20_Estados_y_Situaciones_Pasadas",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Estados y Situaciones Pasadas", "class": 20, "module": "Unidad 20", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a tired student yawning next to a happy student waving, with a wall calendar showing yesterday"}},
+    {"layout": "section", "title": "Talking about the past", "subtitle": "¿Cómo estabas ayer? Was / Were"},
+    {"layout": "text", "title": "Del presente al pasado", "bullets": [
+      "El verbo to be también tiene pasado.",
+      "am / is → was",
+      "are → were",
+      "Today I am happy. → Yesterday I was happy.",
+      "Today they are busy. → Yesterday they were busy."
+    ]},
+    {"layout": "vocab", "title": "Feelings and states", "items": [
+      {"word": "happy", "hint": "feliz, contento", "image": {"prompt": "a smiling child jumping with joy"}},
+      {"word": "tired", "hint": "cansado", "image": {"prompt": "a tired man yawning on a sofa"}},
+      {"word": "sick", "hint": "enfermo", "image": {"prompt": "a sick girl in bed with a thermometer and a blanket"}},
+      {"word": "busy", "hint": "ocupado", "image": {"prompt": "a busy woman at a desk with many papers and a phone"}}
+    ]},
+    {"layout": "table", "title": "Time expressions", "header": ["English", "Español", "Example"], "rows": [
+      ["yesterday", "ayer", "I was tired yesterday."],
+      ["last night", "anoche", "She was sick last night."],
+      ["last week", "la semana pasada", "We were busy last week."],
+      ["two days ago", "hace dos días", "They were happy two days ago."]
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the words", "instructions": "Une cada palabra con su significado.", "pairs": [
+      {"left": "happy", "right": "feliz"},
+      {"left": "tired", "right": "cansado"},
+      {"left": "sick", "right": "enfermo"},
+      {"left": "busy", "right": "ocupado"},
+      {"left": "yesterday", "right": "ayer"},
+      {"left": "last night", "right": "anoche"}
+    ]},
+    {"layout": "grammar", "title": "Afirmativo: was / were", "rule": "Usamos was y were para estados o situaciones del pasado.", "formula": ["I / he / she / it + was", "you / we / they + were"], "notes": ["El complemento suele ser un estado: happy, tired, sick, busy.", "La expresión de tiempo va al final: yesterday, last week."]},
+    {"layout": "examples", "title": "Examples", "items": [
+      {"en": "I was happy yesterday.", "es": "Yo estaba feliz ayer."},
+      {"en": "She was sick last week.", "es": "Ella estuvo enferma la semana pasada."},
+      {"en": "We were tired last night.", "es": "Estábamos cansados anoche."},
+      {"en": "They were busy three days ago.", "es": "Ellos estaban ocupados hace tres días."}
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex2", "title": "Complete: was or were?", "instructions": "Completa con was o were.", "items": [
+      {"q": "I ___ tired last night.", "a": "was"},
+      {"q": "My parents ___ busy yesterday.", "a": "were"},
+      {"q": "Tom ___ sick last week.", "a": "was"},
+      {"q": "We ___ happy two days ago.", "a": "were"},
+      {"q": "You ___ busy yesterday.", "a": "were"},
+      {"q": "The dog ___ tired last night.", "a": "was"}
+    ]},
+    {"layout": "grammar", "title": "Negativo: wasn't / weren't", "rule": "Para negar, añadimos not después de was o were.", "formula": ["was not = wasn't", "were not = weren't"], "notes": ["I wasn't sick yesterday.", "They weren't busy last week."]},
+    {"layout": "grammar", "title": "Preguntas con was / were", "rule": "Para preguntar, ponemos Was o Were antes del sujeto.", "formula": ["Was / Were", "sujeto", "estado + tiempo?"], "notes": ["Was she tired last night? → Yes, she was. / No, she wasn't.", "Were you busy yesterday? → Yes, I was. / No, I wasn't."]},
+    {"layout": "examples", "title": "Negatives and questions", "items": [
+      {"en": "He wasn't happy yesterday.", "es": "Él no estaba feliz ayer."},
+      {"en": "We weren't sick last week.", "es": "No estuvimos enfermos la semana pasada."},
+      {"en": "Were they tired? — Yes, they were.", "es": "¿Estaban cansados? — Sí."},
+      {"en": "Was Ana busy? — No, she wasn't.", "es": "¿Ana estaba ocupada? — No."}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex3", "title": "Choose the correct option", "items": [
+      {"q": "___ you tired last night?", "options": ["Was", "Were"], "a": 1},
+      {"q": "She ___ sick yesterday. She was at school.", "options": ["wasn't", "weren't"], "a": 0},
+      {"q": "Was he busy last week? — No, he ___.", "options": ["wasn't", "weren't", "isn't"], "a": 0},
+      {"q": "My friends ___ happy two days ago. They were sad.", "options": ["wasn't", "weren't"], "a": 1},
+      {"q": "___ it cold yesterday?", "options": ["Was", "Were"], "a": 0}
+    ]},
+    {"layout": "exercise", "kind": "speak", "id": "ex4", "title": "Let's talk", "instructions": "Your turn! Responde con frases completas.", "prompts": [
+      "How were you yesterday? — Yesterday I was…",
+      "Were you busy last week?",
+      "Was your family happy last night?",
+      "When were you sick? — I was sick… ago."
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Last night I ___ very tired.", "emoji": "🌙😴", "options": ["am", "was", "were", "is"], "a": 1},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Cuéntale a alguien cómo estabas ayer: Yesterday I was…"}
+  ],
+  "keyTerms": ["was", "were", "wasn't", "weren't", "happy", "tired", "sick", "busy", "yesterday", "last night", "last week", "ago"]
+}

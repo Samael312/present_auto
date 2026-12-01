@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "name": "Unidad_7_Organizacion_del_Tiempo_y_Fechas",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Organización del Tiempo y Fechas", "class": 7, "module": "Unidad 7", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a big wall calendar next to a round wall clock and a smiling student writing in a planner"}},
+    {"layout": "text", "title": "¿Qué vamos a aprender?", "bullets": [
+      "Los días de la semana y los momentos del día.",
+      "Los meses del año y las estaciones.",
+      "Números ordinales para decir fechas: first, second, third…",
+      "Preguntar y decir la hora: What time is it?",
+      "Usar in, on y at con el tiempo.",
+      "Your turn! ¿Qué día es tu cumpleaños?"
+    ]},
+    {"layout": "table", "title": "Days of the week", "header": ["Día", "Español", "Abreviatura"], "rows": [
+      ["Monday", "lunes", "Mon"],
+      ["Tuesday", "martes", "Tue"],
+      ["Wednesday", "miércoles", "Wed"],
+      ["Thursday", "jueves", "Thu"],
+      ["Friday", "viernes", "Fri"],
+      ["Saturday", "sábado", "Sat"],
+      ["Sunday", "domingo", "Sun"]
+    ]},
+    {"layout": "vocab", "title": "Momentos del día", "items": [
+      {"word": "morning", "hint": "mañana", "image": {"prompt": "a child waking up and stretching in bed while the sun rises outside the window"}},
+      {"word": "afternoon", "hint": "tarde", "image": {"prompt": "children playing in a sunny park in the afternoon"}},
+      {"word": "evening", "hint": "tarde-noche (al anochecer)"},
+      {"word": "night", "hint": "noche", "image": {"prompt": "a child sleeping in bed with the moon and stars outside the window"}}
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the words", "instructions": "Une cada palabra en inglés con su significado.", "pairs": [
+      {"left": "Monday", "right": "lunes"},
+      {"left": "Wednesday", "right": "miércoles"},
+      {"left": "Thursday", "right": "jueves"},
+      {"left": "Sunday", "right": "domingo"},
+      {"left": "afternoon", "right": "tarde"},
+      {"left": "night", "right": "noche"}
+    ]},
+    {"layout": "table", "title": "Months of the year", "header": ["Mes", "Español", "Mes", "Español"], "rows": [
+      ["January", "enero", "July", "julio"],
+      ["February", "febrero", "August", "agosto"],
+      ["March", "marzo", "September", "septiembre"],
+      ["April", "abril", "October", "octubre"],
+      ["May", "mayo", "November", "noviembre"],
+      ["June", "junio", "December", "diciembre"]
+    ]},
+    {"layout": "vocab", "title": "Seasons", "items": [
+      {"word": "spring", "hint": "primavera", "image": {"prompt": "a tree with pink flowers and birds in a green park in spring"}},
+      {"word": "summer", "hint": "verano", "image": {"prompt": "a sunny beach with a beach umbrella, a bucket and a sand castle"}},
+      {"word": "autumn / fall", "hint": "otoño", "image": {"prompt": "a tree with orange and brown leaves falling on the ground"}},
+      {"word": "winter", "hint": "invierno", "image": {"prompt": "a child in a warm coat and scarf building a snowman"}}
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex2", "title": "Complete", "instructions": "Escribe el mes o la estación que falta.", "items": [
+      {"q": "January, February, ___, April.", "a": "March"},
+      {"q": "The month after June is ___.", "a": "July"},
+      {"q": "The last month of the year is ___.", "a": "December"},
+      {"q": "It is hot and sunny in ___.", "a": "summer"},
+      {"q": "It is cold and it snows in ___.", "a": "winter"}
+    ]},
+    {"layout": "table", "title": "Ordinal numbers", "header": ["Número", "Ordinal", "Número", "Ordinal"], "rows": [
+      ["1st", "first", "12th", "twelfth"],
+      ["2nd", "second", "20th", "twentieth"],
+      ["3rd", "third", "21st", "twenty-first"],
+      ["4th", "fourth", "22nd", "twenty-second"],
+      ["5th", "fifth", "23rd", "twenty-third"],
+      ["9th", "ninth", "31st", "thirty-first"]
+    ]},
+    {"layout": "examples", "title": "Decir la fecha", "items": [
+      {"en": "Today is Monday, March 15th.", "es": "Hoy es lunes 15 de marzo."},
+      {"en": "My birthday is on May 3rd.", "es": "Mi cumpleaños es el 3 de mayo."},
+      {"en": "We say: the third of May.", "es": "Se dice: el tercero de mayo (el 3 de mayo)."},
+      {"en": "Christmas is on December 25th.", "es": "Navidad es el 25 de diciembre."},
+      {"en": "When is your birthday? It's on July 1st.", "es": "¿Cuándo es tu cumpleaños? Es el 1 de julio."}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex3", "title": "Choose the ordinal", "instructions": "Elige la forma correcta.", "items": [
+      {"q": "My birthday is on May ___ (3).", "options": ["three", "third", "threeth"], "a": 1},
+      {"q": "Today is April ___ (1).", "options": ["first", "one", "oneth"], "a": 0},
+      {"q": "Christmas is on December ___ (25).", "options": ["twenty-five", "twenty-fifth", "twenty-fiveth"], "a": 1},
+      {"q": "February ___ (2) is a Friday.", "options": ["second", "two", "twoth"], "a": 0},
+      {"q": "The class is on June ___ (12).", "options": ["twelve", "twelveth", "twelfth"], "a": 2}
+    ]},
+    {"layout": "grammar", "title": "¿Qué hora es?", "rule": "Para preguntar la hora: What time is it? Para responder: It's + la hora.", "formula": ["What time is it?", "It's", "hora"], "notes": [
+      "Hora en punto: It's seven o'clock.",
+      "También vale decir los números: It's seven thirty (7:30)."
+    ]},
+    {"layout": "table", "title": "Telling the time", "header": ["Reloj", "En inglés", "Español"], "rows": [
+      ["7:00", "It's seven o'clock.", "Son las siete en punto."],
+      ["7:10", "It's ten past seven.", "Son las siete y diez."],
+      ["7:15", "It's quarter past seven.", "Son las siete y cuarto."],
+      ["7:30", "It's half past seven.", "Son las siete y media."],
+      ["7:45", "It's quarter to eight.", "Son las ocho menos cuarto."],
+      ["7:50", "It's ten to eight.", "Son las ocho menos diez."]
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex4", "title": "What time is it?", "instructions": "Completa con o'clock, past, half o quarter.", "items": [
+      {"q": "9:00 → It's nine ___.", "a": "o'clock"},
+      {"q": "4:30 → It's ___ past four.", "a": "half"},
+      {"q": "6:15 → It's quarter ___ six.", "a": "past"},
+      {"q": "2:45 → It's ___ to three.", "a": "quarter"},
+      {"q": "11:05 → It's five ___ eleven.", "a": "past"}
+    ]},
+    {"layout": "table", "title": "In, on, at", "header": ["Preposición", "Se usa con", "Ejemplos"], "rows": [
+      ["in", "meses, estaciones, años, partes del día", "in July, in winter, in 2026, in the morning"],
+      ["on", "días y fechas", "on Monday, on May 3rd, on the weekend"],
+      ["at", "horas y la noche", "at 7 o'clock, at half past six, at night"]
+    ]},
+    {"layout": "examples", "title": "Examples", "items": [
+      {"en": "I have English class on Monday.", "es": "Tengo clase de inglés el lunes."},
+      {"en": "The class starts at 8 o'clock in the morning.", "es": "La clase empieza a las 8 de la mañana."},
+      {"en": "It is very hot in August.", "es": "Hace mucho calor en agosto."},
+      {"en": "My birthday is on October 21st.", "es": "Mi cumpleaños es el 21 de octubre."},
+      {"en": "I read a book at night.", "es": "Leo un libro por la noche."}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex5", "title": "Quiz: in, on or at?", "instructions": "Elige la preposición correcta.", "items": [
+      {"q": "I play football ___ Saturday.", "options": ["in", "on", "at"], "a": 1},
+      {"q": "We go to the beach ___ summer.", "options": ["in", "on", "at"], "a": 0},
+      {"q": "The movie starts ___ half past nine.", "options": ["in", "on", "at"], "a": 2},
+      {"q": "I drink coffee ___ the morning.", "options": ["in", "on", "at"], "a": 0},
+      {"q": "Her birthday is ___ January 2nd.", "options": ["in", "on", "at"], "a": 1},
+      {"q": "I sleep ___ night.", "options": ["in", "on", "at"], "a": 2}
+    ]},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "ex5"]},
+    {"layout": "closing", "title": "Great job!", "text": "Your turn! Di la fecha y la hora en inglés cada día."}
+  ],
+  "keyTerms": [
+    "in", "on", "at", "What time is it?", "It's", "o'clock", "half past", "quarter past", "quarter to",
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+    "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
+    "spring", "summer", "autumn", "fall", "winter",
+    "morning", "afternoon", "evening", "night",
+    "first", "second", "third", "fourth", "fifth", "ninth", "twelfth", "twentieth", "twenty-first", "thirty-first"
+  ]
+}

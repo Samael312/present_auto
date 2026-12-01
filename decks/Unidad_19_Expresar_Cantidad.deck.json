@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "name": "Unidad_19_Expresar_Cantidad",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Expresar Cantidad", "class": 19, "module": "Unidad 19", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a happy shopping basket full of food: a bottle of water, a bag of apples, a cup of coffee and bread"}},
+    {"layout": "text", "title": "¿Qué aprendemos hoy?", "bullets": [
+      "Decir cuánto hay: some, any, much, many, a lot of.",
+      "Preguntar cantidades: How much? / How many?",
+      "Envases y medidas: a bottle of, a cup of, a bag of, a kilo of.",
+      "Comprar y preguntar precios en una tienda."
+    ]},
+    {"layout": "vocab", "title": "Containers and measures", "items": [
+      {"word": "a bottle of water", "hint": "una botella de agua", "image": {"prompt": "a plastic bottle of water"}},
+      {"word": "a cup of coffee", "hint": "una taza de café", "image": {"prompt": "a cup of hot coffee on a saucer"}},
+      {"word": "a bag of apples", "hint": "una bolsa de manzanas", "image": {"prompt": "a paper bag full of red apples"}},
+      {"word": "a kilo of rice", "hint": "un kilo de arroz", "image": {"prompt": "a bag of rice on a kitchen scale"}},
+      {"word": "a box of cereal", "hint": "una caja de cereal"},
+      {"word": "a can of soda", "hint": "una lata de refresco"}
+    ]},
+    {"layout": "text", "title": "At the shop", "bullets": [
+      "How much is it? → ¿Cuánto cuesta?",
+      "It's two dollars. → Cuesta dos dólares.",
+      "I want to buy a bottle of milk. → Quiero comprar…",
+      "Here you are. → Aquí tiene.",
+      "price = precio · cheap = barato · expensive = caro"
+    ], "image": {"prompt": "a friendly shop assistant giving a bag of food to a customer at a small grocery store counter"}},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the words", "instructions": "Une cada envase con su comida.", "pairs": [
+      {"left": "a bottle of", "right": "water"},
+      {"left": "a cup of", "right": "tea"},
+      {"left": "a bag of", "right": "potatoes"},
+      {"left": "a kilo of", "right": "meat"},
+      {"left": "a box of", "right": "cereal"},
+      {"left": "a can of", "right": "soda"}
+    ]},
+    {"layout": "grammar", "title": "Some y any", "rule": "Para hablar de una cantidad sin decir el número exacto.", "formula": ["+ some", "− any", "? any"], "notes": [
+      "I have some apples. → Tengo algunas manzanas.",
+      "I don't have any milk. → No tengo nada de leche.",
+      "Do you have any eggs? → ¿Tienes huevos?",
+      "Para ofrecer: Would you like some coffee?"
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex2", "title": "Some or any?", "instructions": "Completa con some o any.", "items": [
+      {"q": "I have ___ bread for breakfast.", "a": "some"},
+      {"q": "We don't have ___ sugar.", "a": "any"},
+      {"q": "Is there ___ juice in the fridge?", "a": "any"},
+      {"q": "She wants ___ bananas.", "a": "some"},
+      {"q": "They don't buy ___ cookies.", "a": "any"}
+    ]},
+    {"layout": "table", "title": "Much y many", "header": ["Palabra", "Se usa con", "Ejemplo"], "rows": [
+      ["many", "contables (plural)", "I don't have many eggs."],
+      ["much", "incontables", "We don't have much milk."],
+      ["many / much", "sobre todo en − y ?", "Do you drink much water?"]
+    ]},
+    {"layout": "grammar", "title": "A lot of", "rule": "Significa «mucho/muchos». Sirve con contables e incontables.", "formula": ["a lot of", "+ contable o incontable"], "notes": [
+      "I eat a lot of fruit. → Como mucha fruta.",
+      "She has a lot of friends. → Tiene muchos amigos.",
+      "En frases afirmativas, a lot of suena más natural que much."
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex3", "title": "Choose the word", "instructions": "Elige la opción correcta.", "items": [
+      {"q": "I don't have ___ money.", "options": ["many", "much"], "a": 1},
+      {"q": "There aren't ___ oranges.", "options": ["many", "much"], "a": 0},
+      {"q": "He drinks ___ coffee every day.", "options": ["a lot of", "many"], "a": 0},
+      {"q": "Do you have ___ friends?", "options": ["much", "many"], "a": 1},
+      {"q": "We buy ___ vegetables.", "options": ["much", "a lot of"], "a": 1}
+    ]},
+    {"layout": "grammar", "title": "How much y How many", "rule": "Para preguntar cantidades y precios.", "formula": ["How many + contable", "How much + incontable", "How much is it? = precio"], "notes": [
+      "How many apples do you want? → ¿Cuántas manzanas?",
+      "How much water do you drink? → ¿Cuánta agua?",
+      "How much is a kilo of rice? → ¿Cuánto cuesta…?"
+    ]},
+    {"layout": "examples", "title": "Shopping dialogue", "items": [
+      {"en": "Hello! Do you have any milk?", "es": "¡Hola! ¿Tiene leche?"},
+      {"en": "Yes. How many bottles do you want?", "es": "Sí. ¿Cuántas botellas quiere?"},
+      {"en": "Two bottles, please.", "es": "Dos botellas, por favor."},
+      {"en": "How much is it?", "es": "¿Cuánto es?"},
+      {"en": "It's five dollars.", "es": "Son cinco dólares."},
+      {"en": "Here you are. Thank you!", "es": "Aquí tiene. ¡Gracias!"}
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex4", "title": "Complete the questions", "instructions": "Completa con How much o How many.", "items": [
+      {"q": "___ bottles of water do you need?", "a": "How many"},
+      {"q": "___ is a cup of coffee?", "a": "How much"},
+      {"q": "___ sugar do you want?", "a": "How much"},
+      {"q": "___ bags of apples do you buy?", "a": "How many"},
+      {"q": "___ is a kilo of meat?", "a": "How much"}
+    ]},
+    {"layout": "exercise", "kind": "speak", "id": "ex5", "title": "Let's talk", "instructions": "En parejas: uno es vendedor y otro cliente.", "prompts": [
+      "Do you have any eggs? How many do you want?",
+      "How much is a bottle of juice?",
+      "What do you buy a lot of every week?",
+      "Your turn! Compra 3 cosas de tu lista."
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Which sentence is correct?", "emoji": "🥛🛒", "options": ["How many milk do you want?", "How much milk do you want?", "How much milks do you want?"], "a": 1},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Usa some, any y a lot of cuando hagas la compra."}
+  ],
+  "keyTerms": ["some", "any", "much", "many", "a lot of", "How much", "How many", "a bottle of", "a cup of", "a bag of", "a kilo of", "a box of", "a can of", "price", "buy", "How much is it?", "cheap", "expensive"]
+}

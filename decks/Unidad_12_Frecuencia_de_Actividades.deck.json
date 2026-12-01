@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "name": "Unidad_12_Frecuencia_de_Actividades",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Frecuencia de Actividades", "class": 12, "module": "Unidad 12", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a big wall calendar with colorful check marks next to a happy student holding a backpack"}},
+    {"layout": "text", "title": "¿Con qué frecuencia?", "bullets": [
+      "Hoy aprendemos a decir cada cuánto hacemos algo.",
+      "La pregunta clave: How often do you…?",
+      "How often do you cook? → I sometimes cook.",
+      "Usamos adverbios de frecuencia y expresiones de tiempo.",
+      "Your turn! ¿Qué haces siempre? ¿Y nunca?"
+    ], "image": {"prompt": "a girl thinking with a clock and a calendar floating above her head"}},
+    {"layout": "vocab", "title": "Adverbs of frequency", "items": [
+      {"word": "always", "hint": "siempre · 100%"},
+      {"word": "usually", "hint": "normalmente · 80%"},
+      {"word": "often", "hint": "a menudo · 60%"},
+      {"word": "sometimes", "hint": "a veces · 40%"},
+      {"word": "never", "hint": "nunca · 0%"}
+    ]},
+    {"layout": "grammar", "title": "¿Dónde va el adverbio?", "rule": "Va antes del verbo principal, pero después del verbo to be.", "formula": ["Sujeto", "adverbio", "verbo", "complemento"], "notes": [
+      "I always wake up at 7.",
+      "She never eats meat.",
+      "Con to be: He is often late.",
+      "We are usually happy on Fridays."
+    ]},
+    {"layout": "examples", "title": "Examples", "items": [
+      {"en": "I always have breakfast at home.", "es": "Siempre desayuno en casa."},
+      {"en": "My mother usually cooks dinner.", "es": "Mi madre normalmente cocina la cena."},
+      {"en": "They often study in the library.", "es": "Ellos estudian a menudo en la biblioteca."},
+      {"en": "He sometimes goes to work by bus.", "es": "Él a veces va al trabajo en autobús."},
+      {"en": "We never wash the dishes at night.", "es": "Nunca lavamos los platos por la noche."},
+      {"en": "She is always kind.", "es": "Ella siempre es amable."}
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the adverbs", "instructions": "Une cada adverbio con su significado.", "pairs": [
+      {"left": "always", "right": "100% · siempre"},
+      {"left": "usually", "right": "80% · normalmente"},
+      {"left": "often", "right": "60% · a menudo"},
+      {"left": "sometimes", "right": "40% · a veces"},
+      {"left": "never", "right": "0% · nunca"}
+    ]},
+    {"layout": "vocab", "title": "Time expressions", "items": [
+      {"word": "every day", "hint": "todos los días", "image": {"prompt": "a boy brushing his teeth in the morning next to a row of daily calendar pages"}},
+      {"word": "once a week", "hint": "una vez a la semana", "image": {"prompt": "a weekly calendar with only one day circled and a girl going to a swimming pool"}},
+      {"word": "on weekends", "hint": "los fines de semana", "image": {"prompt": "a family having a picnic in a sunny park on a Saturday"}},
+      {"word": "in the evening", "hint": "por la tarde-noche", "image": {"prompt": "a woman reading a book on a sofa at sunset with a lamp on"}}
+    ]},
+    {"layout": "grammar", "title": "¿Dónde van las expresiones?", "rule": "Las expresiones de tiempo suelen ir al final de la frase.", "formula": ["Sujeto", "verbo", "complemento", "expresión de tiempo"], "notes": [
+      "I study English every day.",
+      "She does laundry once a week.",
+      "We play football on weekends.",
+      "They watch TV in the evening."
+    ]},
+    {"layout": "examples", "title": "Juntos en una frase", "items": [
+      {"en": "I always drink tea in the evening.", "es": "Siempre tomo té en la noche."},
+      {"en": "He usually cleans on weekends.", "es": "Él suele limpiar los findes."},
+      {"en": "She goes to the gym once a week.", "es": "Va al gimnasio una vez por semana."},
+      {"en": "How often do you read? Every day.", "es": "¿Cada cuánto lees? Cada día."}
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex2", "title": "Complete", "instructions": "Completa con el adverbio según el porcentaje.", "items": [
+      {"q": "I ___ wake up at 6 a.m. (100%)", "a": "always"},
+      {"q": "She ___ eats fast food. (0%)", "a": "never"},
+      {"q": "We ___ go to the cinema. (40%)", "a": "sometimes"},
+      {"q": "He ___ walks to work. (80%)", "a": "usually"},
+      {"q": "They ___ play video games. (60%)", "a": "often"}
+    ]},
+    {"layout": "table", "title": "Resumen", "header": ["Tipo", "Ejemplos", "Posición"], "rows": [
+      ["Adverbios de frecuencia", "always, usually, often, sometimes, never", "antes del verbo / después de to be"],
+      ["Expresiones de tiempo", "every day, once a week, on weekends, in the evening", "al final de la frase"],
+      ["Pregunta", "How often do you…?", "al inicio de la pregunta"]
+    ]},
+    {"layout": "exercise", "kind": "order", "id": "ex3", "title": "Order the words", "instructions": "Ordena las palabras para formar la frase.", "items": [
+      {"words": ["I", "always", "study", "in", "the", "evening."]},
+      {"words": ["She", "is", "never", "late."]},
+      {"words": ["We", "cook", "every", "day."]},
+      {"words": ["He", "usually", "does", "laundry", "on", "weekends."]}
+    ]},
+    {"layout": "exercise", "kind": "speak", "id": "ex4", "title": "Let's talk", "instructions": "En parejas: pregunta y responde.", "prompts": [
+      "How often do you cook?",
+      "What do you always do in the evening?",
+      "What do you do on weekends?",
+      "What do you never do?"
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Ana goes to the gym on Monday only. She goes to the gym…", "emoji": "🏋️‍♀️📅", "options": ["every day", "once a week", "never"], "a": 1},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Usa always, sometimes y never esta semana."}
+  ],
+  "keyTerms": ["always", "usually", "often", "sometimes", "never", "every day", "once a week", "on weekends", "in the evening", "How often"]
+}

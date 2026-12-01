@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "name": "Unidad_13_Descripcion_de_Lugares_y_Ciudad",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Descripción de Lugares y Ciudad",
+    "class": 13,
+    "module": "Unidad 13",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": {"prompt": "a colorful small city street with shops, trees, a park and people walking"}
+    },
+    {
+      "layout": "text",
+      "title": "¿Qué vamos a aprender?",
+      "bullets": [
+        "Los lugares de la ciudad: park, bank, school…",
+        "Decir qué hay: there is / there are.",
+        "Decir qué no hay: there isn't / there aren't.",
+        "Preguntar: Is there…? / Are there…?"
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Places in the city (1)",
+      "items": [
+        {"word": "park", "hint": "parque", "image": {"prompt": "a green park with trees, a bench and a small pond"}},
+        {"word": "supermarket", "hint": "supermercado", "image": {"prompt": "a supermarket building with shopping carts at the entrance"}},
+        {"word": "bank", "hint": "banco", "image": {"prompt": "a bank building with columns and a cash machine"}},
+        {"word": "hospital", "hint": "hospital", "image": {"prompt": "a hospital building with a red cross and an ambulance"}}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Places in the city (2)",
+      "items": [
+        {"word": "restaurant", "hint": "restaurante", "image": {"prompt": "a small restaurant with tables outside and a waiter"}},
+        {"word": "school", "hint": "escuela / colegio", "image": {"prompt": "a school building with children walking in with backpacks"}},
+        {"word": "street", "hint": "calle"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match the places",
+      "instructions": "Une cada lugar con su significado.",
+      "pairs": [
+        {"left": "park", "right": "parque"},
+        {"left": "supermarket", "right": "supermercado"},
+        {"left": "bank", "right": "banco"},
+        {"left": "hospital", "right": "hospital"},
+        {"left": "restaurant", "right": "restaurante"},
+        {"left": "school", "right": "escuela"},
+        {"left": "street", "right": "calle"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "There is: hay (uno)",
+      "rule": "Usamos there is para decir que hay una cosa o un lugar.",
+      "formula": ["There is", "a / an", "lugar (singular)"],
+      "notes": [
+        "There is a park. = Hay un parque.",
+        "Forma corta: there's → There's a bank."
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "There are: hay (varios)",
+      "rule": "Usamos there are para decir que hay dos o más cosas.",
+      "formula": ["There are", "número / some", "lugares (plural)"],
+      "notes": [
+        "There are two schools. = Hay dos escuelas.",
+        "There are some restaurants. = Hay algunos restaurantes."
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex2",
+      "title": "Complete",
+      "instructions": "Completa con there is o there are.",
+      "items": [
+        {"q": "___ a bank in my street.", "a": "There is"},
+        {"q": "___ two parks in the city.", "a": "There are"},
+        {"q": "___ a hospital near the school.", "a": "There is"},
+        {"q": "___ three restaurants in the street.", "a": "There are"},
+        {"q": "___ a big supermarket here.", "a": "There is"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Negativo: no hay",
+      "rule": "Para decir que no hay, añadimos not.",
+      "formula": ["There isn't", "a / an + singular", "There aren't", "any + plural"],
+      "notes": [
+        "There isn't a hospital. = No hay un hospital.",
+        "There aren't any banks. = No hay bancos.",
+        "isn't = is not · aren't = are not"
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Preguntas: ¿hay…?",
+      "rule": "Para preguntar, ponemos is o are delante de there.",
+      "formula": ["Is there", "a / an + singular?", "Are there", "any + plural?"],
+      "notes": [
+        "Is there a park? – Yes, there is. / No, there isn't.",
+        "Are there any schools? – Yes, there are. / No, there aren't."
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "There is a supermarket in my street.", "es": "Hay un supermercado en mi calle."},
+        {"en": "There are two schools in my city.", "es": "Hay dos escuelas en mi ciudad."},
+        {"en": "There isn't a bank near here.", "es": "No hay un banco cerca de aquí."},
+        {"en": "There aren't any restaurants in the park.", "es": "No hay restaurantes en el parque."},
+        {"en": "Is there a hospital in your town?", "es": "¿Hay un hospital en tu pueblo?"},
+        {"en": "Are there any parks? Yes, there are.", "es": "¿Hay parques? Sí, hay."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "order",
+      "id": "ex3",
+      "title": "Order the words",
+      "instructions": "Ordena las palabras para formar la frase.",
+      "items": [
+        {"words": ["There", "isn't", "a", "hospital", "here"]},
+        {"words": ["There", "aren't", "any", "banks", "in", "my", "street"]},
+        {"words": ["Is", "there", "a", "school", "near", "here?"]},
+        {"words": ["Are", "there", "any", "restaurants?"]}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "choice",
+      "id": "ex4",
+      "title": "Is or are?",
+      "instructions": "Elige la opción correcta.",
+      "items": [
+        {"q": "___ there a park in your city?", "options": ["Is", "Are"], "a": 0},
+        {"q": "There ___ any supermarkets here.", "options": ["isn't", "aren't"], "a": 1},
+        {"q": "Are there any schools? Yes, there ___.", "options": ["is", "are"], "a": 1},
+        {"q": "Is there a bank? No, there ___.", "options": ["isn't", "aren't"], "a": 0},
+        {"q": "There ___ a restaurant in my street.", "options": ["is", "are"], "a": 0}
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "What place is it?",
+      "emoji": "🏥",
+      "options": ["bank", "hospital", "school"],
+      "a": 1
+    },
+    {
+      "layout": "text",
+      "title": "Look and say",
+      "bullets": [
+        "Mira la ciudad y responde en voz alta.",
+        "Is there a park?",
+        "Are there any restaurants?",
+        "Is there a hospital?",
+        "What is there in the street?"
+      ],
+      "image": {"prompt": "a small town seen from above with a park with trees, a school, two restaurants, a bank and a supermarket along one street"}
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex5",
+      "title": "Your turn!",
+      "instructions": "Describe tu ciudad o tu barrio.",
+      "prompts": [
+        "What is there in your street? There is a…",
+        "Is there a hospital near your house?",
+        "Are there any parks in your city? How many?",
+        "What isn't there in your town? There isn't a…"
+      ]
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Esta semana, describe tu calle: There is… / There are…"}
+  ],
+  "keyTerms": ["there is", "there are", "there isn't", "there aren't", "is there", "are there", "park", "supermarket", "bank", "hospital", "restaurant", "school", "street"]
+}

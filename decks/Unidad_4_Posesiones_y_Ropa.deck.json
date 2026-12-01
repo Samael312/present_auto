@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "name": "Unidad_4_Posesiones_y_Ropa",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Posesiones y Ropa",
+    "class": 4,
+    "module": "Unidad 4",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": {"prompt": "a colorful wardrobe with shirts, dresses, jackets, hats and shoes neatly arranged"}
+    },
+    {
+      "layout": "text",
+      "title": "¿Qué vamos a aprender?",
+      "bullets": [
+        "La ropa y los accesorios en inglés.",
+        "Los colores: red, blue, black, white…",
+        "Decir de quién es algo: my, your, his, her…",
+        "Describir nuestra ropa: My shirt is blue."
+      ],
+      "image": {"prompt": "two friends comparing their colorful clothes and smiling"}
+    },
+    {
+      "layout": "vocab",
+      "title": "Clothes (1)",
+      "items": [
+        {"word": "shirt", "hint": "camisa", "image": {"prompt": "a single blue button-up shirt"}},
+        {"word": "pants", "hint": "pantalones", "image": {"prompt": "a pair of black pants"}},
+        {"word": "dress", "hint": "vestido", "image": {"prompt": "a simple red dress"}}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Clothes and accessories (2)",
+      "items": [
+        {"word": "shoes", "hint": "zapatos", "image": {"prompt": "a pair of white sneakers"}},
+        {"word": "hat", "hint": "sombrero / gorro", "image": {"prompt": "a yellow sun hat"}},
+        {"word": "jacket", "hint": "chaqueta", "image": {"prompt": "a green zip-up jacket"}}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Colors",
+      "items": [
+        {"word": "red", "hint": "rojo"},
+        {"word": "blue", "hint": "azul"},
+        {"word": "black", "hint": "negro"},
+        {"word": "white", "hint": "blanco"},
+        {"word": "green", "hint": "verde"},
+        {"word": "yellow", "hint": "amarillo"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match the words",
+      "instructions": "Une cada palabra con su significado.",
+      "pairs": [
+        {"left": "shirt", "right": "camisa"},
+        {"left": "pants", "right": "pantalones"},
+        {"left": "shoes", "right": "zapatos"},
+        {"left": "jacket", "right": "chaqueta"},
+        {"left": "black", "right": "negro"},
+        {"left": "white", "right": "blanco"}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Adjetivos posesivos",
+      "rule": "Dicen de quién es algo. Van siempre antes del sustantivo.",
+      "formula": ["my / your / his…", "(color)", "ropa"],
+      "notes": [
+        "my shirt = mi camisa",
+        "her red dress = su vestido rojo (de ella)",
+        "No cambian en plural: my shoes, my hat."
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "Pronombre → posesivo",
+      "header": ["Pronombre", "Posesivo", "Ejemplo"],
+      "rows": [
+        ["I", "my", "my hat"],
+        ["you", "your", "your jacket"],
+        ["he", "his", "his shirt"],
+        ["she", "her", "her dress"],
+        ["it", "its", "its color"],
+        ["we", "our", "our shoes"],
+        ["they", "their", "their pants"]
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "My shirt is white.", "es": "Mi camisa es blanca."},
+        {"en": "Your shoes are black.", "es": "Tus zapatos son negros."},
+        {"en": "His jacket is green.", "es": "La chaqueta de él es verde."},
+        {"en": "Her dress is red.", "es": "El vestido de ella es rojo."},
+        {"en": "Our hats are yellow.", "es": "Nuestros sombreros son amarillos."},
+        {"en": "Their pants are blue.", "es": "Los pantalones de ellos son azules."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex2",
+      "title": "Complete",
+      "instructions": "Completa con el adjetivo posesivo.",
+      "items": [
+        {"q": "I have a hat. ___ hat is red.", "a": "My"},
+        {"q": "She has a dress. ___ dress is blue.", "a": "Her"},
+        {"q": "We have jackets. ___ jackets are black.", "a": "Our"},
+        {"q": "He has a shirt. ___ shirt is white.", "a": "His"},
+        {"q": "They have shoes. ___ shoes are new.", "a": "Their"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "choice",
+      "id": "ex3",
+      "title": "His, her or their?",
+      "instructions": "Elige la opción correcta.",
+      "items": [
+        {"q": "Tom is wearing ___ green jacket.", "options": ["his", "her", "their"], "a": 0},
+        {"q": "Anna likes ___ yellow dress.", "options": ["his", "her", "their"], "a": 1},
+        {"q": "The boys have ___ black shoes.", "options": ["his", "her", "their"], "a": 2},
+        {"q": "Maria and I love ___ hats.", "options": ["their", "our", "your"], "a": 1},
+        {"q": "Is this ___ shirt, Peter?", "options": ["your", "my", "its"], "a": 0}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "His, her, its",
+      "rule": "En inglés el posesivo depende del dueño, no de la cosa.",
+      "formula": ["he → his", "she → her", "it → its"],
+      "notes": [
+        "Tom → his dress (aunque sea un vestido).",
+        "Anna → her hat (aunque sea un sombrero).",
+        "it → its: The dog has a hat. Its hat is red.",
+        "¡Cuidado! its (su, de cosa o animal) ≠ it's (it is)."
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex4",
+      "title": "Your turn!",
+      "instructions": "Habla con un compañero sobre la ropa.",
+      "prompts": [
+        "Describe your clothes today: My shirt is…, my shoes are…",
+        "Describe your partner's clothes: His / Her jacket is…",
+        "What is your favorite color? My favorite color is…"
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex5",
+      "title": "Clothes and colors",
+      "instructions": "Completa con la palabra en inglés.",
+      "items": [
+        {"q": "My ___ (zapatos) are white.", "a": "shoes"},
+        {"q": "Her dress is ___ (rojo).", "a": "red"},
+        {"q": "His ___ (sombrero) is black.", "a": "hat"},
+        {"q": "Our pants are ___ (azul).", "a": "blue"},
+        {"q": "Your ___ (chaqueta) is green.", "a": "jacket"}
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "Lucy has a dress. ___ dress is yellow.",
+      "emoji": "👗",
+      "options": ["His", "Her", "Its"],
+      "a": 1
+    },
+    {
+      "layout": "text",
+      "title": "Resumen",
+      "bullets": [
+        "Ropa: shirt, pants, dress, shoes, hat, jacket.",
+        "Colores: red, blue, black, white, green, yellow.",
+        "Posesivos: my, your, his, her, its, our, their.",
+        "Posesivo + color + ropa: my blue shirt.",
+        "El posesivo depende del dueño: Tom → his."
+      ]
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex5", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Esta semana describe tu ropa en inglés: My shirt is…"}
+  ],
+  "keyTerms": ["my", "your", "his", "her", "its", "our", "their", "shirt", "pants", "dress", "shoes", "hat", "jacket", "red", "blue", "black", "white", "green", "yellow"]
+}

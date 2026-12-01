@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "name": "Unidad_21_Eventos_y_Experiencias_Pasadas",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Eventos y Experiencias Pasadas",
+    "class": 21,
+    "module": "Unidad 21",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a happy family with suitcases taking a photo at the beach on vacation"}},
+    {
+      "layout": "text",
+      "title": "¿Qué es el Past Simple?",
+      "bullets": [
+        "Sirve para hablar de acciones terminadas en el pasado.",
+        "En español: visité, viajé, comí, fui.",
+        "Palabras clave: yesterday, last weekend, last summer, ago.",
+        "Example: I visited my grandmother last weekend.",
+        "Hoy: verbos regulares (-ed) e irregulares comunes."
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Verbos regulares: + -ed",
+      "rule": "Al verbo le añades -ed. ¡Es igual para todas las personas!",
+      "formula": ["Sujeto", "verbo + -ed", "complemento"],
+      "notes": [
+        "visit → visited · play → played · watch → watched",
+        "I visited · she visited · they visited",
+        "Si termina en -e, solo añade -d: like → liked."
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "Ortografía de -ed",
+      "header": ["Regla", "Verbo", "Pasado"],
+      "rows": [
+        ["La mayoría: + -ed", "visit / watch", "visited / watched"],
+        ["Termina en -e: + -d", "like / dance", "liked / danced"],
+        ["Consonante + y → -ied", "study", "studied"],
+        ["Vocal + y: + -ed", "play", "played"],
+        ["Corto (C-V-C): dobla la consonante", "stop", "stopped"],
+        ["travel (inglés de EE. UU.)", "travel", "traveled"]
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Regular verbs",
+      "items": [
+        {"word": "visited", "hint": "visité / visitó", "image": {"prompt": "a girl hugging her grandmother at the door of a house"}},
+        {"word": "traveled", "hint": "viajé / viajó", "image": {"prompt": "a young man with a backpack walking in an airport with a plane in the window"}},
+        {"word": "played", "hint": "jugué / jugó"},
+        {"word": "watched", "hint": "vi / vio (TV, película)"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex1",
+      "title": "Complete",
+      "instructions": "Completa con el verbo en pasado (-ed).",
+      "items": [
+        {"q": "I ___ (visit) my aunt last weekend.", "a": "visited"},
+        {"q": "We ___ (travel) to Mexico last summer.", "a": "traveled"},
+        {"q": "She ___ (watch) a movie yesterday.", "a": "watched"},
+        {"q": "They ___ (play) football on Saturday.", "a": "played"},
+        {"q": "He ___ (study) English last night.", "a": "studied"}
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "Verbos irregulares comunes",
+      "header": ["Presente", "Pasado", "Español"],
+      "rows": [
+        ["go", "went", "fui / fue"],
+        ["buy", "bought", "compré / compró"],
+        ["have", "had", "tuve / tuvo"],
+        ["meet", "met", "conocí / me encontré con"],
+        ["eat", "ate", "comí / comió"]
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Irregular verbs",
+      "items": [
+        {"word": "went", "hint": "fui / fue", "image": {"prompt": "two friends walking into a cinema with popcorn"}},
+        {"word": "bought", "hint": "compré / compró", "image": {"prompt": "a woman at a shop counter paying for a new pair of shoes"}},
+        {"word": "had", "hint": "tuve / tomé", "image": {"prompt": "children having a birthday party with a cake and balloons"}},
+        {"word": "met", "hint": "conocí / me encontré con", "image": {"prompt": "two young people shaking hands and smiling in a park"}},
+        {"word": "ate", "hint": "comí / comió", "image": {"prompt": "a family eating pizza together at a restaurant table"}}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex2",
+      "title": "Match the verbs",
+      "instructions": "Une el presente con su pasado.",
+      "pairs": [
+        {"left": "go", "right": "went"},
+        {"left": "buy", "right": "bought"},
+        {"left": "have", "right": "had"},
+        {"left": "meet", "right": "met"},
+        {"left": "eat", "right": "ate"},
+        {"left": "visit", "right": "visited"}
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "I visited my grandmother last weekend.", "es": "Visité a mi abuela el finde pasado."},
+        {"en": "We went to the beach last summer.", "es": "Fuimos a la playa el verano pasado."},
+        {"en": "She bought a new dress yesterday.", "es": "Ella compró un vestido nuevo ayer."},
+        {"en": "They met their friends at the park.", "es": "Vieron a sus amigos en el parque."},
+        {"en": "I ate pizza and had a great time.", "es": "Comí pizza y la pasé muy bien."}
+      ]
+    },
+    {
+      "layout": "text",
+      "title": "My vacation",
+      "bullets": [
+        "Last summer, I traveled to Cancun with my family.",
+        "We went to the beach every day.",
+        "I met a new friend, Ana.",
+        "We ate tacos and visited a museum.",
+        "I bought a hat. We had a great time!"
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "choice",
+      "id": "ex3",
+      "title": "Choose",
+      "instructions": "Elige el pasado correcto.",
+      "items": [
+        {"q": "Yesterday I ___ to the cinema.", "options": ["go", "went", "goed"], "a": 1},
+        {"q": "She ___ a new phone last week.", "options": ["bought", "buyed", "buy"], "a": 0},
+        {"q": "We ___ pizza on Friday.", "options": ["eated", "eat", "ate"], "a": 2},
+        {"q": "They ___ Paris last year.", "options": ["visit", "visited", "visitted"], "a": 1},
+        {"q": "I ___ my teacher at the shop.", "options": ["met", "meeted", "meet"], "a": 0}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex4",
+      "title": "My weekend",
+      "instructions": "Completa el relato con el verbo en pasado.",
+      "items": [
+        {"q": "On Saturday, I ___ (go) to the park.", "a": "went"},
+        {"q": "I ___ (meet) my friends there.", "a": "met"},
+        {"q": "We ___ (have) a picnic.", "a": "had"},
+        {"q": "We ___ (eat) sandwiches.", "a": "ate"},
+        {"q": "On Sunday, I ___ (visit) my cousins.", "a": "visited"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex5",
+      "title": "Your turn!",
+      "instructions": "Cuenta tu fin de semana a tu compañero.",
+      "prompts": [
+        "Last weekend I went to…",
+        "I ate… / I had…",
+        "I met… / I visited…",
+        "Last vacation I traveled to…"
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "Last summer…",
+      "emoji": "✈️🏖️",
+      "options": ["They traveled to the beach.", "They travel to the beach.", "They traveling to the beach."],
+      "a": 0
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Esta semana cuenta en inglés qué hiciste: Yesterday I…"}
+  ],
+  "keyTerms": ["Past Simple", "-ed", "visited", "traveled", "bought", "went", "had", "met", "ate", "played", "watched", "studied", "last weekend", "yesterday"]
+}

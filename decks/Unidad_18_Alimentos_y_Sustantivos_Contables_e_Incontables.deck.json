@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "name": "Unidad_18_Alimentos_y_Sustantivos_Contables_e_Incontables",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Alimentos y Sustantivos Contables e Incontables", "class": 18, "module": "Unidad 18", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a kitchen table with apples, bread, a glass of milk, a bowl of rice and vegetables"}},
+    {"layout": "text", "title": "¿Qué vamos a aprender?", "bullets": [
+      "Palabras de comidas y bebidas: apple, bread, milk…",
+      "Countable nouns: cosas que se pueden contar.",
+      "Uncountable nouns: cosas que no se cuentan una a una.",
+      "Cuándo usar a / an y cuándo no.",
+      "Your turn! Hablar de lo que comes y bebes."
+    ]},
+    {"layout": "section", "title": "Food & Drinks", "subtitle": "Comidas, bebidas e ingredientes"},
+    {"layout": "vocab", "title": "Food", "items": [
+      {"word": "apple", "hint": "manzana", "image": {"prompt": "a single shiny red apple"}},
+      {"word": "bread", "hint": "pan", "image": {"prompt": "a loaf of bread on a wooden board"}},
+      {"word": "meat", "hint": "carne", "image": {"prompt": "a piece of raw red meat on a plate"}},
+      {"word": "rice", "hint": "arroz", "image": {"prompt": "a bowl of white rice"}},
+      {"word": "vegetables", "hint": "verduras", "image": {"prompt": "carrots, broccoli and tomatoes together"}},
+      {"word": "fruit", "hint": "fruta"}
+    ]},
+    {"layout": "vocab", "title": "Drinks", "items": [
+      {"word": "milk", "hint": "leche", "image": {"prompt": "a glass of milk next to a milk carton"}},
+      {"word": "water", "hint": "agua"},
+      {"word": "coffee", "hint": "café", "image": {"prompt": "a steaming cup of coffee"}}
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the words", "instructions": "Une cada palabra con su significado.", "pairs": [
+      {"left": "apple", "right": "manzana"},
+      {"left": "bread", "right": "pan"},
+      {"left": "meat", "right": "carne"},
+      {"left": "rice", "right": "arroz"},
+      {"left": "milk", "right": "leche"},
+      {"left": "water", "right": "agua"},
+      {"left": "coffee", "right": "café"},
+      {"left": "vegetables", "right": "verduras"}
+    ]},
+    {"layout": "section", "title": "Countable & Uncountable", "subtitle": "¿Se puede contar o no?"},
+    {"layout": "grammar", "title": "Countable nouns", "rule": "Se pueden contar: one, two, three… Tienen singular y plural.", "formula": ["a / an", "+ singular", "→ an apple"], "notes": [
+      "Plural con -s: one apple → two apples.",
+      "Vegetables: one vegetable → three vegetables.",
+      "Usa an antes de vocal: an apple, an egg."
+    ]},
+    {"layout": "grammar", "title": "Uncountable nouns", "rule": "No se cuentan una a una. No tienen plural y no llevan a / an.", "formula": ["sin a / an", "sin -s", "→ milk"], "notes": [
+      "Correcto: I drink milk. ✗ a milk, ✗ milks",
+      "Otros: bread, meat, rice, water, coffee, fruit.",
+      "Llevan el verbo en singular: Rice is good."
+    ]},
+    {"layout": "table", "title": "¿Contable o incontable?", "header": ["Countable", "Uncountable"], "rows": [
+      ["an apple / two apples", "bread"],
+      ["a vegetable / vegetables", "milk"],
+      ["an egg / three eggs", "meat"],
+      ["a banana / bananas", "rice"],
+      ["an orange / oranges", "water"],
+      ["a sandwich / sandwiches", "coffee · fruit"]
+    ]},
+    {"layout": "examples", "title": "Examples", "items": [
+      {"en": "I eat an apple every day.", "es": "Como una manzana todos los días."},
+      {"en": "She has two apples in her bag.", "es": "Ella tiene dos manzanas en su bolso."},
+      {"en": "We drink water at lunch.", "es": "Bebemos agua en el almuerzo."},
+      {"en": "My brother doesn't eat meat.", "es": "Mi hermano no come carne."},
+      {"en": "Rice is good with vegetables.", "es": "El arroz es bueno con verduras."},
+      {"en": "I like coffee with milk.", "es": "Me gusta el café con leche."}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex2", "title": "Countable or uncountable?", "instructions": "Elige: ¿se cuenta o no se cuenta?", "items": [
+      {"q": "apple", "options": ["Countable", "Uncountable"], "a": 0},
+      {"q": "milk", "options": ["Countable", "Uncountable"], "a": 1},
+      {"q": "rice", "options": ["Countable", "Uncountable"], "a": 1},
+      {"q": "vegetables", "options": ["Countable", "Uncountable"], "a": 0},
+      {"q": "bread", "options": ["Countable", "Uncountable"], "a": 1},
+      {"q": "water", "options": ["Countable", "Uncountable"], "a": 1}
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex3", "title": "Complete", "instructions": "Escribe a, an o nada (—).", "items": [
+      {"q": "I eat ___ apple for breakfast.", "a": "an"},
+      {"q": "She drinks ___ milk every morning.", "a": "— (nada)"},
+      {"q": "I have ___ banana in my bag.", "a": "a"},
+      {"q": "We eat ___ rice with meat.", "a": "— (nada)"},
+      {"q": "He wants ___ egg and some bread.", "a": "an"},
+      {"q": "They drink ___ coffee at work.", "a": "— (nada)"}
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Which sentence is correct?", "emoji": "🥛", "options": ["I drink a milk.", "I drink milks.", "I drink milk."], "a": 2},
+    {"layout": "exercise", "kind": "speak", "id": "ex4", "title": "Let's talk", "prompts": [
+      "What do you eat for breakfast?",
+      "Do you drink coffee or water in the morning?",
+      "What fruit do you like? Do you eat vegetables?"
+    ]},
+    {"layout": "answers", "refs": ["ex1", "ex2"]},
+    {"layout": "answers", "refs": ["ex3", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Mira tu cocina: ¿qué se cuenta y qué no?"}
+  ],
+  "keyTerms": ["apple", "bread", "milk", "meat", "rice", "water", "coffee", "vegetables", "fruit", "countable", "uncountable", "a", "an"]
+}

@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "name": "Unidad_2_Identidad_y_Datos_Personales",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Identidad y Datos Personales",
+    "class": 2,
+    "module": "Unidad 2",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {
+      "layout": "cover",
+      "image": {"prompt": "a group of smiling people from different countries waving hello, each wearing different work clothes"}
+    },
+    {
+      "layout": "text",
+      "title": "¿Qué vamos a aprender?",
+      "bullets": [
+        "Los pronombres personales: I, you, he, she…",
+        "El verbo to be en afirmativo: am, is, are.",
+        "Decir de dónde eres: I am from Mexico.",
+        "Profesiones: teacher, doctor, student…",
+        "Los números del 0 al 30 y tu edad."
+      ],
+      "image": {"prompt": "a young woman introducing herself with a friendly smile, hand on her chest"}
+    },
+    {
+      "layout": "table",
+      "title": "Pronombres + to be",
+      "header": ["Pronombre", "Español", "To be", "Forma corta"],
+      "rows": [
+        ["I", "yo", "I am", "I'm"],
+        ["You", "tú / usted / ustedes", "you are", "you're"],
+        ["He", "él", "he is", "he's"],
+        ["She", "ella", "she is", "she's"],
+        ["It", "eso (cosa o animal)", "it is", "it's"],
+        ["We", "nosotros / nosotras", "we are", "we're"],
+        ["They", "ellos / ellas", "they are", "they're"]
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Examples",
+      "items": [
+        {"en": "I am a student.", "es": "Yo soy estudiante."},
+        {"en": "She is a doctor.", "es": "Ella es doctora."},
+        {"en": "He's from Colombia.", "es": "Él es de Colombia."},
+        {"en": "We are Mexican.", "es": "Nosotros somos mexicanos."},
+        {"en": "They're twenty years old.", "es": "Ellos tienen veinte años."},
+        {"en": "It is a dog.", "es": "Es un perro."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match",
+      "instructions": "Une cada forma completa con su forma corta.",
+      "pairs": [
+        {"left": "I am", "right": "I'm"},
+        {"left": "she is", "right": "she's"},
+        {"left": "we are", "right": "we're"},
+        {"left": "he is", "right": "he's"},
+        {"left": "they are", "right": "they're"},
+        {"left": "you are", "right": "you're"}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex2",
+      "title": "Complete",
+      "instructions": "Completa con am, is o are.",
+      "items": [
+        {"q": "I ___ a teacher.", "a": "am"},
+        {"q": "You ___ my friend.", "a": "are"},
+        {"q": "Maria ___ from Spain.", "a": "is"},
+        {"q": "We ___ students.", "a": "are"},
+        {"q": "He ___ a nurse.", "a": "is"}
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "Countries and nationalities",
+      "header": ["Country (país)", "Nationality (nacionalidad)"],
+      "rows": [
+        ["Mexico", "Mexican"],
+        ["Colombia", "Colombian"],
+        ["Venezuela", "Venezuelan"],
+        ["Argentina", "Argentinian"],
+        ["Spain", "Spanish"],
+        ["the USA", "American"],
+        ["England", "English"],
+        ["Brazil", "Brazilian"],
+        ["France", "French"],
+        ["Italy", "Italian"]
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "¿De dónde eres?",
+      "rule": "Con from + país decimos de dónde somos. La nacionalidad va sin from.",
+      "formula": ["Sujeto", "am / is / are", "from + país"],
+      "notes": [
+        "I am from Venezuela. = Soy de Venezuela.",
+        "I am Venezuelan. = Soy venezolano.",
+        "Las nacionalidades van con mayúscula: Spanish, English."
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex3",
+      "title": "Match the countries",
+      "instructions": "Une cada país con su nacionalidad.",
+      "pairs": [
+        {"left": "Mexico", "right": "Mexican"},
+        {"left": "Spain", "right": "Spanish"},
+        {"left": "the USA", "right": "American"},
+        {"left": "Brazil", "right": "Brazilian"},
+        {"left": "France", "right": "French"},
+        {"left": "Colombia", "right": "Colombian"}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Jobs",
+      "items": [
+        {"word": "teacher", "hint": "profesor/a", "image": {"prompt": "a teacher pointing at a blackboard in a classroom"}},
+        {"word": "doctor", "hint": "médico/a", "image": {"prompt": "a doctor in a white coat with a stethoscope"}},
+        {"word": "student", "hint": "estudiante", "image": {"prompt": "a student with a backpack holding books"}},
+        {"word": "nurse", "hint": "enfermero/a", "image": {"prompt": "a nurse in blue scrubs holding a clipboard in a hospital"}},
+        {"word": "engineer", "hint": "ingeniero/a", "image": {"prompt": "an engineer wearing a yellow hard hat looking at plans"}},
+        {"word": "waiter", "hint": "mesero / camarero", "image": {"prompt": "a waiter carrying a tray with drinks in a restaurant"}}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Decir tu profesión",
+      "rule": "En inglés la profesión lleva a (o an si empieza con vocal).",
+      "formula": ["Sujeto", "am / is / are", "a / an + profesión"],
+      "notes": [
+        "She is a teacher. = Ella es profesora.",
+        "He is an engineer. = Él es ingeniero.",
+        "We are students. (plural: sin a)"
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "Numbers 0–30",
+      "header": ["0–10", "11–20", "21–30"],
+      "rows": [
+        ["0 zero", "11 eleven", "21 twenty-one"],
+        ["1 one", "12 twelve", "22 twenty-two"],
+        ["2 two", "13 thirteen", "23 twenty-three"],
+        ["3 three", "14 fourteen", "24 twenty-four"],
+        ["4 four", "15 fifteen", "25 twenty-five"],
+        ["5 five", "16 sixteen", "26 twenty-six"],
+        ["6 six", "17 seventeen", "27 twenty-seven"],
+        ["7 seven", "18 eighteen", "28 twenty-eight"],
+        ["8 eight", "19 nineteen", "29 twenty-nine"],
+        ["9 nine", "20 twenty", "30 thirty"],
+        ["10 ten", "", ""]
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "¿Cuántos años tienes?",
+      "rule": "Para la edad usamos to be, no have.",
+      "formula": ["Sujeto", "am / is / are", "número", "years old"],
+      "notes": [
+        "I am 25 years old. = Tengo 25 años.",
+        "My son is 12. = Mi hijo tiene 12 años.",
+        "✗ I have 25 years.  ✓ I am 25 years old."
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "order",
+      "id": "ex4",
+      "title": "Order the words",
+      "instructions": "Ordena las palabras para formar la frase.",
+      "items": [
+        {"words": ["I", "am", "from", "Mexico"]},
+        {"words": ["She", "is", "a", "doctor"]},
+        {"words": ["He", "is", "twenty", "years", "old"]},
+        {"words": ["We", "are", "Spanish", "students"]}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "choice",
+      "id": "ex5",
+      "title": "Choose",
+      "instructions": "Elige la opción correcta.",
+      "items": [
+        {"q": "They ___ from Brazil.", "options": ["is", "are", "am"], "a": 1},
+        {"q": "He is ___ engineer.", "options": ["a", "an"], "a": 1},
+        {"q": "I am ___.", "options": ["Italy", "Italian"], "a": 1},
+        {"q": "She ___ thirty years old.", "options": ["has", "is"], "a": 1}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "truefalse",
+      "id": "ex6",
+      "title": "True or false?",
+      "instructions": "Lee: Hi! I'm Ana. I'm 28 years old. I'm from Colombia. I'm a nurse.",
+      "items": [
+        {"q": "Ana is 28 years old.", "a": true},
+        {"q": "Ana is from Argentina.", "a": false},
+        {"q": "Ana is Colombian.", "a": true},
+        {"q": "Ana is a teacher.", "a": false}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "speak",
+      "id": "ex7",
+      "title": "Your turn!",
+      "instructions": "Preséntate a la clase.",
+      "prompts": [
+        "Hello! I am… (your name)",
+        "I am from… I am… (nationality)",
+        "I am a… (job) / I am a student.",
+        "I am … years old."
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "What is his job?",
+      "emoji": "👨‍⚕️",
+      "options": ["teacher", "doctor", "waiter"],
+      "a": 1
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "ex5", "ex6", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Preséntate en inglés esta semana: I am…"}
+  ],
+  "keyTerms": ["I", "you", "he", "she", "it", "we", "they", "to be", "am", "is", "are", "from", "years old", "Mexico", "Mexican", "Spain", "Spanish", "Colombia", "Colombian", "Venezuela", "Venezuelan", "teacher", "doctor", "student", "nurse", "engineer", "waiter", "zero", "twenty", "thirty"]
+}

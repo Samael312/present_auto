@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "name": "Unidad_17_Formulando_Preguntas_Clave",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {
+    "topic": "Formulando Preguntas Clave",
+    "class": 17,
+    "module": "Unidad 17",
+    "level": "A1",
+    "teacher": "Maria Farias"
+  },
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a young tourist with a backpack and a suitcase asking a friendly local for directions in a city street"}},
+    {
+      "layout": "text",
+      "title": "¿Qué vamos a aprender?",
+      "bullets": [
+        "Hacer preguntas para pedir información.",
+        "Usar What, Where, Who, When, Why y How.",
+        "Preguntar en presente con do / does y con be.",
+        "Preguntar direcciones: Where is…?",
+        "Preguntar precios y horarios de viaje: How much…? When does…?"
+      ]
+    },
+    {
+      "layout": "text",
+      "title": "¿Qué son las Wh- questions?",
+      "bullets": [
+        "Son preguntas que piden información, no solo sí o no.",
+        "Empiezan con una question word (palabra interrogativa).",
+        "What · Where · Who · When · Why · How",
+        "Are you a student? → Yes. (sí / no)",
+        "Where are you from? → I'm from Peru. (información)"
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "What y Where",
+      "items": [
+        {"en": "What is your name? — My name is Ana.", "es": "¿Cómo te llamas? (What = qué / cuál)"},
+        {"en": "What do you want? — A coffee, please.", "es": "¿Qué quieres? — Un café, por favor."},
+        {"en": "Where is the hotel? — It's on Main Street.", "es": "¿Dónde está el hotel? (Where = dónde)"},
+        {"en": "Where do you live? — I live in Madrid.", "es": "¿Dónde vives? — Vivo en Madrid."}
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "Who, When y Why",
+      "items": [
+        {"en": "Who is your teacher? — Maria.", "es": "¿Quién es tu profesora? (Who = quién)"},
+        {"en": "Who do you travel with? — With my family.", "es": "¿Con quién viajas? — Con mi familia."},
+        {"en": "When is your flight? — On Monday.", "es": "¿Cuándo es tu vuelo? (When = cuándo)"},
+        {"en": "Why are you here? — Because I'm on holiday.", "es": "¿Por qué? — Porque… (Why / because)"}
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "How y How much",
+      "items": [
+        {"en": "How are you? — I'm fine, thanks.", "es": "¿Cómo estás? (How = cómo)"},
+        {"en": "How do you go to work? — By bus.", "es": "¿Cómo vas al trabajo? — En autobús."},
+        {"en": "How much is the ticket? — It's 10 dollars.", "es": "¿Cuánto cuesta? (How much = cuánto)"},
+        {"en": "How much is this? — It's 5 euros.", "es": "¿Cuánto cuesta esto? — Cuesta 5 euros."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "match",
+      "id": "ex1",
+      "title": "Match the questions",
+      "instructions": "Une cada pregunta con su respuesta.",
+      "pairs": [
+        {"left": "What is your name?", "right": "My name is Tom."},
+        {"left": "Where is the station?", "right": "It's on the left."},
+        {"left": "Who is that man?", "right": "He's my teacher."},
+        {"left": "When does the train leave?", "right": "At 8 o'clock."},
+        {"left": "Why are you happy?", "right": "Because I'm on holiday."},
+        {"left": "How much is the ticket?", "right": "It's 20 dollars."}
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Preguntas con do / does",
+      "rule": "Con verbos normales en presente: question word + do / does + sujeto + verbo.",
+      "formula": ["Question word", "do / does", "sujeto", "verbo", "?"],
+      "notes": [
+        "Where do you live? · When do the shops open?",
+        "does con he / she / it: When does the bus leave?",
+        "Con does, el verbo va sin -s: What does she do?",
+        "Nunca: What does she does?"
+      ]
+    },
+    {
+      "layout": "grammar",
+      "title": "Preguntas con be",
+      "rule": "Con am / is / are no usamos do / does.",
+      "formula": ["Question word", "am / is / are", "sujeto", "?"],
+      "notes": [
+        "Where is the airport? · Where are the toilets?",
+        "How much is it? · How much are they?",
+        "Where's = Where is · What's = What is"
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "order",
+      "id": "ex2",
+      "title": "Order the words",
+      "instructions": "Ordena las palabras y forma la pregunta.",
+      "items": [
+        {"words": ["Where", "is", "the", "hotel?"]},
+        {"words": ["When", "does", "the", "train", "leave?"]},
+        {"words": ["How", "much", "is", "the", "ticket?"]},
+        {"words": ["Where", "do", "you", "live?"]},
+        {"words": ["Who", "is", "your", "teacher?"]},
+        {"words": ["Why", "are", "you", "here?"]}
+      ]
+    },
+    {
+      "layout": "vocab",
+      "title": "Travel words",
+      "items": [
+        {"word": "airport", "hint": "aeropuerto", "image": {"prompt": "a small airport building with a plane taking off behind it"}},
+        {"word": "hotel", "hint": "hotel", "image": {"prompt": "a friendly hotel building with a big front door and a suitcase in front"}},
+        {"word": "train station", "hint": "estación de tren", "image": {"prompt": "a train stopped at a station platform with passengers waiting"}},
+        {"word": "ticket", "hint": "boleto / billete", "image": {"prompt": "a hand holding a travel ticket for a train"}}
+      ]
+    },
+    {
+      "layout": "text",
+      "title": "Where is…? Direcciones",
+      "image": {"prompt": "a smiling woman pointing the way to a tourist holding a map at a street corner"},
+      "bullets": [
+        "Excuse me, where is the train station?",
+        "Turn left. = Gira a la izquierda.",
+        "Turn right. = Gira a la derecha.",
+        "Go straight on. = Sigue recto.",
+        "It's next to the hotel. = Está al lado del hotel.",
+        "It's on the left / on the right."
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "How much…? Precios",
+      "items": [
+        {"en": "How much is a ticket? — It's 30 pounds.", "es": "¿Cuánto cuesta un boleto? — 30 libras."},
+        {"en": "How much is the room? — It's 80 dollars.", "es": "¿Cuánto cuesta la habitación? — 80 dólares."},
+        {"en": "How much are the tickets? — 15 euros.", "es": "¿Cuánto cuestan los boletos? — 15 euros."},
+        {"en": "How much is this map? — It's 2 dollars.", "es": "¿Cuánto cuesta este mapa? — 2 dólares."}
+      ]
+    },
+    {
+      "layout": "examples",
+      "title": "When does…? Horarios",
+      "items": [
+        {"en": "When does the train leave? — At 10:30.", "es": "¿Cuándo sale el tren? — A las 10:30."},
+        {"en": "When does the bus arrive? — At 6 o'clock.", "es": "¿Cuándo llega el autobús? — A las 6."},
+        {"en": "When does the museum open? — At 9 a.m.", "es": "¿Cuándo abre el museo? — A las 9."},
+        {"en": "When does your flight leave? — On Friday.", "es": "¿Cuándo sale tu vuelo? — El viernes."},
+        {"en": "When do the shops close? — At 8 p.m.", "es": "¿Cuándo cierran las tiendas? — A las 8."}
+      ]
+    },
+    {
+      "layout": "exercise",
+      "kind": "gap",
+      "id": "ex3",
+      "title": "Complete",
+      "instructions": "Completa con What, Where, Who, When, Why o How.",
+      "items": [
+        {"q": "___ is the airport? — It's next to the hotel.", "a": "Where"},
+        {"q": "___ much is the ticket? — It's 12 dollars.", "a": "How"},
+        {"q": "___ does the bus leave? — At 7:00.", "a": "When"},
+        {"q": "___ is your name? — My name is Lucía.", "a": "What"},
+        {"q": "___ is that woman? — She's my mom.", "a": "Who"},
+        {"q": "___ are you here? — Because I'm on holiday.", "a": "Why"}
+      ]
+    },
+    {
+      "layout": "quiz",
+      "id": "q1",
+      "question": "Quieres saber el precio. ¿Qué preguntas?",
+      "emoji": "🎫💰",
+      "options": ["Where is the ticket?", "How much is the ticket?", "When is the ticket?"],
+      "a": 1
+    },
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1"]},
+    {"layout": "closing", "title": "Well done!", "text": "Esta semana haz 3 preguntas en inglés: Where…? How much…? When…?"}
+  ],
+  "keyTerms": ["Wh- questions", "question word", "What", "Where", "Who", "When", "Why", "How", "How much", "Where is", "When does", "do", "does", "because", "airport", "hotel", "train station", "ticket", "turn left", "turn right", "go straight on", "next to"]
+}

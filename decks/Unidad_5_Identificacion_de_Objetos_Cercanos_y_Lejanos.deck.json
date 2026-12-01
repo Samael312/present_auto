@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "name": "Unidad_5_Identificacion_de_Objetos_Cercanos_y_Lejanos",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Identificación de Objetos Cercanos y Lejanos", "class": 5, "module": "Unidad 5", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a girl at a school desk pointing at a book in front of her, and a boy pointing at a backpack far away across the classroom"}},
+    {"layout": "text", "title": "¿Qué vamos a aprender?", "bullets": [
+      "Nombrar objetos de clase y de todos los días.",
+      "Usar this y these para cosas cerca de ti.",
+      "Usar that y those para cosas lejos de ti.",
+      "Preguntar: What's this? / What are those?",
+      "Your turn! Señala un objeto y dilo en inglés."
+    ]},
+    {"layout": "vocab", "title": "Vocabulary (1)", "items": [
+      {"word": "pen", "hint": "bolígrafo", "image": {"prompt": "a single blue ballpoint pen"}},
+      {"word": "book", "hint": "libro", "image": {"prompt": "a closed red school book"}},
+      {"word": "phone", "hint": "teléfono / celular", "image": {"prompt": "a modern smartphone lying on a table"}},
+      {"word": "keys", "hint": "llaves", "image": {"prompt": "a small bunch of three house keys on a ring"}}
+    ]},
+    {"layout": "vocab", "title": "Vocabulary (2)", "items": [
+      {"word": "bag", "hint": "bolso / mochila", "image": {"prompt": "a green school backpack"}},
+      {"word": "wallet", "hint": "billetera / cartera", "image": {"prompt": "a brown leather wallet"}},
+      {"word": "computer", "hint": "computadora", "image": {"prompt": "a laptop computer open on a desk"}}
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the words", "instructions": "Une cada palabra con su significado.", "pairs": [
+      {"left": "pen", "right": "bolígrafo"},
+      {"left": "book", "right": "libro"},
+      {"left": "phone", "right": "teléfono"},
+      {"left": "keys", "right": "llaves"},
+      {"left": "bag", "right": "bolso"},
+      {"left": "wallet", "right": "billetera"},
+      {"left": "computer", "right": "computadora"}
+    ]},
+    {"layout": "grammar", "title": "Uno solo: this / that", "rule": "Para UN objeto: this si está cerca de ti, that si está lejos.", "formula": ["This is", "+ a / my + objeto"], "notes": [
+      "This is my pen. (cerca, en mi mano)",
+      "That is your bag. (lejos, allá)",
+      "That is = That's"
+    ]},
+    {"layout": "grammar", "title": "Varios: these / those", "rule": "Para VARIOS objetos: these si están cerca, those si están lejos.", "formula": ["These are", "+ objetos en plural"], "notes": [
+      "These are my keys. (cerca)",
+      "Those are your books. (lejos)",
+      "Plural: book → books, pen → pens"
+    ]},
+    {"layout": "table", "title": "Resumen", "header": ["¿Cuántos?", "Cerca (here)", "Lejos (there)"], "rows": [
+      ["Uno (singular)", "this", "that"],
+      ["Varios (plural)", "these", "those"],
+      ["Verbo", "This is / These are", "That is / Those are"]
+    ]},
+    {"layout": "examples", "title": "Examples", "items": [
+      {"en": "This is my phone.", "es": "Este es mi teléfono."},
+      {"en": "That is her wallet.", "es": "Esa es su billetera (de ella)."},
+      {"en": "These are your keys.", "es": "Estas son tus llaves."},
+      {"en": "Those are our computers.", "es": "Esas son nuestras computadoras."},
+      {"en": "What's this? It's a pen.", "es": "¿Qué es esto? Es un bolígrafo."},
+      {"en": "What are those? They're books.", "es": "¿Qué son esos? Son libros."}
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex2", "title": "Complete", "instructions": "Escribe this, that, these o those.", "items": [
+      {"q": "___ is my pen. (cerca)", "a": "This"},
+      {"q": "___ are your keys. (lejos)", "a": "Those"},
+      {"q": "___ is his computer. (lejos)", "a": "That"},
+      {"q": "___ are my books. (cerca)", "a": "These"},
+      {"q": "Is ___ your wallet? (cerca)", "a": "this"},
+      {"q": "___ bags are blue. (lejos)", "a": "Those"}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex3", "title": "Choose the correct option", "items": [
+      {"q": "___ is my phone. (cerca)", "options": ["This", "These", "Those"], "a": 0},
+      {"q": "Those ___ your pens.", "options": ["is", "are"], "a": 1},
+      {"q": "___ are my keys. (lejos)", "options": ["This", "That", "Those"], "a": 2},
+      {"q": "What's ___? (lejos)", "options": ["that", "those", "these"], "a": 0},
+      {"q": "These are my ___.", "options": ["bag", "bags"], "a": 1}
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Las llaves están lejos, en otra mesa. ¿Qué dices?", "emoji": "👉 🔑🔑", "options": ["This is my keys.", "These are my keys.", "Those are my keys.", "That are my keys."], "a": 2},
+    {"layout": "exercise", "kind": "speak", "id": "ex4", "title": "Let's talk", "instructions": "En parejas: señala objetos de la clase y pregunta.", "prompts": [
+      "What's this? — It's a ___.",
+      "What's that? — It's a ___.",
+      "What are these? — They're ___.",
+      "What are those? — They're ___."
+    ]},
+    {"layout": "exercise", "kind": "truefalse", "id": "ex5", "title": "Quick review", "instructions": "¿Verdadero o falso?", "items": [
+      {"q": "Usamos 'this' para un objeto cerca.", "a": true},
+      {"q": "Usamos 'these' para un objeto lejos.", "a": false},
+      {"q": "'Those' es plural y lejos.", "a": true},
+      {"q": "'That are my keys' es correcto.", "a": false},
+      {"q": "'That's' es igual a 'That is'.", "a": true}
+    ]},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "q1", "ex5"]},
+    {"layout": "closing", "title": "Great job!", "text": "Señala tres cosas en casa y di: This is… / Those are…"}
+  ],
+  "keyTerms": ["this", "that", "these", "those", "pen", "book", "phone", "keys", "bag", "wallet", "computer", "What's this?", "What are those?"]
+}

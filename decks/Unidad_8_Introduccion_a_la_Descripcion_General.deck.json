@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "name": "Unidad_8_Introduccion_a_la_Descripcion_General",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Introducción a la Descripción General", "class": 8, "module": "Unidad 8", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a big old house next to a small new house, with a big red car and a small blue bike in front"}},
+    {"layout": "text", "title": "¿Qué vamos a aprender?", "bullets": [
+      "Los artículos a, an y the.",
+      "Cuándo usar a y cuándo an.",
+      "Adjetivos para describir: big, small, new, old…",
+      "Describir objetos y personas: a big house.",
+      "Your turn! Describe tus cosas."
+    ]},
+    {"layout": "text", "title": "¿Qué son los artículos?", "bullets": [
+      "Son palabras que van antes del sustantivo.",
+      "a / an = un, una (algo no concreto).",
+      "the = el, la, los, las (algo concreto).",
+      "I have a car. The car is red.",
+      "En inglés son muy cortos, ¡pero muy importantes!"
+    ]},
+    {"layout": "grammar", "title": "a o an", "rule": "Se usan con UNA cosa (singular). Mira el sonido de la palabra siguiente.", "formula": ["a + sonido consonante", "an + sonido vocal"], "notes": [
+      "a book · a car · a phone · a big house",
+      "an apple · an egg · an umbrella · an old book",
+      "Cuenta el sonido, no la letra: an hour, a university.",
+      "Nunca en plural: books (no a books)."
+    ]},
+    {"layout": "grammar", "title": "the", "rule": "Para algo concreto o que ya conocemos. Sirve en singular y plural.", "formula": ["the", "sustantivo"], "notes": [
+      "I have a dog. The dog is small.",
+      "Close the door, please. (esa puerta)",
+      "The books are new. (plural)",
+      "Algo único: the sun, the moon."
+    ]},
+    {"layout": "table", "title": "a, an, the: compara", "header": ["Artículo", "Cuándo", "Ejemplo"], "rows": [
+      ["a", "Uno, singular, sonido consonante", "a new phone"],
+      ["an", "Uno, singular, sonido vocal", "an expensive bag"],
+      ["the", "Algo concreto, singular o plural", "the old chair"],
+      ["the", "Ya lo mencionamos antes", "I have a cat. The cat is big."]
+    ]},
+    {"layout": "vocab", "title": "Adjectives (1)", "items": [
+      {"word": "big", "hint": "grande", "image": {"prompt": "a huge elephant standing next to a tiny mouse, the elephant highlighted"}},
+      {"word": "small", "hint": "pequeño", "image": {"prompt": "a tiny kitten sitting inside a teacup"}},
+      {"word": "new", "hint": "nuevo", "image": {"prompt": "a shiny new smartphone in an open gift box"}}
+    ]},
+    {"layout": "vocab", "title": "Adjectives (2)", "items": [
+      {"word": "old", "hint": "viejo / antiguo", "image": {"prompt": "an old rusty bicycle with a flat tire"}},
+      {"word": "expensive", "hint": "caro", "image": {"prompt": "a luxury gold watch with sparkling diamonds on a velvet cushion"}},
+      {"word": "cheap", "hint": "barato", "image": {"prompt": "a simple plastic pen with a small sale sticker"}}
+    ]},
+    {"layout": "table", "title": "Opuestos", "header": ["Adjetivo", "Opuesto", "Ejemplo"], "rows": [
+      ["big", "small", "a big house / a small house"],
+      ["new", "old", "a new car / an old car"],
+      ["expensive", "cheap", "an expensive bag / a cheap bag"],
+      ["old (persona)", "young", "an old man / a young man"]
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the words", "instructions": "Une cada adjetivo con su significado.", "pairs": [
+      {"left": "big", "right": "grande"},
+      {"left": "small", "right": "pequeño"},
+      {"left": "expensive", "right": "caro"},
+      {"left": "cheap", "right": "barato"},
+      {"left": "new", "right": "nuevo"},
+      {"left": "old", "right": "viejo"}
+    ]},
+    {"layout": "exercise", "kind": "speak", "id": "ex2", "title": "Say it!", "instructions": "Lee en voz alta. ¡Ojo con a y an! Luego describe tus cosas.", "prompts": [
+      "a big house · a small dog · a new phone",
+      "an old book · an expensive car · an old man",
+      "Describe your phone: It's a ___ phone.",
+      "Describe your bag: It's an ___ bag."
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex3", "title": "a, an or the?", "instructions": "Completa con a, an o the.", "items": [
+      {"q": "I have ___ new phone.", "a": "a"},
+      {"q": "She has ___ old car.", "a": "an"},
+      {"q": "I have a dog. ___ dog is small.", "a": "The"},
+      {"q": "It's ___ expensive watch.", "a": "an"},
+      {"q": "Look at ___ sun!", "a": "the"},
+      {"q": "He has ___ big house.", "a": "a"}
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex4", "title": "Describe it", "instructions": "Completa con el adjetivo (está en español).", "items": [
+      {"q": "The elephant is very ___. (grande)", "a": "big"},
+      {"q": "It's a ___ pen. Only one dollar! (barato)", "a": "cheap"},
+      {"q": "My grandfather has an ___ bike. (viejo)", "a": "old"},
+      {"q": "The gold watch is ___. (caro)", "a": "expensive"},
+      {"q": "I have a ___ kitten. (pequeño)", "a": "small"},
+      {"q": "Look! I have a ___ phone. (nuevo)", "a": "new"}
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Choose the correct article: ___ apple", "emoji": "🍎", "options": ["a", "an", "the"], "a": 1},
+    {"layout": "quiz", "id": "q2", "question": "Describe it: It's a ___ animal.", "emoji": "🐘", "options": ["small", "cheap", "big"], "a": 2},
+    {"layout": "answers", "refs": ["ex1", "ex3", "ex4", "q1", "q2"]},
+    {"layout": "closing", "title": "Great job!", "text": "Describe 3 cosas de tu casa: a big sofa, an old TV…"}
+  ],
+  "keyTerms": ["a", "an", "the", "big", "small", "expensive", "cheap", "new", "old", "young"]
+}

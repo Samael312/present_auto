@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "name": "Temario_Ingles_A1_Integrado_2",
+  "source": {
+    "file": "media/input/Temario_Ingles_A1_Integrado_2.docx",
+    "kind": "outline"
+  },
+  "meta": {
+    "level": "A1"
+  },
+  "items": [
+    {
+      "class": 1,
+      "topic": "Alfabeto, Saludos y Cortesía",
+      "notes": "Contenido Gramatical: Abecedario, pronunciación básica y fórmulas de cortesía. Vocabulario Integrado: Saludos (Hello, Good morning, Goodbye), despedidas, títulos de tratamiento (Mr., Mrs., Ms.), expresiones de cortesía (Please, Thank you, Excuse me).",
+      "module": "Unidad 1",
+      "group": "Módulo 1: Fundamentos y Presentaciones Personales",
+      "deck": "Unidad_1_Alfabeto_Saludos_y_Cortesia"
+    },
+    {
+      "class": 2,
+      "topic": "Identidad y Datos Personales",
+      "notes": "Contenido Gramatical: Pronombres personales (I, you, he, she...) y verbo To Be (Oraciones afirmativas). Vocabulario Integrado: Países, nacionalidades, profesiones u ocupaciones (teacher, doctor, student), números del 0 al 30 (edades y datos).",
+      "module": "Unidad 2",
+      "group": "Módulo 1: Fundamentos y Presentaciones Personales",
+      "deck": "Unidad_2_Identidad_y_Datos_Personales"
+    },
+    {
+      "class": 3,
+      "topic": "Información Personal y Preguntas Directas",
+      "notes": "Contenido Gramatical: Verbo To Be (Oraciones negativas y preguntas con Short Answers). Vocabulario Integrado: Estado civil (single, married), información de contacto (email, phone number, address), adjetivos de personalidad básicos (kind, quiet, friendly).",
+      "module": "Unidad 3",
+      "group": "Módulo 1: Fundamentos y Presentaciones Personales",
+      "deck": "Unidad_3_Informacion_Personal_y_Preguntas_Directas"
+    },
+    {
+      "class": 4,
+      "topic": "Posesiones y Ropa",
+      "notes": "Contenido Gramatical: Adjetivos posesivos (My, your, his, her, its, our, their). Vocabulario Integrado: Ropa y accesorios (shirt, pants, dress, shoes, hat, jacket) y colores (red, blue, black, white...).",
+      "module": "Unidad 4",
+      "group": "Módulo 1: Fundamentos y Presentaciones Personales",
+      "deck": "Unidad_4_Posesiones_y_Ropa"
+    },
+    {
+      "class": 5,
+      "topic": "Identificación de Objetos Cercanos y Lejanos",
+      "notes": "Contenido Gramatical: Demostrativos (This, that, these, those). Vocabulario Integrado: Objetos cotidianos y de clase/oficina (pen, book, phone, keys, bag, wallet, computer).",
+      "module": "Unidad 5",
+      "group": "Módulo 2: Objetos, Entorno y Preferencias",
+      "deck": "Unidad_5_Identificacion_de_Objetos_Cercanos_y_Lejanos"
+    },
+    {
+      "class": 6,
+      "topic": "Gustos, Sustantivos y Pronombres Objeto",
+      "notes": "Contenido Gramatical: Plurales regulares e irregulares (child/children), verbos de preferencia (like, love, hate + ing/sustantivo) y pronombres de objeto (me, you, him, her...). Vocabulario Integrado: Hobbies y actividades de ocio (music, sports, reading, movies, video games), alimentos y bebidas favoritos.",
+      "module": "Unidad 6",
+      "group": "Módulo 2: Objetos, Entorno y Preferencias",
+      "deck": "Unidad_6_Gustos_Sustantivos_y_Pronombres_Objeto"
+    },
+    {
+      "class": 7,
+      "topic": "Organización del Tiempo y Fechas",
+      "notes": "Contenido Gramatical: Preposiciones de tiempo (In, On, At) y expresiones para decir la hora (What time is it? / It's...). Vocabulario Integrado: Días de la semana, meses del año, estaciones, momentos del día (morning, afternoon, night), números ordinales (fechas).",
+      "module": "Unidad 7",
+      "group": "Módulo 2: Objetos, Entorno y Preferencias",
+      "deck": "Unidad_7_Organizacion_del_Tiempo_y_Fechas"
+    },
+    {
+      "class": 8,
+      "topic": "Introducción a la Descripción General",
+      "notes": "Contenido Gramatical: Artículos definidos e indefinidos (A, An, The). Vocabulario Integrado: Adjetivos calificativos básicos para describir objetos y personas (big, small, expensive, cheap, new, old).",
+      "module": "Unidad 8",
+      "group": "Módulo 2: Objetos, Entorno y Preferencias",
+      "deck": "Unidad_8_Introduccion_a_la_Descripcion_General"
+    },
+    {
+      "class": 9,
+      "topic": "Rutinas Diarias y Hábitos",
+      "notes": "Contenido Gramatical: Present Simple (Afirmativas - Reglas de tercera persona he/she/it). Vocabulario Integrado: Verbos de rutina diaria (wake up, have breakfast, go to work, study, cook, sleep).",
+      "module": "Unidad 9",
+      "group": "Módulo 3: Vida Cotidiana, Rutinas y Hogar",
+      "deck": "Unidad_9_Rutinas_Diarias_y_Habitos"
+    },
+    {
+      "class": 10,
+      "topic": "El Hogar y Posesión",
+      "notes": "Contenido Gramatical: Verbo To Have / Have got (Oraciones afirmativas). Vocabulario Integrado: Partes de la casa (living room, kitchen, bedroom, bathroom), muebles y electrodomésticos (bed, sofa, table, fridge, tv).",
+      "module": "Unidad 10",
+      "group": "Módulo 3: Vida Cotidiana, Rutinas y Hogar",
+      "deck": "Unidad_10_El_Hogar_y_Posesion"
+    },
+    {
+      "class": 11,
+      "topic": "Preguntas y Negaciones en la Rutina",
+      "notes": "Contenido Gramatical: Auxiliares Do y Does (Preguntas y oraciones negativas en Present Simple). Vocabulario Integrado: Tareas del hogar (clean, wash the dishes, do laundry) y actividades de fin de semana.",
+      "module": "Unidad 11",
+      "group": "Módulo 3: Vida Cotidiana, Rutinas y Hogar",
+      "deck": "Unidad_11_Preguntas_y_Negaciones_en_la_Rutina"
+    },
+    {
+      "class": 12,
+      "topic": "Frecuencia de Actividades",
+      "notes": "Contenido Gramatical: Adverbios de frecuencia (Always, usually, often, sometimes, never). Vocabulario Integrado: Expresiones de tiempo y frecuencia (every day, once a week, on weekends, in the evening).",
+      "module": "Unidad 12",
+      "group": "Módulo 3: Vida Cotidiana, Rutinas y Hogar",
+      "deck": "Unidad_12_Frecuencia_de_Actividades"
+    },
+    {
+      "class": 13,
+      "topic": "Descripción de Lugares y Ciudad",
+      "notes": "Contenido Gramatical: There is / There are (Afirmativo, negativo e interrogativo). Vocabulario Integrado: Lugares de la ciudad y servicios (park, supermarket, bank, hospital, restaurant, school, street).",
+      "module": "Unidad 13",
+      "group": "Módulo 4: Espacios, Ubicación y Habilidades",
+      "deck": "Unidad_13_Descripcion_de_Lugares_y_Ciudad"
+    },
+    {
+      "class": 14,
+      "topic": "Habilidades, Permisos e Instrucciones",
+      "notes": "Contenido Gramatical: Verbo modal Can / Can’t (Habilidades) e Imperativos (Instrucciones u órdenes básicas). Vocabulario Integrado: Verbos de habilidad y acción (swim, drive, speak languages, play instruments, run, cook) y señales/órdenes comunes (Stop, Listen, Open).",
+      "module": "Unidad 14",
+      "group": "Módulo 4: Espacios, Ubicación y Habilidades",
+      "deck": "Unidad_14_Habilidades_Permisos_e_Instrucciones"
+    },
+    {
+      "class": 15,
+      "topic": "Ubicación Espacial",
+      "notes": "Contenido Gramatical: Preposiciones de lugar (In, on, at, under, next to, behind, in front of, between). Vocabulario Integrado: Posición de objetos y distribución en la habitación u oficina.",
+      "module": "Unidad 15",
+      "group": "Módulo 4: Espacios, Ubicación y Habilidades",
+      "deck": "Unidad_15_Ubicacion_Espacial"
+    },
+    {
+      "class": 16,
+      "topic": "Acciones en el Momento Presente",
+      "notes": "Contenido Gramatical: Present Continuous (Estructura afirmativa, negativa y preguntas). Vocabulario Integrado: Verbos de acción física e interacción en curso (reading, talking, watching TV, working), clima y tiempo atmosférico (rainy, sunny, cold, hot).",
+      "module": "Unidad 16",
+      "group": "Módulo 5: Momentos Presentes, Comida y Cantidades",
+      "deck": "Unidad_16_Acciones_en_el_Momento_Presente"
+    },
+    {
+      "class": 17,
+      "topic": "Formulando Preguntas Clave",
+      "notes": "Contenido Gramatical: Wh- Questions / Question Words (What, Where, Who, When, Why, How) aplicadas a Presente. Vocabulario Integrado: Preguntas de viaje, direcciones básicas (Where is...?, How much...?, When does...?).",
+      "module": "Unidad 17",
+      "group": "Módulo 5: Momentos Presentes, Comida y Cantidades",
+      "deck": "Unidad_17_Formulando_Preguntas_Clave"
+    },
+    {
+      "class": 18,
+      "topic": "Alimentos y Sustantivos Contables e Incontables",
+      "notes": "Contenido Gramatical: Countable & Uncountable Nouns. Vocabulario Integrado: Comidas, bebidas e ingredientes (apple, bread, milk, meat, rice, water, coffee, vegetables, fruit).",
+      "module": "Unidad 18",
+      "group": "Módulo 5: Momentos Presentes, Comida y Cantidades",
+      "deck": "Unidad_18_Alimentos_y_Sustantivos_Contables_e_Incontables"
+    },
+    {
+      "class": 19,
+      "topic": "Expresar Cantidad",
+      "notes": "Contenido Gramatical: Cuantificadores I (Some, any, much, many, a lot of, How much / How many). Vocabulario Integrado: Envoltorios, recipientes y medidas de comida (a bottle of, a cup of, a bag of, a kilo of), precios y compras.",
+      "module": "Unidad 19",
+      "group": "Módulo 5: Momentos Presentes, Comida y Cantidades",
+      "deck": "Unidad_19_Expresar_Cantidad"
+    },
+    {
+      "class": 20,
+      "topic": "Estados y Situaciones Pasadas",
+      "notes": "Contenido Gramatical: Past Simple del verbo To Be (Was / Were - Afirmativo, negativo y preguntas). Vocabulario Integrado: Sentimientos, estados de ánimo (happy, tired, sick, busy) y expresiones de tiempo pasado (yesterday, last night, last week, ago).",
+      "module": "Unidad 20",
+      "group": "Módulo 6: Introducción al Pasado",
+      "deck": "Unidad_20_Estados_y_Situaciones_Pasadas"
+    },
+    {
+      "class": 21,
+      "topic": "Eventos y Experiencias Pasadas",
+      "notes": "Contenido Gramatical: Past Simple: Verbos regulares (-ed) e introducción a verbos irregulares más comunes. Vocabulario Integrado: Verbos de acción comunes en pasado (visited, traveled, bought, went, had, met, ate) y relatos breves sobre vacaciones o fin de semana.",
+      "module": "Unidad 21",
+      "group": "Módulo 6: Introducción al Pasado",
+      "deck": "Unidad_21_Eventos_y_Experiencias_Pasadas"
+    }
+  ]
+}

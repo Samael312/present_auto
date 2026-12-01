@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "name": "Unidad_6_Gustos_Sustantivos_y_Pronombres_Objeto",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Gustos, Sustantivos y Pronombres Objeto", "class": 6, "module": "Unidad 6", "level": "A1", "teacher": "Maria Farias"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a group of happy friends in a park, one listening to music with headphones, one reading a book, one playing football and one eating pizza"}},
+    {"layout": "text", "title": "¿Qué vamos a aprender?", "bullets": [
+      "Formar plurales: book → books, child → children.",
+      "Hobbies, comidas y bebidas favoritas.",
+      "Hablar de gustos con like, love y hate.",
+      "Pronombres objeto: me, you, him, her…",
+      "Your turn! ¿Qué te gusta hacer?"
+    ]},
+    {"layout": "table", "title": "Plurales regulares", "header": ["Regla", "Singular", "Plural"], "rows": [
+      ["La mayoría: + s", "movie", "movies"],
+      ["La mayoría: + s", "song", "songs"],
+      ["Termina en -s, -sh, -ch, -x: + es", "sandwich", "sandwiches"],
+      ["Termina en -s, -sh, -ch, -x: + es", "glass", "glasses"],
+      ["Consonante + y: quita y, + ies", "hobby", "hobbies"],
+      ["Vocal + y: + s", "boy", "boys"]
+    ]},
+    {"layout": "table", "title": "Plurales irregulares", "header": ["Singular", "Plural", "Español"], "rows": [
+      ["child", "children", "niño → niños"],
+      ["man", "men", "hombre → hombres"],
+      ["woman", "women", "mujer → mujeres"],
+      ["person", "people", "persona → personas"],
+      ["foot", "feet", "pie → pies"],
+      ["tooth", "teeth", "diente → dientes"]
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex1", "title": "Write the plural", "instructions": "Escribe el plural de la palabra entre paréntesis.", "items": [
+      {"q": "I have two ___. (child)", "a": "children"},
+      {"q": "We want three ___. (sandwich)", "a": "sandwiches"},
+      {"q": "My ___ are music and sports. (hobby)", "a": "hobbies"},
+      {"q": "There are five ___ in the room. (person)", "a": "people"},
+      {"q": "I like funny ___. (movie)", "a": "movies"},
+      {"q": "Two ___ and a woman play football. (man)", "a": "men"}
+    ]},
+    {"layout": "vocab", "title": "Hobbies (1)", "items": [
+      {"word": "music", "hint": "música", "image": {"prompt": "a smiling teenager listening to music with big headphones"}},
+      {"word": "sports", "hint": "deportes", "image": {"prompt": "a football, a basketball and a tennis racket together on grass"}},
+      {"word": "reading", "hint": "leer / la lectura", "image": {"prompt": "a girl sitting on a sofa reading a book"}}
+    ]},
+    {"layout": "vocab", "title": "Hobbies (2)", "items": [
+      {"word": "movies", "hint": "películas", "image": {"prompt": "two friends at the cinema eating popcorn and watching a big screen"}},
+      {"word": "video games", "hint": "videojuegos", "image": {"prompt": "a boy holding a game controller and playing a video game on a TV"}}
+    ]},
+    {"layout": "vocab", "title": "Food and drinks", "items": [
+      {"word": "pizza", "hint": "pizza"},
+      {"word": "chocolate", "hint": "chocolate"},
+      {"word": "ice cream", "hint": "helado"},
+      {"word": "vegetables", "hint": "verduras"},
+      {"word": "coffee", "hint": "café"},
+      {"word": "juice", "hint": "jugo"}
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex2", "title": "Match the words", "instructions": "Une cada palabra con su significado.", "pairs": [
+      {"left": "music", "right": "música"},
+      {"left": "sports", "right": "deportes"},
+      {"left": "reading", "right": "lectura"},
+      {"left": "movies", "right": "películas"},
+      {"left": "video games", "right": "videojuegos"},
+      {"left": "ice cream", "right": "helado"},
+      {"left": "vegetables", "right": "verduras"},
+      {"left": "juice", "right": "jugo"}
+    ]},
+    {"layout": "grammar", "title": "Like, love, hate", "rule": "Para hablar de gustos. Después puede ir un sustantivo.", "formula": ["Sujeto", "love / like / hate", "sustantivo"], "notes": [
+      "love = me encanta · like = me gusta · hate = odio",
+      "He / She / It: loves, likes, hates (+ s).",
+      "I love pizza. She hates coffee.",
+      "We like sports. He likes music."
+    ]},
+    {"layout": "grammar", "title": "Like, love, hate + -ing", "rule": "Si después va una acción, el verbo lleva -ing.", "formula": ["Sujeto", "love / like / hate", "verbo + ing"], "notes": [
+      "read → reading · play → playing",
+      "dance → dancing (se quita la e)",
+      "I love reading. He hates cooking.",
+      "They like playing video games."
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex3", "title": "Complete", "instructions": "Completa con like, love o hate (con -s si hace falta).", "items": [
+      {"q": "I ___ pizza. (me encanta)", "a": "love"},
+      {"q": "She ___ coffee. (lo odia)", "a": "hates"},
+      {"q": "We ___ playing video games. (nos gusta)", "a": "like"},
+      {"q": "He ___ chocolate. (le encanta)", "a": "loves"},
+      {"q": "They ___ watching movies. (les gusta)", "a": "like"},
+      {"q": "I love ___ books. (read)", "a": "reading"}
+    ]},
+    {"layout": "table", "title": "Pronombres objeto", "header": ["Sujeto", "Objeto", "Ejemplo"], "rows": [
+      ["I", "me", "My mom loves me."],
+      ["you", "you", "I like you."],
+      ["he", "him", "We like him."],
+      ["she", "her", "I love her."],
+      ["it", "it", "I love it."],
+      ["we", "us", "They help us."],
+      ["they", "them", "I like them."]
+    ]},
+    {"layout": "examples", "title": "Sujeto y objeto", "items": [
+      {"en": "I love music. I love it.", "es": "Me encanta la música. Me encanta."},
+      {"en": "Do you like sports? Yes, I like them.", "es": "¿Te gustan los deportes? Sí, me gustan."},
+      {"en": "Anna is my friend. I like her.", "es": "Anna es mi amiga. Me cae bien."},
+      {"en": "Tom loves video games. He plays them a lot.", "es": "A Tom le encantan. Los juega mucho."},
+      {"en": "My children love pizza. I make it for them.", "es": "Les encanta la pizza. La hago para ellos."}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex4", "title": "Choose the pronoun", "instructions": "Elige el pronombre correcto.", "items": [
+      {"q": "I love chocolate. I eat ___ every day.", "options": ["it", "them", "her"], "a": 0},
+      {"q": "The children are nice. I like ___.", "options": ["him", "them", "us"], "a": 1},
+      {"q": "My dad cooks for ___. (nosotros)", "options": ["we", "us", "our"], "a": 1},
+      {"q": "Paul is funny. I like ___.", "options": ["him", "he", "her"], "a": 0},
+      {"q": "Movies? Yes, I love ___.", "options": ["it", "them", "me"], "a": 1},
+      {"q": "Call ___ tomorrow, please! (a mí)", "options": ["I", "me", "my"], "a": 1}
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Which sentence is correct?", "emoji": "📚", "options": ["She like reading.", "She likes reading.", "She likes read."], "a": 1},
+    {"layout": "exercise", "kind": "speak", "id": "ex5", "title": "Let's talk", "instructions": "Your turn! Habla con tu compañero.", "prompts": [
+      "What music do you like?",
+      "Do you like sports? Which ones?",
+      "What food do you love? What food do you hate?",
+      "Do you like video games? Why?"
+    ]},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Di 3 cosas que te encantan en inglés."}
+  ],
+  "keyTerms": [
+    "child", "children", "man", "men", "woman", "women", "person", "people", "foot", "feet", "tooth", "teeth",
+    "hobby", "hobbies", "sandwiches",
+    "like", "love", "hate",
+    "me", "you", "him", "her", "it", "us", "them",
+    "music", "sports", "reading", "movies", "video games",
+    "pizza", "chocolate", "ice cream", "vegetables", "coffee", "juice"
+  ]
+}

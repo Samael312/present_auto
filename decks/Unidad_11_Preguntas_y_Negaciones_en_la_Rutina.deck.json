@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "name": "Unidad_11_Preguntas_y_Negaciones_en_la_Rutina",
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "mode": "retocar",
+  "template": null,
+  "meta": {"topic": "Preguntas y Negaciones en la Rutina", "class": 11, "module": "Unidad 11", "level": "A1"},
+  "language": "es",
+  "slides": [
+    {"layout": "cover", "image": {"prompt": "a happy family doing housework together on a weekend morning: one washing dishes, one cleaning the floor"}},
+    {"layout": "text", "title": "Hoy aprendemos", "bullets": [
+      "Tareas de la casa y planes de fin de semana.",
+      "Decir lo que NO haces: I don't… / She doesn't…",
+      "Preguntar por rutinas: Do you…? / Does he…?",
+      "Repaso: I clean. She cleans. (Present Simple)",
+      "Your turn! Al final hablas con tu compañero."
+    ]},
+    {"layout": "vocab", "title": "Housework", "items": [
+      {"word": "clean", "hint": "limpiar", "image": {"prompt": "a boy cleaning a table with a cloth and spray bottle"}},
+      {"word": "wash the dishes", "hint": "lavar los platos", "image": {"prompt": "a woman washing dishes in a kitchen sink with soap bubbles"}},
+      {"word": "do laundry", "hint": "lavar la ropa", "image": {"prompt": "a man putting clothes into a washing machine"}},
+      {"word": "cook", "hint": "cocinar"},
+      {"word": "make the bed", "hint": "tender la cama"},
+      {"word": "take out the trash", "hint": "sacar la basura"}
+    ]},
+    {"layout": "vocab", "title": "Weekend activities", "items": [
+      {"word": "go shopping", "hint": "ir de compras", "image": {"prompt": "two friends walking with shopping bags in a mall"}},
+      {"word": "watch TV", "hint": "ver la tele", "image": {"prompt": "a family sitting on a sofa watching television"}},
+      {"word": "play football", "hint": "jugar al fútbol", "image": {"prompt": "kids playing football in a park"}},
+      {"word": "visit friends", "hint": "visitar a amigos"},
+      {"word": "sleep late", "hint": "dormir hasta tarde"},
+      {"word": "go to the park", "hint": "ir al parque"}
+    ]},
+    {"layout": "exercise", "kind": "match", "id": "ex1", "title": "Match the activities", "instructions": "Une cada actividad con su significado.", "pairs": [
+      {"left": "wash the dishes", "right": "lavar los platos"},
+      {"left": "do laundry", "right": "lavar la ropa"},
+      {"left": "clean", "right": "limpiar"},
+      {"left": "go shopping", "right": "ir de compras"},
+      {"left": "sleep late", "right": "dormir hasta tarde"},
+      {"left": "visit friends", "right": "visitar a amigos"}
+    ]},
+    {"layout": "grammar", "title": "Negativas: don't", "rule": "Con I, you, we, they: pon don't (do not) antes del verbo.", "formula": ["I / You / We / They", "don't", "verbo", "complemento"], "notes": [
+      "I don't do laundry on Mondays.",
+      "We don't watch TV in the morning."
+    ]},
+    {"layout": "grammar", "title": "Negativas: doesn't", "rule": "Con he, she, it: pon doesn't (does not). El verbo pierde la -s.", "formula": ["He / She / It", "doesn't", "verbo sin -s", "complemento"], "notes": [
+      "She cleans. → She doesn't clean.",
+      "✗ He doesn't washes. ✓ He doesn't wash the dishes."
+    ]},
+    {"layout": "exercise", "kind": "gap", "id": "ex2", "title": "Complete: don't or doesn't?", "instructions": "Escribe don't o doesn't.", "items": [
+      {"q": "I ___ wash the dishes after lunch.", "a": "don't"},
+      {"q": "My brother ___ do laundry.", "a": "doesn't"},
+      {"q": "We ___ go shopping on Sundays.", "a": "don't"},
+      {"q": "She ___ clean her room on weekdays.", "a": "doesn't"},
+      {"q": "They ___ play football in winter.", "a": "don't"}
+    ]},
+    {"layout": "grammar", "title": "Preguntas: Do / Does", "rule": "Do o Does va al principio. El verbo queda en su forma base.", "formula": ["Do / Does", "sujeto", "verbo", "resto + ?"], "notes": [
+      "Do + I, you, we, they · Does + he, she, it",
+      "She cleans. → Does she clean?"
+    ]},
+    {"layout": "examples", "title": "Preguntas y respuestas cortas", "items": [
+      {"en": "Do you wash the dishes? — Yes, I do.", "es": "¿Lavas los platos? — Sí."},
+      {"en": "Do they go shopping on Saturdays? — No, they don't.", "es": "¿Van de compras los sábados? — No."},
+      {"en": "Does she do laundry? — Yes, she does.", "es": "¿Ella lava la ropa? — Sí."},
+      {"en": "Does he sleep late on Sundays? — No, he doesn't.", "es": "¿Él duerme hasta tarde los domingos? — No."}
+    ]},
+    {"layout": "exercise", "kind": "order", "id": "ex3", "title": "Order the questions", "instructions": "Ordena las palabras para formar la pregunta.", "items": [
+      {"words": ["Do", "you", "clean", "your", "room?"]},
+      {"words": ["Does", "she", "watch", "TV", "at", "night?"]},
+      {"words": ["Do", "they", "visit", "friends", "on", "Sundays?"]},
+      {"words": ["Does", "your", "dad", "cook", "dinner?"]}
+    ]},
+    {"layout": "exercise", "kind": "choice", "id": "ex4", "title": "Choose the correct option", "items": [
+      {"q": "___ your mom go to the park?", "options": ["Do", "Does"], "a": 1},
+      {"q": "I ___ make the bed on Saturdays.", "options": ["don't", "doesn't"], "a": 0},
+      {"q": "Does he take out the trash? — Yes, he ___.", "options": ["do", "does", "doesn't"], "a": 1},
+      {"q": "She doesn't ___ the dishes.", "options": ["wash", "washes", "washing"], "a": 0},
+      {"q": "Do you play football? — No, I ___.", "options": ["don't", "doesn't", "do"], "a": 0}
+    ]},
+    {"layout": "quiz", "id": "q1", "question": "Which sentence is correct?", "emoji": "🧺❓", "options": ["Does she does laundry?", "Do she do laundry?", "Does she do laundry?"], "a": 2},
+    {"layout": "exercise", "kind": "speak", "id": "ex5", "title": "Let's talk", "instructions": "Pregunta a tu compañero y responde con frases completas.", "prompts": [
+      "Do you wash the dishes at home?",
+      "Do you sleep late on Saturdays?",
+      "Does your family go shopping on weekends?",
+      "What housework don't you do?"
+    ]},
+    {"layout": "answers", "refs": ["ex1", "ex2", "ex3", "ex4", "q1"]},
+    {"layout": "closing", "title": "Great job!", "text": "Esta semana, pregunta a tu familia: Do you…?"}
+  ],
+  "keyTerms": ["do", "does", "don't", "doesn't", "clean", "wash the dishes", "do laundry", "cook", "make the bed", "take out the trash", "go shopping", "watch TV", "play football", "visit friends", "sleep late", "go to the park"]
+}
