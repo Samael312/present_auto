@@ -122,22 +122,41 @@ describe('carpeta del curso por módulos', () => {
     expect(files.nombreWindows('CON')).toBe('_CON');
   });
 
-  it('copia el PDF y el PowerPoint de las clases listas a su módulo', () => {
+  it('las clases del curso salen en <curso>/<módulo>/<deck>/', () => {
+    expect(est.outputDir(root, 'Unidad_10_Hogar')).toBe(path.join(root, 'media', 'output', 'Ingles_A1', 'Módulo 3 - Vida Cotidiana', 'Unidad_10_Hogar'));
+    expect(est.outputDir(root, 'Unidad_11')).toBe(path.join(root, 'media', 'output', 'Ingles_A1', 'Sin módulo', 'Unidad_11'));
+    expect(est.outputDir(root, 'Suelta')).toBe(path.join(root, 'media', 'output', 'Suelta'));
+  });
+
+  it('con la clase en dos cursos gana el más reciente', () => {
+    const viejo = put('decks/Viejo.course.json', JSON.stringify({...curso, name: 'Viejo'}));
+    fs.utimesSync(viejo, 1000, 1000);
+    expect(est.cursoDe(root, 'Unidad_10_Hogar')).toEqual({curso: 'Ingles_A1', modulo: 'Módulo 3 - Vida Cotidiana'});
+  });
+
+  it('mueve las carpetas sueltas al curso y borra restos', () => {
     put('media/output/Unidad_10_Hogar/Unidad_10_Hogar.pdf', 'pdf');
-    put('media/output/Unidad_10_Hogar/Unidad_10_Hogar.pptx', 'pptx');
+    put('media/output/Unidad_10_Hogar/preview/slide_01.png', 'png');
     put('media/output/Unidad_11/Unidad_11.pdf', 'pdf11');
-    const copiados = files.organizarCurso(root, 'Ingles_A1');
-    const base = path.join(root, 'media', 'output', 'Ingles_A1');
-    expect(fs.readFileSync(path.join(base, 'Módulo 3 - Vida Cotidiana', '10 - El Hogar - Posesión.pdf'), 'utf8')).toBe('pdf');
-    expect(fs.existsSync(path.join(base, 'Módulo 3 - Vida Cotidiana', '10 - El Hogar - Posesión.pptx'))).toBe(true);
-    expect(fs.existsSync(path.join(base, 'Sin módulo', '11 - Sin módulo.pdf'))).toBe(true);
-    expect(fs.existsSync(path.join(base, 'Módulo 1 - Fundamentos'))).toBe(false);
-    expect(copiados).toHaveLength(3);
+    const mod = 'media/output/Ingles_A1/Módulo 3 - Vida Cotidiana';
+    put(`${mod}/10 - El Hogar - Posesión.pdf`, 'viejo'); // copia suelta antigua
+    put(`${mod}/10 - El Hogar - Posesión/10 - El Hogar - Posesión.pptx`, 'viejo'); // carpeta antigua
+    put(`${mod}/Unidad_10_Hogar/Unidad_10_Hogar.pptx`, 'pptx'); // ya generado en su sitio
+    expect(files.organizarCurso(root, 'Ingles_A1')).toHaveLength(2);
+    const u = path.join(root, mod, 'Unidad_10_Hogar');
+    expect(fs.readFileSync(path.join(u, 'Unidad_10_Hogar.pdf'), 'utf8')).toBe('pdf');
+    expect(fs.readFileSync(path.join(u, 'Unidad_10_Hogar.pptx'), 'utf8')).toBe('pptx');
+    expect(fs.existsSync(path.join(u, 'preview', 'slide_01.png'))).toBe(true);
+    expect(fs.readdirSync(path.join(root, mod))).toEqual(['Unidad_10_Hogar']);
+    expect(fs.existsSync(path.join(root, 'media/output/Unidad_10_Hogar'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'media/output/Ingles_A1/Sin módulo/Unidad_11/Unidad_11.pdf'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'media/output/Ingles_A1/Módulo 1 - Fundamentos'))).toBe(false);
     expect(files.organizarCurso(root, 'Ingles_A1')).toHaveLength(0); // ya al día
+    expect(files.archivosDe(root, 'Unidad_10_Hogar')).toMatchObject({pdf: true, pptx: true, slides: 1});
   });
 
   it('clasesDe incluye módulo y descargas', () => {
-    put('media/output/Unidad_10_Hogar/Unidad_10_Hogar.pdf', 'pdf');
+    put('media/output/Ingles_A1/Módulo 3 - Vida Cotidiana/Unidad_10_Hogar/Unidad_10_Hogar.pdf', 'pdf');
     const c = files.clasesDe(root, 'Ingles_A1');
     expect(c[1]).toMatchObject({clase: 10, grupo: 'Módulo 3: Vida "Cotidiana"', pdf: true, pptx: false});
     expect(c[2].grupo).toBe('');

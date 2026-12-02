@@ -1,4 +1,5 @@
 """Rutas del proyecto. Solo `ensure_dir` crea carpetas."""
+import json
 import re
 import unicodedata
 from pathlib import Path
@@ -30,7 +31,44 @@ def deck_path(name: str) -> Path:
     return ROOT / "decks" / f"{name}.deck.json"
 
 
+_RESERVED = re.compile(r"^(CON|PRN|AUX|NUL|COM\d|LPT\d)$", re.I)
+
+
+def windows_name(text: str, max_len: int = 80) -> str:
+    """Texto -> nombre válido de carpeta en Windows (con acentos). Igual que nombreWindows en web/files.js."""
+    t = re.sub(r"[\x00-\x1f]", " ", str(text or ""))
+    t = re.sub(r"\s*[:/\\|]\s*", " - ", t)
+    t = re.sub(r'[<>"?*]', "", t)
+    t = re.sub(r"\s+", " ", t).strip()[:max_len]
+    t = re.sub(r"[ .]+$", "", t) or "Sin nombre"
+    return f"_{t}" if _RESERVED.match(t) else t
+
+
+def course_of(name: str) -> tuple[str, str] | None:
+    """(curso, carpeta del módulo) del deck. Si está en varios cursos, gana el .course.json más reciente."""
+    found = []
+    for p in (ROOT / "decks").glob("*.course.json"):
+        try:
+            c = json.loads(p.read_text(encoding="utf-8"))
+            items, mt = c.get("items"), p.stat().st_mtime
+        except (OSError, ValueError, AttributeError):
+            continue
+        for it in items if isinstance(items, list) else []:
+            if isinstance(it, dict) and it.get("deck") == name:
+                group = it.get("group") if isinstance(it.get("group"), str) else ""
+                found.append((mt, p.name[: -len(".course.json")], windows_name(group or "Sin módulo")))
+                break
+    if not found:
+        return None
+    _, course, module = max(found)
+    return course, module
+
+
 def output_dir(name: str) -> Path:
+    """media/output/<N>/, o media/output/<curso>/<módulo>/<N>/ si el deck es una clase de un curso."""
+    c = course_of(name)
+    if c:
+        return ROOT / "media" / "output" / c[0] / c[1] / name
     return ROOT / "media" / "output" / name
 
 

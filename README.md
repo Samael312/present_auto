@@ -22,6 +22,7 @@ media/input/<PLAN>/    entradas: .pptx .pdf .md .txt, plantillas
 media/reference/       presentaciones de referencia
 media/cache/images/    imágenes generadas/descargadas
 media/output/<NOMBRE>/ NOMBRE.pptx, NOMBRE.pdf, NOMBRE_preview.png
+                       (clase de curso: media/output/<Curso>/<Módulo>/<NOMBRE>/)
 media/work/<NOMBRE>/   temporales
 docs/superpowers/      specs y planes
 ```
@@ -37,7 +38,7 @@ Cursos desde un esquema (Word, PDF o texto): la web reconoce las clases y módul
 - **Segundo plano**: mientras la ventana negra siga abierta, prepara la estructura de las siguientes clases (hasta 2 esperando tu aprobación). Se apaga por curso.
 - **Cola**: si apruebas algo con otro trabajo en marcha, queda "en cola" y empieza solo.
 - **Avisos**: notificación de Windows (clic → abre esa clase) y apartado **Pendientes** con contador.
-- **Carpeta del curso**: cada clase exportada se copia a `media/output/<Curso>/<Módulo>/<NN - Tema>.pdf/.pptx`.
+- **Carpeta del curso**: cada clase se genera directamente en `media/output/<Curso>/<Módulo>/<deck>/` (p. ej. `Módulo 1 - Fundamentos…/Unidad_1_Alfabeto_Saludos_y_Cortesia/` con su `.pptx`, `.pdf` y previews). Las carpetas sueltas `media/output/<deck>/` de antes se mueven ahí solas. Si una clase está en dos cursos, gana el `.course.json` más reciente.
 
 ## Instalar (terminal)
 

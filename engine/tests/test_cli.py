@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from engine import build, cli, office
+from engine import build, cli, office, paths
 from engine.errors import OfficeUnavailable
 
 FIX = Path(__file__).parent / "fixtures"
@@ -219,7 +219,7 @@ def test_cli_course_done(tmp_root, capsys):
     put_course(tmp_root)
     for d in ("C_01", "C_02"):
         (tmp_root / "decks" / f"{d}.deck.json").write_text("{}", encoding="utf-8")
-        out_dir = tmp_root / "media" / "output" / d
+        out_dir = paths.output_dir(d)
         out_dir.mkdir(parents=True)
         (out_dir / f"{d}.pdf").write_text("x", encoding="utf-8")
     assert cli.main(["course", "C"]) == 0

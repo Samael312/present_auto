@@ -1,4 +1,4 @@
-// Subidas (media/input), descargas seguras (media/output/<N>/) y clases de un curso. Sin red ni procesos.
+// Subidas (media/input), descargas seguras (est.outputDir: media/output/<N>/ o la carpeta de su curso) y clases de un curso. Sin red ni procesos.
 // Se prueba en web/files.test.ts.
 const fs = require('fs');
 const path = require('path');
@@ -55,7 +55,7 @@ function contarSlides(dir, root, nombre) {
 /** Archivo descargable de media/output/<N>/; null si algo no cuadra o no existe. */
 function resolverDescarga(root, nombre, tipo, n) {
   if (!est.nombreSeguro(nombre) || !Object.prototype.hasOwnProperty.call(TIPOS_DESCARGA, tipo)) return null;
-  const dir = path.join(root, 'media', 'output', nombre);
+  const dir = est.outputDir(root, nombre);
   let rel;
   if (tipo === 'pptx' || tipo === 'pdf') rel = `${nombre}.${tipo}`;
   else if (tipo === 'preview') rel = `${nombre}_preview.png`;
@@ -76,7 +76,7 @@ function resolverDescarga(root, nombre, tipo, n) {
 }
 
 function archivosDe(root, nombre) {
-  const dir = path.join(root, 'media', 'output', nombre);
+  const dir = est.outputDir(root, nombre);
   const hay = (f) => fs.existsSync(path.join(dir, f));
   return {preview: hay(`${nombre}_preview.png`), pptx: hay(`${nombre}.pptx`), pdf: hay(`${nombre}.pdf`), slides: contarSlides(path.join(dir, 'preview'), root, nombre)};
 }
@@ -103,61 +103,86 @@ function clasesDe(root, curso) {
     });
 }
 
-const RESERVADOS = /^(CON|PRN|AUX|NUL|COM\d|LPT\d)$/i;
+const {nombreWindows} = est;
 
-/** Texto → nombre válido de carpeta/archivo en Windows (con acentos, sin : / ? " etc.). */
-function nombreWindows(texto, max = 80) {
-  let t = String(texto || '')
-    .replace(/[\u0000-\u001f]/g, ' ')
-    .replace(/\s*[:/\\|]\s*/g, ' - ')
-    .replace(/[<>"?*]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, max)
-    .replace(/[ .]+$/, '');
-  if (!t) t = 'Sin nombre';
-  return RESERVADOS.test(t) ? `_${t}` : t;
+/** Borra un archivo o carpeta. unlinkSync/rmdirSync: fs.rmSync no borra rutas con acentos en Windows. */
+function borrar(ruta) {
+  let st;
+  try {
+    st = fs.lstatSync(ruta);
+  } catch {
+    return;
+  }
+  try {
+    if (st.isDirectory()) {
+      for (const f of fs.readdirSync(ruta)) borrar(path.join(ruta, f));
+      fs.rmdirSync(ruta);
+    } else fs.unlinkSync(ruta);
+  } catch {
+    /* abierto en PowerPoint: se reintenta en la próxima vuelta */
+  }
+}
+
+/** Mueve el contenido de `src` a `dst` (lo de `src` gana si es más nuevo) y borra `src`. */
+function fusionar(src, dst) {
+  fs.mkdirSync(dst, {recursive: true});
+  for (const f of fs.readdirSync(src)) {
+    const a = path.join(src, f);
+    const b = path.join(dst, f);
+    if (fs.statSync(a).isDirectory()) {
+      fusionar(a, b);
+      continue;
+    }
+    let viejo = true;
+    try {
+      viejo = fs.statSync(b).mtimeMs < fs.statSync(a).mtimeMs;
+    } catch {
+      /* no existe en dst */
+    }
+    try {
+      if (viejo) {
+        borrar(b);
+        fs.renameSync(a, b);
+      }
+    } catch {
+      /* abierto: se queda en src hasta la próxima vuelta */
+    }
+  }
+  borrar(src);
 }
 
 /**
- * Copia el PDF y el PowerPoint de cada clase lista a media/output/<curso>/<módulo>/<n> - <tema>.<ext>.
- * Solo copia lo nuevo o cambiado. Devuelve las rutas copiadas.
+ * Deja cada clase del curso en media/output/<curso>/<módulo>/<deck>/ (pptx, pdf y previews).
+ * Mueve ahí las carpetas sueltas media/output/<deck>/ de antes y borra las copias viejas
+ * "<n> - <tema>" del módulo. Devuelve las carpetas movidas.
  */
 function organizarCurso(root, curso) {
   const c = leerCurso(root, curso);
   if (!c) return [];
   const base = path.join(root, 'media', 'output', curso);
-  const copiados = [];
+  const movidos = [];
   for (const it of c.items) {
     if (!it || !est.nombreSeguro(it.deck)) continue;
-    const modulo = nombreWindows(it.group || 'Sin módulo');
+    const dst = est.outputDir(root, it.deck);
+    if (path.dirname(path.dirname(dst)) !== base) continue; // la clase vive en un curso más reciente
+    const modulo = path.dirname(dst);
     const num = /^\d+$/.test(String(it.class)) ? String(it.class).padStart(2, '0') : nombreWindows(String(it.class), 20);
-    const nombre = nombreWindows(`${num} - ${it.topic || it.deck}`, 100);
-    for (const ext of ['pdf', 'pptx']) {
-      const src = path.join(root, 'media', 'output', it.deck, `${it.deck}.${ext}`);
-      let st;
+    const viejo = nombreWindows(`${num} - ${it.topic || it.deck}`, 100);
+    if (viejo !== it.deck) {
+      borrar(path.join(modulo, viejo));
+      for (const ext of ['pdf', 'pptx']) borrar(path.join(modulo, `${viejo}.${ext}`));
+    }
+    const suelta = path.join(root, 'media', 'output', it.deck);
+    if (suelta !== dst && fs.existsSync(suelta)) {
       try {
-        st = fs.statSync(src);
+        fusionar(suelta, dst);
+        movidos.push(dst);
       } catch {
-        continue;
-      }
-      const dst = path.join(base, modulo, `${nombre}.${ext}`);
-      try {
-        const d = fs.statSync(dst);
-        if (d.size === st.size && d.mtimeMs >= st.mtimeMs) continue;
-      } catch {
-        /* no existe todavía */
-      }
-      try {
-        fs.mkdirSync(path.dirname(dst), {recursive: true});
-        fs.copyFileSync(src, dst);
-        copiados.push(dst);
-      } catch {
-        /* PowerPoint puede tener el archivo abierto: se reintenta en la próxima vuelta */
+        /* se reintenta en la próxima vuelta */
       }
     }
   }
-  return copiados;
+  return movidos;
 }
 
 module.exports = {EXT_SUBIDA, MAX_SUBIDA, validarSubida, rutaSubida, resolverDescarga, archivosDe, leerCurso, clasesDe, nombreWindows, organizarCurso};

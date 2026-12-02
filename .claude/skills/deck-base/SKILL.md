@@ -25,7 +25,7 @@ La IA **no escribe el `.pptx`**: escribe un plan `decks/<N>.deck.json` y el moto
 1. **Planificar** — escribe `decks/<N>.deck.json` (ver "El plan" y "Reglas de contenido").
 2. **Validar** — `.venv\Scripts\python -m engine validate <N>`. Corrige cada error con su mensaje (vienen con la ruta, p. ej. `slides[4].items[2].a: falta la respuesta`) y repite hasta `OK`. No sigas con errores.
 3. **Construir y preview** — `.venv\Scripts\python -m engine preview <N>`
-   Hace `validate` + imágenes + `build` (`media/output/<N>/<N>.pptx`) + un PNG por diapositiva (`media/output/<N>/preview/`) + la hoja `media/output/<N>/<N>_preview.png`.
+   Hace `validate` + imágenes + `build` (`media/output/<N>/<N>.pptx`) + un PNG por diapositiva (`media/output/<N>/preview/`) + la hoja `media/output/<N>/<N>_preview.png`. Si `<N>` es una clase de un curso, la carpeta es `media/output/<Curso>/<Módulo>/<N>/`: usa las rutas que imprime el comando.
    - Si el build dice que un texto no cabe: parte esa diapositiva en dos en el plan y vuelve al paso 2.
    - Anota cada línea `Aviso:` (imagen no encontrada, plantilla redimensionada…): van en el resumen.
    - Sin PowerPoint no hay preview ni PDF: el `.pptx` sí se genera; díselo al usuario.

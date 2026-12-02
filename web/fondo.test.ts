@@ -55,7 +55,7 @@ describe('fondo', () => {
     expect(avisos).toHaveLength(1);
   });
 
-  it('al quedar lista una clase de curso la copia a la carpeta del curso', async () => {
+  it('al quedar lista una clase de curso mueve una carpeta suelta a la del curso', async () => {
     put('decks/Curso.course.json', JSON.stringify({version: 1, name: 'Curso', meta: {level: 'A1'}, source: null, items: [{class: 1, topic: 'Uno', group: 'Módulo 1', deck: 'C1'}]}));
     est.guardarEstado(root, 'C1', {tipo: 'clase', entrada: {curso: 'Curso', clase: 1}, fase: 'exportando'});
     const f = crearFondo({root, flujo: flujoFalso(), avisar: (a: never) => avisos.push(a)});
@@ -63,7 +63,8 @@ describe('fondo', () => {
     put('media/output/C1/C1.pdf', 'pdf');
     est.guardarEstado(root, 'C1', {fase: 'listo'});
     await f.tick();
-    expect(fs.existsSync(path.join(root, 'media/output/Curso/Módulo 1/01 - Uno.pdf'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'media/output/Curso/Módulo 1/C1/C1.pdf'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'media/output/C1'))).toBe(false);
     expect(avisos.at(-1)?.texto).toMatch(/descargar/i);
   });
 

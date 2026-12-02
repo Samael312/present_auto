@@ -27,7 +27,54 @@ const deckPath = (root, n) => path.join(decksDir(root), `${n}.deck.json`);
 const coursePath = (root, n) => path.join(decksDir(root), `${n}.course.json`);
 const estadoPath = (root, n) => (nombreSeguro(n) ? path.join(decksDir(root), `${n}.estado.json`) : null);
 const logPath = (root, n) => (nombreSeguro(n) ? path.join(decksDir(root), `${n}.log`) : null);
-const outputDir = (root, n) => path.join(root, 'media', 'output', n);
+const RESERVADOS = /^(CON|PRN|AUX|NUL|COM\d|LPT\d)$/i;
+
+/** Texto → nombre válido de carpeta/archivo en Windows (con acentos, sin : / ? " etc.). Igual que paths.windows_name. */
+function nombreWindows(texto, max = 80) {
+  let t = String(texto || '')
+    .replace(/[\u0000-\u001f]/g, ' ')
+    .replace(/\s*[:/\\|]\s*/g, ' - ')
+    .replace(/[<>"?*]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max)
+    .replace(/[ .]+$/, '');
+  if (!t) t = 'Sin nombre';
+  return RESERVADOS.test(t) ? `_${t}` : t;
+}
+
+/** {curso, modulo} del deck si es clase de un curso; con varios, gana el .course.json más reciente. Igual que paths.course_of. */
+function cursoDe(root, n) {
+  let mejor = null;
+  let archivos;
+  try {
+    archivos = fs.readdirSync(decksDir(root)).filter((f) => f.endsWith('.course.json'));
+  } catch {
+    return null;
+  }
+  for (const f of archivos) {
+    const curso = f.slice(0, -'.course.json'.length);
+    let c, mt;
+    try {
+      const p = path.join(decksDir(root), f);
+      c = JSON.parse(fs.readFileSync(p, 'utf8'));
+      mt = fs.statSync(p).mtimeMs;
+    } catch {
+      continue;
+    }
+    const it = c && Array.isArray(c.items) ? c.items.find((i) => i && i.deck === n) : null;
+    if (!it) continue;
+    const modulo = nombreWindows((typeof it.group === 'string' && it.group) || 'Sin módulo');
+    if (!mejor || mt > mejor.mt || (mt === mejor.mt && curso > mejor.curso)) mejor = {curso, modulo, mt};
+  }
+  return mejor && {curso: mejor.curso, modulo: mejor.modulo};
+}
+
+/** media/output/<N>/, o media/output/<curso>/<módulo>/<N>/ si el deck es una clase de un curso. */
+function outputDir(root, n) {
+  const c = cursoDe(root, n);
+  return c ? path.join(root, 'media', 'output', c.curso, c.modulo, n) : path.join(root, 'media', 'output', n);
+}
 
 function mtime(f) {
   try {
@@ -262,6 +309,6 @@ function leerLog(root, nombre, max = 200) {
 
 module.exports = {
   FASES_DECK, FASES_CURSO, EN_CURSO, TIPOS, ACCIONES, NOMBRE_SEGURO, nombreSeguro,
-  deckPath, coursePath, outputDir, faseDeArchivos, leerEstado, guardarEstado, marcarInterrumpidos,
+  deckPath, coursePath, outputDir, cursoDe, nombreWindows, faseDeArchivos, leerEstado, guardarEstado, marcarInterrumpidos,
   transicionValida, listar, pendientes, agregarLog, leerLog,
 };

@@ -1,4 +1,5 @@
 import re
+import json
 
 import pytest
 
@@ -39,3 +40,25 @@ def test_constants():
 ])
 def test_safe_name_only_strips_file_extensions(s, expected):
     assert paths.safe_name(s) == expected
+
+
+def test_windows_name():
+    assert paths.windows_name('Módulo 3: Vida "Cotidiana"') == "Módulo 3 - Vida Cotidiana"
+    assert paths.windows_name("El Hogar / Posesión?.") == "El Hogar - Posesión"
+    assert paths.windows_name("CON") == "_CON"
+
+
+def _course(root, name, items, mtime):
+    import os
+    p = root / "decks" / f"{name}.course.json"
+    p.write_text(json.dumps({"version": 1, "name": name, "items": items}), encoding="utf-8")
+    os.utime(p, (mtime, mtime))
+
+
+def test_output_dir_of_course_class(tmp_root):
+    _course(tmp_root, "Viejo", [{"deck": "U1", "group": "Otro"}], 1000)
+    _course(tmp_root, "Curso", [{"deck": "U1", "group": "Módulo 1: Base"}, {"deck": "U2"}], 2000)
+    out = tmp_root / "media" / "output"
+    assert paths.output_dir("U1") == out / "Curso" / "Módulo 1 - Base" / "U1"  # gana el curso más reciente
+    assert paths.output_dir("U2") == out / "Curso" / "Sin módulo" / "U2"
+    assert paths.output_dir("Suelto") == out / "Suelto"

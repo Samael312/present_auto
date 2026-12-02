@@ -99,7 +99,7 @@ function crearRutas(deps) {
       return send(res, 200, {requisitos: await revisarRequisitos(), trabajo: t ? t.resumen() : null});
     }],
     [G, /^\/api\/decks$/, (req, res) => send(res, 200, {
-      decks: est.listar(root).map((d) => ({...d, miniatura: fs.existsSync(path.join(root, 'media', 'output', d.nombre, 'preview', 'slide_01.png'))})),
+      decks: est.listar(root).map((d) => ({...d, miniatura: fs.existsSync(path.join(est.outputDir(root, d.nombre), 'preview', 'slide_01.png'))})),
     })],
     [G, /^\/api\/decks\/([^/]+)$/, (req, res, [n]) => {
       if (!nombreOk(n)) return send(res, 400, {error: 'Nombre no válido.'});
@@ -118,7 +118,7 @@ function crearRutas(deps) {
     }],
     [P, /^\/api\/decks\/([^/]+)\/abrir-carpeta$/, (req, res, [n]) => {
       if (!nombreOk(n)) return send(res, 400, {error: 'Nombre no válido.'});
-      const dir = path.join(root, 'media', 'output', n);
+      const dir = est.outputDir(root, n);
       if (!fs.existsSync(dir)) return send(res, 404, {error: 'Todavía no hay carpeta de salida.'});
       abrirCarpeta(dir);
       return send(res, 200, {ok: true});
