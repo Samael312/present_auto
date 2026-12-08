@@ -162,3 +162,17 @@ describe('carpeta del curso por módulos', () => {
     expect(c[2].grupo).toBe('');
   });
 });
+
+describe('resolverTemario', () => {
+  it('el PDF solo si es de la versión actual del temario (mtime >= updated)', () => {
+    put('decks/T.temario.json', JSON.stringify({updated: '2026-12-05T10:00:00Z'}));
+    put('media/output/Temarios/T/T.docx', 'PK');
+    const pdf = put('media/output/Temarios/T/T.pdf', '%PDF');
+    const t = (iso: string) => new Date(iso);
+    fs.utimesSync(pdf, t('2026-12-04T10:00:00Z'), t('2026-12-04T10:00:00Z'));
+    expect(files.resolverTemario(root, 'T', 'pdf')).toBeNull();
+    expect(files.resolverTemario(root, 'T', 'docx')).not.toBeNull();
+    fs.utimesSync(pdf, t('2026-12-05T10:00:01Z'), t('2026-12-05T10:00:01Z'));
+    expect(files.resolverTemario(root, 'T', 'pdf')).toMatchObject({descarga: 'T.pdf'});
+  });
+});

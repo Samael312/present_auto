@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Temario_Ingles_A2",
+  "level": "A2",
+  "variant": "Adultos",
+  "base": [],
+  "title": "PROGRAMA DE INGLÉS A2",
+  "subtitle": "Temario Integrado: Gramática y Vocabulario por Módulos",
+  "intro": "Distribución curricular del nivel.",
+  "modules": [
+    {"id": "m1", "title": "Módulo 1: Rutinas",
+     "units": [
+       {"id": "u1", "number": 1, "title": "Rutina diaria", "grammar": "Present simple (I work).", "vocabulary": "wake up, get dressed."},
+       {"id": "u2", "number": 2, "title": "Frecuencia", "grammar": "Adverbios (always, never).", "vocabulary": "daily, weekly."}
+     ]},
+    {"id": "m2", "title": "Módulo 2: Ciudad",
+     "units": [
+       {"id": "u3", "number": 3, "title": "Lugares", "grammar": "There is / There are.", "vocabulary": "bank, park."}
+     ]}
+  ],
+  "updated": "2026-12-07T10:00:00Z"
+}

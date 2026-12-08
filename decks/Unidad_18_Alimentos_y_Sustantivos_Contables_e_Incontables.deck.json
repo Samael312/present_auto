@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Unidad_18_Alimentos_y_Sustantivos_Contables_e_Incontables",
-  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado.course.json", "kind": "course"},
   "mode": "retocar",
   "template": null,
   "meta": {"topic": "Alimentos y Sustantivos Contables e Incontables", "class": 18, "module": "Unidad 18", "level": "A1", "teacher": "Maria Farias"},

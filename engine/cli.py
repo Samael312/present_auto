@@ -8,7 +8,7 @@ from pathlib import Path
 from engine import build as build_mod
 from engine import office, paths
 from engine.config import load_config
-from engine.errors import EngineError
+from engine.errors import EngineError, OfficeUnavailable
 from engine.images import resolve_deck_images
 from engine.schema import load_deck, validate_deck
 
@@ -250,6 +250,65 @@ def _validate_course(arg: str) -> dict:
     return data
 
 
+def _validate_temario(arg: str) -> dict:
+    from engine import temario as temario_mod
+    _step("validar temario")
+    name = temario_mod.temario_name(arg)
+    data = _run("validar temario", temario_mod.load_temario, name)
+    errors = temario_mod.validate_temario(data, name=name, root=paths.ROOT)
+    if errors:
+        raise StepError("validar temario",
+                        "El temario tiene errores:\n" + "\n".join(f"- {e}" for e in errors))
+    print("OK")
+    return data
+
+
+def _export_temario(arg: str, pdf: bool) -> None:
+    from engine import temario as temario_mod
+    from engine import paletas
+    from engine.temario_docx import build_docx
+    _step("validar")
+    name = temario_mod.temario_name(arg)
+    t = _run("validar", temario_mod.load_temario, name)
+    errors = temario_mod.validate_temario(t, name=name, root=paths.ROOT)
+    if errors:
+        raise StepError("validar", "El temario tiene errores:\n" + "\n".join(f"- {e}" for e in errors))
+    _step("exportar")
+    out_dir = paths.temario_output_dir(name)
+    colores = paletas.colores_word(paletas.paleta_de_nivel(paths.ROOT, t.get("level")))
+    docx = _run("exportar", build_docx, t, out_dir / f"{name}.docx", colores)
+    print(f"OK: {docx}")
+    if pdf:
+        target = docx.with_suffix(".pdf")
+        try:
+            office.export_docx_pdf(docx, target)
+        except OfficeUnavailable:
+            raise StepError("exportar", office.WORD_UNAVAILABLE_MSG) from None
+        except EngineError as e:
+            raise StepError("exportar", str(e)) from e
+        print(f"OK: {target}")
+
+
+def _import_temario(file: str, name: str, level: str | None) -> None:
+    from engine import temario as temario_mod
+    _step("importar temario")
+    if paths.safe_name(name) != name:
+        raise StepError("importar temario", "El nombre del temario solo puede llevar letras, números, _ y -")
+    dest = paths.temario_path(name)
+    if dest.exists():
+        raise StepError("importar temario", f"Ya existe el temario {name}")
+    data = _run("importar temario", temario_mod.import_temario, Path(file), name, level)
+    errors = temario_mod.validate_temario(data, name=name, root=paths.ROOT)
+    if errors:
+        raise StepError("importar temario",
+                        "El temario importado tiene errores:\n" + "\n".join(f"- {e}" for e in errors))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"OK: {dest}")
+    print(json.dumps({"name": name, "level": data["level"], "modules": len(data["modules"]),
+                      "units": sum(len(m["units"]) for m in data["modules"])}, ensure_ascii=False))
+
+
 def _course(arg: str) -> None:
     from engine import course as course_mod
     data = _validate_course(arg)
@@ -265,6 +324,37 @@ def _course(arg: str) -> None:
         print(f"Siguiente: clase {nxt['class']} ({nxt['deck']}, {nxt['state']})")
     else:
         print("Curso terminado")
+
+
+def _limpiar(si: bool) -> None:
+    from engine import limpiar as limpiar_mod
+    from engine import papelera
+    _step("limpiar")
+    grupos, avisos = limpiar_mod.candidatos(paths.ROOT, load_config())
+    for a in avisos:
+        print(f"Aviso: {a}")
+    todas: list[Path] = []
+    for g in grupos:
+        print(f"{g['grupo']}: {len(g['rutas'])} archivos/carpetas, {g['bytes'] / (1024 * 1024):.1f} MB")
+        for r in g["rutas"]:
+            try:
+                rel = Path(r).relative_to(paths.ROOT)
+            except ValueError:
+                rel = Path(r)
+            print(f"  {rel.as_posix()}")
+        todas += g["rutas"]
+    print(f"Total: {sum(g['bytes'] for g in grupos) / (1024 * 1024):.1f} MB")
+    if not si:
+        print("Sin --si no he tocado nada.")
+        return
+    if not todas:
+        print("No hay nada que limpiar.")
+        return
+    try:
+        papelera.mover(todas)
+    except EngineError as e:
+        raise StepError("limpiar", str(e)) from e
+    print("Enviado a la papelera.")
 
 
 def _utf8_console() -> None:
@@ -290,7 +380,17 @@ def main(argv: list[str] | None = None) -> int:
                    ("export", "build + .pdf junto al .pptx")):
         sub.add_parser(cmd, help=h).add_argument("name")
     sub.add_parser("validate-course", help="Valida decks/<curso>.course.json").add_argument("name")
+    sub.add_parser("validate-temario", help="Valida decks/<temario>.temario.json").add_argument("name")
+    p = sub.add_parser("import-temario", help="Crea decks/<T>.temario.json desde un Word/PDF/texto")
+    p.add_argument("file")
+    p.add_argument("--name", required=True)
+    p.add_argument("--level", default=None)
+    p = sub.add_parser("export-temario", help="Exporta el temario a Word (y PDF con --pdf)")
+    p.add_argument("name")
+    p.add_argument("--pdf", action="store_true")
     sub.add_parser("course", help="Estado de cada clase del curso").add_argument("name")
+    sub.add_parser("limpiar", help="Lista lo que sobra; con --si lo manda a la Papelera").add_argument(
+        "--si", action="store_true")
     args = parser.parse_args(argv)
     if args.command in ("images", "build", "preview", "export") and paths.safe_name(args.name) == args.name:
         _PROGRESS.update(file=paths.ROOT / "media" / "work" / args.name / "progress.json", cmd=args.command)
@@ -311,8 +411,16 @@ def main(argv: list[str] | None = None) -> int:
             _images(_validate(args.name, config), config)
         elif args.command == "validate-course":
             _validate_course(args.name)
+        elif args.command == "validate-temario":
+            _validate_temario(args.name)
+        elif args.command == "import-temario":
+            _import_temario(args.file, args.name, args.level)
+        elif args.command == "export-temario":
+            _export_temario(args.name, args.pdf)
         elif args.command == "course":
             _course(args.name)
+        elif args.command == "limpiar":
+            _limpiar(args.si)
         elif args.command == "build":
             _build(args.name)
         elif args.command == "preview":

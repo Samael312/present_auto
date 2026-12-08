@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Unidad_13_Descripcion_de_Lugares_y_Ciudad",
-  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado.course.json", "kind": "course"},
   "mode": "retocar",
   "template": null,
   "meta": {

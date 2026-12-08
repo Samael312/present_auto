@@ -59,7 +59,7 @@ _DEL = object()
     (("version",), 2, "version: debe ser 1"),
     (("name",), "Otro", "name: debe ser 'C' (nombre del archivo)"),
     (("source",), {"file": "media/input/no.md", "kind": "outline"}, "source.file: no existe 'media/input/no.md'"),
-    (("source", "kind"), "pdf", "source.kind: debe ser 'outline'"),
+    (("source", "kind"), "pdf", "source.kind: debe ser 'outline' o 'temario'"),
     (("meta", "level"), "Z9", "meta.level: el nivel debe ser uno de: A1, A2, B1, B2, C1, C2"),
     (("meta", "module"), 3, "meta.module: debe ser un texto"),
     (("items",), [], "items: debe tener entre 1 y 40 clases"),
@@ -74,6 +74,73 @@ _DEL = object()
 def test_rules(cfg, root, path, value, msg):
     c = _set(copy.deepcopy(_course()), path, value)
     assert msg in _errs(c, cfg, root)
+
+
+def _temario_course():
+    c = _course()
+    c["source"] = {"kind": "temario", "temario": "T", "synced": "2026-12-07T10:00:00Z"}
+    c["items"][0]["unit_id"] = "u1"
+    c["items"][1]["unit_id"] = "u2"
+    return c
+
+
+def _write_temario(root, name="T"):
+    (root / "decks").mkdir(parents=True, exist_ok=True)
+    (root / "decks" / f"{name}.temario.json").write_text("{}", encoding="utf-8")
+
+
+def test_temario_course_valid(cfg, root):
+    _write_temario(root)
+    assert _errs(_temario_course(), cfg, root) == []
+
+
+def test_temario_course_missing_temario_is_ok(cfg, root):
+    # si se elimina el temario, el curso queda como hoy: no es un error
+    assert _errs(_temario_course(), cfg, root) == []
+
+
+@pytest.mark.parametrize("bad", ["", "a/b", "../x", 3, None])
+def test_temario_course_bad_name(cfg, root, bad):
+    c = _temario_course()
+    c["source"]["temario"] = bad
+    assert "source.temario: debe ser el nombre de un temario" in _errs(c, cfg, root)
+
+
+def test_course_version_true_rejected(cfg, root):
+    c = _course()
+    c["version"] = True
+    assert "version: debe ser 1" in _errs(c, cfg, root)
+
+
+def test_temario_course_rejects_file_and_bad_synced(cfg, root):
+    _write_temario(root)
+    c = _temario_course()
+    c["source"]["file"] = "media/input/esquema.md"
+    c["source"]["synced"] = "ayer"
+    errs = _errs(c, cfg, root)
+    assert "source.file: no se usa con un temario" in errs
+    assert "source.synced: debe ser una fecha ISO" in errs
+
+
+@pytest.mark.parametrize("uid", ["1", "U1", "u", "u1 ", 3, [], {}])
+def test_unit_id_format(cfg, root, uid):
+    _write_temario(root)
+    c = _temario_course()
+    c["items"][0]["unit_id"] = uid
+    assert "items[0].unit_id: debe tener la forma u<n> (p. ej. u1)" in _errs(c, cfg, root)
+
+
+def test_unit_id_repeated(cfg, root):
+    _write_temario(root)
+    c = _temario_course()
+    c["items"][1]["unit_id"] = "u1"
+    assert "items[1].unit_id: repetido" in _errs(c, cfg, root)
+
+
+def test_unit_id_optional_on_outline(cfg, root):
+    c = _course()
+    c["items"][0]["unit_id"] = None
+    assert _errs(c, cfg, root) == []
 
 
 def test_too_many_items(cfg, root):

@@ -7,11 +7,12 @@ const NIVELES = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 /**
  * Pinta el editor en `cont`.
  * datos: {titulo, nivel, items}; origen: {archivo} del esquema subido.
- * alternativa(): vuelve al camino de Claude (propone el curso él).
+ * alternativa(): vuelve al camino de Claude (propone el curso él); sin ella no sale el botón.
+ * temario: el curso sale de ese temario (nivel fijo y cada clase con su unit_id).
  */
-export function editorEsquema(cont, datos, {archivo, alternativa, volver}) {
-  const items = datos.items.map((it) => ({class: it.class, topic: it.topic || '', notes: it.notes || '', module: it.module || '', group: it.group || ''}));
-  const nivel = el('select', {}, el('option', {value: ''}, 'Elige el nivel'), NIVELES.map((n) => el('option', {value: n, selected: n === datos.nivel}, n)));
+export function editorEsquema(cont, datos, {archivo, alternativa, volver, temario = null}) {
+  const items = datos.items.map((it) => ({class: it.class, topic: it.topic || '', notes: it.notes || '', module: it.module || '', group: it.group || '', ...(it.unit_id ? {unit_id: it.unit_id} : {})}));
+  const nivel = el('select', {disabled: Boolean(temario && datos.nivel)}, el('option', {value: ''}, 'Elige el nivel'), NIVELES.map((n) => el('option', {value: n, selected: n === datos.nivel}, n)));
   const resumen = el('p', {class: 'suave'});
   const tabla = el('div', {class: 'esquema-tabla'});
   const crear = el('button', {class: 'primario', type: 'button'});
@@ -19,7 +20,7 @@ export function editorEsquema(cont, datos, {archivo, alternativa, volver}) {
   const siguiente = () => Math.max(0, ...items.map((x) => Number(x.class) || 0)) + 1;
   const actualizarResumen = () => {
     const grupos = agrupar(items).filter((g) => g.grupo).length;
-    resumen.textContent = `Reconocí ${items.length} ${items.length === 1 ? 'clase' : 'clases'}${grupos ? ` en ${grupos} módulos` : ''}. Cambia lo que quieras antes de crear el curso.`;
+    resumen.textContent = `${temario ? 'El curso tendrá' : 'Reconocí'} ${items.length} ${items.length === 1 ? 'clase' : 'clases'}${grupos ? ` en ${grupos} módulos` : ''}. Cambia lo que quieras antes de crear el curso.`;
     crear.textContent = `Crear curso con ${items.length} ${items.length === 1 ? 'clase' : 'clases'}`;
     crear.disabled = !items.length;
   };
@@ -73,7 +74,7 @@ export function editorEsquema(cont, datos, {archivo, alternativa, volver}) {
     crear.disabled = true;
     crear.classList.add('ocupado');
     try {
-      const r = await api('/api/cursos', {method: 'POST', body: {archivo, titulo: datos.titulo, nivel: nivel.value, items}});
+      const r = await api('/api/cursos', {method: 'POST', body: {archivo, titulo: datos.titulo, nivel: nivel.value, items, ...(temario ? {temario} : {})}});
       toast('Curso creado.', 'ok');
       ir(`#/curso/${r.nombre}`);
     } catch (e) {
@@ -84,13 +85,13 @@ export function editorEsquema(cont, datos, {archivo, alternativa, volver}) {
   });
 
   cont.replaceChildren(el('div', {class: 'formulario esquema'},
-    el('h2', {}, 'Revisa el esquema'),
+    el('h2', {}, temario ? 'Revisa el curso' : 'Revisa el esquema'),
     datos.titulo ? el('p', {}, el('strong', {}, datos.titulo)) : null,
     resumen,
     el('div', {class: 'fila'}, el('label', {}, 'Nivel', nivel)),
     tabla,
     el('div', {class: 'botones barra-esquema'}, crear,
-      el('button', {type: 'button', onclick: alternativa}, 'Que lo proponga Claude'),
+      alternativa ? el('button', {type: 'button', onclick: alternativa}, 'Que lo proponga Claude') : null,
       el('button', {type: 'button', onclick: volver}, 'Volver'))));
   pintar();
 }

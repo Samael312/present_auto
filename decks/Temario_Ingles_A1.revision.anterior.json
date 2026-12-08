@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "temario_updated": "2026-12-07T21:18:16+01:00",
+  "fecha": "2026-12-08T10:00:00Z",
+  "veredicto": "Cubre bien la base del A1; faltan la familia, el transporte, pedir con I'd like, hablar de planes, los conectores y frases para pedir que repitan.",
+  "sugerencias": [
+    {
+      "id": "s1",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-V6",
+      "evidencia": "",
+      "titulo": "Unidad nueva: la familia",
+      "porque": "El punto A1-V6 pide vocabulario de familia y relaciones cercanas (y A1-P3 describir a la familia), y no aparece en ninguna unidad. Encaja justo después de los adjetivos posesivos.",
+      "donde": "Módulo 1, tras la Unidad 4",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "anadir_unidad",
+          "id": "u22",
+          "modulo_id": "m1",
+          "despues_de_id": "u4",
+          "unidad": {
+            "title": "La Familia y las Personas Cercanas",
+            "grammar": "Repaso de adjetivos posesivos y verbo To Be para presentar a la familia (This is my sister. Her name is Ana. She's twenty.).",
+            "vocabulary": "Miembros de la familia (mother, father, brother, sister, son, daughter, husband, wife, grandparents) y descripción física básica (tall, short, young, old)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-V16",
+      "evidencia": "",
+      "titulo": "Añadir medios de transporte a la ciudad",
+      "porque": "El punto A1-V16 pide medios de transporte básicos (bus, train, car; by bus, on foot) y no se enseñan; la unidad de la ciudad es su sitio natural.",
+      "donde": "Módulo 4, Unidad 13",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u13",
+          "campos": {
+            "vocabulary": "Lugares de la ciudad y servicios (park, supermarket, bank, hospital, restaurant, school, street, station) y medios de transporte (bus, train, car, bike; by bus, on foot)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G20",
+      "evidencia": "",
+      "titulo": "Pedir comida y bebida con I'd like",
+      "porque": "El punto A1-G20 pide I'd like + sustantivo o + to-infinitivo para pedir algo (y A1-P8 pedir comida con cortesía); el temario no lo enseña.",
+      "donde": "Módulo 5, Unidad 18",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u18",
+          "campos": {
+            "grammar": "Countable & Uncountable Nouns. Pedir comida y bebida con I'd like + sustantivo (I'd like a coffee, please. I'd like some water.)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G27",
+      "evidencia": "",
+      "titulo": "Unidad nueva: planes cercanos",
+      "porque": "El punto A1-G27 (will para planes y decisiones sencillas) y A1-P12 (hablar de planes muy cercanos) no aparecen; de paso entra A1-G29 (want to, need to, would like to).",
+      "donde": "Módulo 6, tras la Unidad 21",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_modulo",
+          "modulo_id": "m6",
+          "title": "Módulo 6: Pasado y Planes Cercanos"
+        },
+        {
+          "op": "anadir_unidad",
+          "id": "u23",
+          "modulo_id": "m6",
+          "despues_de_id": "u21",
+          "unidad": {
+            "title": "Planes para el Fin de Semana",
+            "grammar": "Will / 'll para planes, intenciones y decisiones sencillas (I'll call you tomorrow. See you soon.) y verbos + to-infinitivo (want to, need to, would like to).",
+            "vocabulary": "Expresiones de tiempo cercano (tomorrow, tonight, this weekend, soon) y planes de ocio (go out, visit friends, see a film, go shopping)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G26",
+      "evidencia": "",
+      "titulo": "Conectores and, but, or y because",
+      "porque": "El punto A1-G26 pide los conectores and, but, or y because para unir frases, y no se enseñan; la rutina diaria es el contexto ideal (I get up and have breakfast).",
+      "donde": "Módulo 3, Unidad 9",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u9",
+          "campos": {
+            "grammar": "Present Simple (Afirmativas - Reglas de tercera persona he/she/it) y conectores and, but, or, because para unir acciones (I get up and have breakfast)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-P15",
+      "evidencia": "",
+      "titulo": "Frases para pedir que repitan o deletreen",
+      "porque": "El punto A1-P15 pide decir que no se entiende, pedir que repitan o hablen más despacio y pedir que deletreen; la Unidad 1 tiene el abecedario pero no estas frases.",
+      "donde": "Módulo 1, Unidad 1",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u1",
+          "campos": {
+            "vocabulary": "Saludos (Hello, Good morning, Goodbye), despedidas, títulos de tratamiento (Mr., Mrs., Ms.), expresiones de cortesía (Please, Thank you, Excuse me) y frases de clase (Sorry, I don't understand. Can you repeat, please? How do you spell it? Slowly, please.)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "tipo": "reorganizar",
+      "clase": "sugerencia",
+      "criterio": "A1-P2",
+      "evidencia": "Wh- Questions / Question Words (What, Where, Who, When, Why, How) aplicadas a Presente.",
+      "titulo": "Adelantar las preguntas Wh- tras Do/Does",
+      "porque": "El punto A1-P2 pide preguntar desde el principio, pero las preguntas Wh- llegan en la Unidad 17; justo después de Do/Does se practican con el Present Simple recién visto.",
+      "donde": "Mover la Unidad 17 al Módulo 3, tras la Unidad 11",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "mover_unidad",
+          "unidad_id": "u17",
+          "modulo_id": "m3",
+          "despues_de_id": "u11"
+        }
+      ]
+    }
+  ]
+}

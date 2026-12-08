@@ -75,6 +75,37 @@ function resolverDescarga(root, nombre, tipo, n) {
   return {ruta, mime: t.mime, descarga: t.descarga ? path.basename(ruta) : null};
 }
 
+const TIPOS_TEMARIO = {
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  pdf: 'application/pdf',
+};
+
+/** Exportación de un temario (media/output/Temarios/<T>/<T>.docx|pdf); null si algo no cuadra o no existe. */
+function resolverTemario(root, t, formato) {
+  if (!est.nombreSeguro(t) || !Object.prototype.hasOwnProperty.call(TIPOS_TEMARIO, formato)) return null;
+  const dir = path.resolve(root, 'media', 'output', 'Temarios', t);
+  const ruta = path.resolve(dir, `${t}.${formato}`);
+  if (!ruta.startsWith(dir + path.sep)) return null;
+  let st;
+  try {
+    st = fs.statSync(ruta);
+    if (!st.isFile()) return null;
+  } catch {
+    return null;
+  }
+  // un PDF de antes del último cambio del temario es viejo (exportar solo Word no lo rehace): no se sirve
+  if (formato === 'pdf') {
+    let updated = NaN;
+    try {
+      updated = Date.parse(JSON.parse(fs.readFileSync(est.temarioPath(root, t), 'utf8')).updated);
+    } catch {
+      /* sin temario legible: se sirve lo que hay */
+    }
+    if (st.mtimeMs < updated) return null;
+  }
+  return {ruta, mime: TIPOS_TEMARIO[formato], descarga: path.basename(ruta)};
+}
+
 function archivosDe(root, nombre) {
   const dir = est.outputDir(root, nombre);
   const hay = (f) => fs.existsSync(path.join(dir, f));
@@ -185,4 +216,4 @@ function organizarCurso(root, curso) {
   return movidos;
 }
 
-module.exports = {EXT_SUBIDA, MAX_SUBIDA, validarSubida, rutaSubida, resolverDescarga, archivosDe, leerCurso, clasesDe, nombreWindows, organizarCurso};
+module.exports = {EXT_SUBIDA, MAX_SUBIDA, validarSubida, rutaSubida, resolverDescarga, resolverTemario, archivosDe, leerCurso, clasesDe, nombreWindows, organizarCurso, fusionar};

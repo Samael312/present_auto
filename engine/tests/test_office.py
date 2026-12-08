@@ -55,3 +55,17 @@ def test_office_roundtrip(tmp_root, cfg, fonts_loaded):
     ans = [i for i, sl in enumerate(slides) if "respuestas" in text(sl) or "answers" in text(sl)]
     assert ans, "no se encontró la diapositiva de respuestas"
     assert any(counts[i] > 0 for i in ans)
+
+
+def test_docx_a_pdf(tmp_path):
+    import json
+
+    import pymupdf
+    from engine.temario_docx import build_docx
+    t = json.loads((FIX / "temario_min.json").read_text(encoding="utf-8"))
+    docx = build_docx(t, tmp_path / "T.docx")
+    pdf = tmp_path / "T.pdf"
+    office.export_docx_pdf(docx, pdf)
+    assert pdf.is_file() and not pdf.with_name("T.tmp.pdf").exists()
+    with pymupdf.open(pdf) as d:
+        assert len(d) >= 1

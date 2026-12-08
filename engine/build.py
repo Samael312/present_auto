@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pptx import Presentation
 
-from engine import animate, paths, template
+from engine import animate, paletas, paths, template
 from engine.config import Config, load_config
 from engine.errors import BuildError, OfficeError
 from engine.images import needs_attribution, resolve_deck_images
@@ -118,7 +118,8 @@ def build_deck(name: str, *, config: Config | None = None, theme: Theme | None =
             tpl = paths.ROOT / deck["template"]
             theme = template.theme_from_template(tpl)
         else:
-            theme = Theme.platform()
+            level = deck["meta"].get("level")
+            theme = Theme.from_paleta(paletas.paleta_de_nivel(paths.ROOT, level))
 
     if images is None:
         images = resolve_deck_images(deck, config, cache_dir=paths.IMAGE_CACHE)

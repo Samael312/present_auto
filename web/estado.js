@@ -7,9 +7,11 @@ const crypto = require('crypto');
 // en_cola: la profe pidió algo con el servidor ocupado; arranca solo cuando quede libre (sobrevive a reinicios)
 const FASES_DECK = ['nueva', 'estructurando', 'estructura', 'planificando', 'revision', 'exportando', 'listo', 'error', 'necesita_accion', 'interrumpido', 'en_cola'];
 const FASES_CURSO = ['estructurando', 'estructura', 'listo', 'error', 'necesita_accion', 'interrumpido', 'en_cola'];
-const EN_CURSO = ['estructurando', 'planificando', 'exportando'];
-const TIPOS = ['tema', 'guion', 'mejorar', 'clase', 'curso'];
-const ACCIONES = ['aprobar', 'cambios', 'preview', 'reintentar', 'cancelar'];
+const FASES_TEMARIO = ['generando', 'cambiando', 'revisando', 'listo', 'error', 'interrumpido', 'en_cola'];
+const EN_CURSO = ['estructurando', 'planificando', 'exportando', 'generando', 'cambiando', 'revisando'];
+const TIPOS = ['tema', 'guion', 'mejorar', 'clase', 'curso', 'temario'];
+// reexportar: volver a exportar una clase ya lista (p. ej. tras cambiar la paleta del nivel)
+const ACCIONES = ['aprobar', 'cambios', 'preview', 'reintentar', 'cancelar', 'reexportar'];
 const NOMBRE_SEGURO = /^[A-Za-z0-9_-]{1,120}$/;
 const RE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_CAMBIOS = 50;
@@ -25,6 +27,7 @@ const fechaValida = (x) => (typeof x === 'string' && x.length <= 40 && !Number.i
 const decksDir = (root) => path.join(root, 'decks');
 const deckPath = (root, n) => path.join(decksDir(root), `${n}.deck.json`);
 const coursePath = (root, n) => path.join(decksDir(root), `${n}.course.json`);
+const temarioPath = (root, n) => path.join(decksDir(root), `${n}.temario.json`);
 const estadoPath = (root, n) => (nombreSeguro(n) ? path.join(decksDir(root), `${n}.estado.json`) : null);
 const logPath = (root, n) => (nombreSeguro(n) ? path.join(decksDir(root), `${n}.log`) : null);
 const RESERVADOS = /^(CON|PRN|AUX|NUL|COM\d|LPT\d)$/i;
@@ -44,7 +47,7 @@ function nombreWindows(texto, max = 80) {
 }
 
 /** {curso, modulo} del deck si es clase de un curso; con varios, gana el .course.json más reciente. Igual que paths.course_of. */
-function cursoDe(root, n) {
+function cursoDe(root, n, {excluir = null} = {}) {
   let mejor = null;
   let archivos;
   try {
@@ -54,6 +57,7 @@ function cursoDe(root, n) {
   }
   for (const f of archivos) {
     const curso = f.slice(0, -'.course.json'.length);
+    if (curso === excluir) continue;
     let c, mt;
     try {
       const p = path.join(decksDir(root), f);
@@ -71,8 +75,8 @@ function cursoDe(root, n) {
 }
 
 /** media/output/<N>/, o media/output/<curso>/<módulo>/<N>/ si el deck es una clase de un curso. */
-function outputDir(root, n) {
-  const c = cursoDe(root, n);
+function outputDir(root, n, opciones) {
+  const c = cursoDe(root, n, opciones);
   return c ? path.join(root, 'media', 'output', c.curso, c.modulo, n) : path.join(root, 'media', 'output', n);
 }
 
@@ -109,7 +113,7 @@ function sanearEntrada(r) {
 function sanear(raw, nombre, faseDefecto) {
   const r = esObjeto(raw) ? raw : {};
   const tipo = TIPOS.includes(r.tipo) ? r.tipo : null;
-  const fases = tipo === 'curso' ? FASES_CURSO : FASES_DECK;
+  const fases = tipo === 'curso' ? FASES_CURSO : tipo === 'temario' ? FASES_TEMARIO : FASES_DECK;
   const cambios = (Array.isArray(r.cambios) ? r.cambios : [])
     .filter((c) => esObjeto(c) && typeof c.texto === 'string' && c.texto.trim())
     .map((c) => ({texto: c.texto.slice(0, 1500), en: fechaValida(c.en)}))
@@ -137,6 +141,9 @@ function sanear(raw, nombre, faseDefecto) {
       : null,
     fondo: r.fondo === true, // curso: adelantar clases en segundo plano
     actualizado: fechaValida(r.actualizado),
+    // temario: `nuevo` = Claude acabó y la profe aún no lo abrió; `base` = temarios en que se apoya al generar;
+    // `cambioEnCurso` = Claude empezó a cambiar el archivo y aún no acabó bien ni se deshizo (el .prev es la versión buena)
+    ...(tipo === 'temario' ? {nuevo: r.nuevo === true, base: (Array.isArray(r.base) ? r.base : []).filter(nombreSeguro).slice(0, 6), cambioEnCurso: r.cambioEnCurso === true} : {}),
   };
 }
 
@@ -154,6 +161,7 @@ function leerEstado(root, nombre) {
   let raw = leerRaw(root, nombre);
   const esCurso = fs.existsSync(coursePath(root, nombre));
   if (!raw && esCurso) raw = {tipo: 'curso', fase: 'listo'};
+  else if (!raw && fs.existsSync(temarioPath(root, nombre))) raw = {tipo: 'temario', fase: 'listo'};
   const defecto = (tipo) => (tipo === 'curso' ? (esCurso ? 'listo' : 'estructurando') : faseDeArchivos(root, nombre));
   return sanear(raw, nombre, defecto);
 }
@@ -181,7 +189,7 @@ function guardarEstado(root, nombre, patch) {
   const p = esObjeto(patch) ? patch : {};
   const mezcla = {...actual, ...p, entrada: {...(actual.entrada || {}), ...(p.entrada || {})}, actualizado: new Date().toISOString()};
   const esCurso = mezcla.tipo === 'curso';
-  const estado = sanear(mezcla, nombre, () => (esCurso ? 'estructurando' : 'nueva'));
+  const estado = sanear(mezcla, nombre, () => (esCurso ? 'estructurando' : mezcla.tipo === 'temario' ? 'listo' : 'nueva'));
   fs.mkdirSync(path.dirname(file), {recursive: true});
   escribirAtomico(file, `${JSON.stringify(estado, null, 2)}\n`);
   return estado;
@@ -222,6 +230,8 @@ function transicionValida(estado, accion, {hayPreview = true} = {}) {
       return ['error', 'interrumpido', 'necesita_accion'].includes(f);
     case 'cancelar':
       return EN_CURSO.includes(f) || f === 'en_cola';
+    case 'reexportar':
+      return f === 'listo';
     default:
       return false;
   }
@@ -246,9 +256,21 @@ function tituloDe(root, nombre, estado) {
   return nombre.replace(/_/g, ' ');
 }
 
-/** Decks y cursos (de la web y de la terminal), sin duplicados, más recientes primero. */
+/** Nombres de temarios: con .temario.json o con estado de tipo temario (p. ej. generándose). */
+function nombresTemario(root) {
+  const conArchivo = nombresCon(root, '.temario.json');
+  const deEstado = nombresCon(root, '.estado.json').filter((n) => {
+    const raw = leerRaw(root, n);
+    return raw && raw.tipo === 'temario';
+  });
+  return [...new Set([...conArchivo, ...deEstado])];
+}
+
+/** Decks y cursos (de la web y de la terminal), sin duplicados, más recientes primero. Sin temarios. */
 function listar(root) {
-  const nombres = new Set([...nombresCon(root, '.deck.json'), ...nombresCon(root, '.course.json'), ...nombresCon(root, '.estado.json')]);
+  const temarios = new Set(nombresTemario(root));
+  const nombres = new Set([...nombresCon(root, '.deck.json'), ...nombresCon(root, '.course.json'), ...nombresCon(root, '.estado.json')]
+    .filter((n) => !temarios.has(n) || fs.existsSync(deckPath(root, n)) || fs.existsSync(coursePath(root, n))));
   // deck → curso que lo nombra (también clases hechas antes de existir el curso)
   const deCurso = new Map();
   for (const c of nombresCon(root, '.course.json')) {
@@ -272,9 +294,19 @@ function listar(root) {
 
 const FASES_PENDIENTES = ['estructura', 'revision', 'necesita_accion', 'error', 'interrumpido'];
 
-/** Presentaciones que esperan algo de la profe (más antiguas primero). */
+/** Temarios que Claude acabó y la profe aún no abrió, con la forma de `listar`. */
+function temariosNuevos(root) {
+  return nombresTemario(root).map((n) => ({n, e: leerEstado(root, n)})).filter(({e}) => e.tipo === 'temario' && e.nuevo).map(({n, e}) => {
+    const t = leerJson(temarioPath(root, n));
+    const titulo = t && typeof t.title === 'string' && t.title.trim() ? t.title.slice(0, 120) : n.replace(/_/g, ' ');
+    return {nombre: n, tipo: 'temario', fase: e.fase, titulo, actualizado: e.actualizado, curso: null, clase: null};
+  });
+}
+
+/** Presentaciones (y temarios nuevos) que esperan algo de la profe (más antiguas primero). */
 function pendientes(root) {
-  return listar(root).filter((d) => d.tipo !== 'curso' && FASES_PENDIENTES.includes(d.fase)).reverse();
+  return [...listar(root).filter((d) => d.tipo !== 'curso' && FASES_PENDIENTES.includes(d.fase)), ...temariosNuevos(root)]
+    .sort((a, b) => String(a.actualizado).localeCompare(String(b.actualizado)));
 }
 
 function lineasDeLog(file) {
@@ -308,7 +340,7 @@ function leerLog(root, nombre, max = 200) {
 }
 
 module.exports = {
-  FASES_DECK, FASES_CURSO, EN_CURSO, TIPOS, ACCIONES, NOMBRE_SEGURO, nombreSeguro,
-  deckPath, coursePath, outputDir, cursoDe, nombreWindows, faseDeArchivos, leerEstado, guardarEstado, marcarInterrumpidos,
-  transicionValida, listar, pendientes, agregarLog, leerLog,
+  FASES_DECK, FASES_CURSO, FASES_TEMARIO, EN_CURSO, TIPOS, ACCIONES, NOMBRE_SEGURO, nombreSeguro,
+  deckPath, coursePath, temarioPath, nombresTemario, outputDir, cursoDe, nombreWindows, faseDeArchivos, leerEstado, guardarEstado, marcarInterrumpidos,
+  transicionValida, listar, pendientes, agregarLog, leerLog, escribirAtomico,
 };

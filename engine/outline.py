@@ -89,7 +89,9 @@ def _from_tables(lines: list[str]) -> list[dict]:
         rest = cells[1:] if m.group(3).strip() or len(cells) < 2 else cells[2:]
         heads = header[1:] if m.group(3).strip() or len(cells) < 2 else header[2:]
         notes = " ".join(_sentence(f"{h}: {c}" if h else c) for h, c in zip(heads + [""] * len(rest), rest) if c)
-        items.append({"class": n, "topic": topic, "module": f"Unidad {n}", "group": group, "notes": notes})
+        cols = {h: c for h, c in zip(heads, rest) if h and c}  # cabecera → celda (para importar temarios)
+        items.append({"class": n, "topic": topic, "module": f"Unidad {n}", "group": group, "notes": notes,
+                      "cols": cols})
     return items
 
 

@@ -269,3 +269,57 @@ def test_cli_progress_file(tmp_root, capsys):
     assert cli.main(["images", name]) == 1
     prog = json.loads((tmp_root / "media" / "work" / name / "progress.json").read_text(encoding="utf-8"))
     assert prog["paso"] == "fin" and prog["ok"] is False
+
+
+def _sobras(root: Path):
+    w = root / "media" / "work" / "Viejo"
+    w.mkdir(parents=True)
+    (w / "a.txt").write_text("x", encoding="utf-8")
+    (root / "decks" / "Huerfano.log").write_text("log", encoding="utf-8")
+    return w
+
+
+def test_limpiar_sin_si_no_toca(tmp_root, capsys, monkeypatch):
+    from engine import papelera
+    w = _sobras(tmp_root)
+    llamadas = []
+    monkeypatch.setattr(papelera, "mover", lambda rutas, **kw: llamadas.append(list(rutas)))
+    assert cli.main(["limpiar"]) == 0
+    out = capsys.readouterr().out
+    assert "== limpiar ==" in out
+    assert "media/work/Viejo" in out
+    assert "Total:" in out
+    assert "Sin --si no he tocado nada." in out
+    assert llamadas == []
+    assert (w / "a.txt").exists() and (tmp_root / "decks" / "Huerfano.log").exists()
+
+
+def test_limpiar_si_manda_a_papelera_en_orden(tmp_root, capsys, monkeypatch):
+    from engine import papelera
+    w = _sobras(tmp_root)
+    llamadas = []
+    monkeypatch.setattr(papelera, "mover", lambda rutas, **kw: llamadas.append(list(rutas)))
+    assert cli.main(["limpiar", "--si"]) == 0
+    assert llamadas == [[w, tmp_root / "decks" / "Huerfano.log"]]
+    assert "Enviado a la papelera." in capsys.readouterr().out
+
+
+def test_limpiar_si_nada_no_llama_mover(tmp_root, capsys, monkeypatch):
+    from engine import papelera
+    monkeypatch.setattr(papelera, "mover", lambda *a, **k: pytest.fail("no debe llamarse"))
+    assert cli.main(["limpiar", "--si"]) == 0
+    out = capsys.readouterr().out
+    assert "Total: 0.0 MB" in out and "No hay nada que limpiar." in out
+
+
+def test_limpiar_si_fallo_de_papelera(tmp_root, capsys, monkeypatch):
+    from engine import papelera
+    from engine.errors import EngineError
+    _sobras(tmp_root)
+
+    def malo(rutas, **kw):
+        raise EngineError("no pude")
+    monkeypatch.setattr(papelera, "mover", malo)
+    assert cli.main(["limpiar", "--si"]) == 1
+    out = capsys.readouterr().out
+    assert "no pude" in out and "FALLO en el paso: limpiar" in out

@@ -209,6 +209,36 @@ def resolve_image(spec: dict, config: Config, *, cache_dir: Path, openai=None,
 IMAGE_WORKERS = 4  # generaciones a la vez (OpenAI tarda 15–30 s por imagen)
 
 
+def _image_slots(deck: dict):
+    """Recorre el plan: ((slide_idx, item_idx), spec); item_idx -1 = la imagen de la slide."""
+    for i, s in enumerate(deck["slides"]):
+        found = [((i, -1), s.get("image"))]
+        found += [((i, j), it.get("image")) for j, it in enumerate(s.get("items") or []) if isinstance(it, dict)]
+        for key, spec in found:
+            if isinstance(spec, dict):
+                yield key, spec
+
+
+def image_specs(deck: dict) -> list[dict]:
+    """Las especificaciones `image` del plan (de cada slide y de cada item dict)."""
+    return [spec for _, spec in _image_slots(deck)]
+
+
+def cache_keys(spec: dict, config: Config) -> set[str]:
+    """Claves de caché que resolve_image consultaría para esta especificación."""
+    if "file" in spec:
+        return set()
+    cfg = config.images
+    prompt = spec.get("prompt")
+    query = spec.get("search") or prompt
+    keys: set[str] = set()
+    if prompt is not None and cfg.provider == "openai":
+        keys.add(_key("openai", cfg.model, cfg.style, prompt))
+    if query and (cfg.fallback == "openverse" or prompt is None):
+        keys.add(_key("openverse", "", "", query))
+    return keys
+
+
 def resolve_deck_images(deck: dict, config: Config, *, workers: int = IMAGE_WORKERS,
                         on_progress=None, **kw) -> dict[tuple[int, int], ImageResult]:
     """Resuelve todas las imágenes del plan en paralelo. Claves: (slide_idx, item_idx), -1 = la de la slide.
@@ -221,14 +251,10 @@ def resolve_deck_images(deck: dict, config: Config, *, workers: int = IMAGE_WORK
     kw.setdefault("cache_dir", paths.IMAGE_CACHE)
     where: dict[str, list[tuple[int, int]]] = {}
     specs: dict[str, dict] = {}
-    for i, s in enumerate(deck["slides"]):
-        found = [((i, -1), s.get("image"))]
-        found += [((i, j), it.get("image")) for j, it in enumerate(s.get("items") or []) if isinstance(it, dict)]
-        for key, spec in found:
-            if isinstance(spec, dict):
-                k = json.dumps(spec, sort_keys=True, ensure_ascii=False)
-                specs.setdefault(k, spec)
-                where.setdefault(k, []).append(key)
+    for key, spec in _image_slots(deck):
+        k = json.dumps(spec, sort_keys=True, ensure_ascii=False)
+        specs.setdefault(k, spec)
+        where.setdefault(k, []).append(key)
     out: dict[tuple[int, int], ImageResult] = {}
     total = len(specs)
     if not total:

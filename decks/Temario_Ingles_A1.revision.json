@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "temario_updated": "2026-12-07T21:18:16+01:00",
+  "fecha": "2026-12-08T10:00:00Z",
+  "veredicto": "Buena base A1 con la gramática principal bien ordenada; faltan la familia, el transporte, el futuro con will y varios puntos gramaticales pequeños (conectores, I'd like, very, verbos + to y + preposición).",
+  "sugerencias": [
+    {
+      "id": "s1",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-V6",
+      "evidencia": "",
+      "titulo": "Añadir la familia a la Unidad 4",
+      "porque": "El punto A1-V6 pide vocabulario de familia y relaciones cercanas, y no aparece. Encaja con los adjetivos posesivos de la Unidad 4 (my mother, his sister).",
+      "donde": "Módulo 1, Unidad 4",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u4",
+          "campos": {
+            "title": "Familia, Posesiones y Ropa",
+            "vocabulary": "Familia y relaciones cercanas (mother, father, parents, brother, sister, husband, wife, children, friend), ropa y accesorios (shirt, pants, dress, shoes, hat, jacket) y colores (red, blue, black, white...)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-V16",
+      "evidencia": "",
+      "titulo": "Añadir medios de transporte a la Unidad 13",
+      "porque": "El punto A1-V16 pide medios de transporte básicos (bus, train, car; by bus, on foot). La unidad de la ciudad es el sitio natural.",
+      "donde": "Módulo 4, Unidad 13",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u13",
+          "campos": {
+            "vocabulary": "Lugares de la ciudad y servicios (park, supermarket, bank, hospital, restaurant, school, street, bus station) y medios de transporte (bus, train, car, bike; by bus, by car, on foot)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G27",
+      "evidencia": "",
+      "titulo": "Nueva unidad: Will para planes y decisiones",
+      "porque": "El punto A1-G27 (EGP) pide will / 'll para planes, intenciones y decisiones sencillas, y no se enseña. Se añade una unidad al final, tras el pasado.",
+      "donde": "Módulo 6, tras la Unidad 21",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "anadir_unidad",
+          "modulo_id": "m6",
+          "despues_de_id": "u21",
+          "unidad": {
+            "id": "u22",
+            "title": "Planes y Decisiones Sencillas",
+            "grammar": "Will / 'll para planes, intenciones y decisiones sencillas (I'll call you tomorrow. I'll have the soup. See you soon.).",
+            "vocabulary": "Expresiones de futuro cercano (tomorrow, this weekend, next week, soon, later) y despedidas con planes (See you soon, See you tomorrow)."
+          }
+        },
+        {
+          "op": "editar_modulo",
+          "modulo_id": "m6",
+          "title": "Módulo 6: El Pasado y los Planes"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-P12",
+      "evidencia": "",
+      "titulo": "Hablar de planes del fin de semana en la Unidad 11",
+      "porque": "El punto A1-P12 pide hablar de planes muy cercanos (este fin de semana, mañana). La Unidad 11 ya trata las actividades de fin de semana.",
+      "donde": "Módulo 3, Unidad 11",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u11",
+          "campos": {
+            "vocabulary": "Tareas del hogar (clean, wash the dishes, do laundry), actividades de fin de semana y planes cercanos (this weekend, tomorrow, on Saturday)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G9",
+      "evidencia": "",
+      "titulo": "Very, really y very much con los gustos",
+      "porque": "El punto A1-G9 pide intensificadores básicos (very good, I really like it, very much). Encajan con los verbos de preferencia de la Unidad 6.",
+      "donde": "Módulo 2, Unidad 6",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u6",
+          "campos": {
+            "grammar": "Plurales regulares e irregulares (child/children), verbos de preferencia (like, love, hate + ing/sustantivo), intensificadores básicos (very, really, very much: I really like it, I like it very much) y pronombres de objeto (me, you, him, her...)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G20",
+      "evidencia": "",
+      "titulo": "I'd like para pedir comida y bebida",
+      "porque": "El punto A1-G20 pide I'd like + sustantivo o + to-infinitivo para pedir o invitar. La unidad de alimentos es el sitio natural.",
+      "donde": "Módulo 5, Unidad 18",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u18",
+          "campos": {
+            "grammar": "Countable & Uncountable Nouns. I'd like / Would you like...? para pedir, ofrecer e invitar (I'd like a coffee. Would you like some water?)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G26",
+      "evidencia": "",
+      "titulo": "Conectores and, but, or y because en la rutina",
+      "porque": "El punto A1-G26 pide unir frases con and, but, or y dar razones con because (I get up and have breakfast). Encaja con la rutina diaria.",
+      "donde": "Módulo 3, Unidad 9",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u9",
+          "campos": {
+            "grammar": "Present Simple (Afirmativas - Reglas de tercera persona he/she/it) y conectores básicos (and, but, or, because: I get up and have breakfast)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G29",
+      "evidencia": "",
+      "titulo": "Want to / need to en las compras",
+      "porque": "El punto A1-G29 (EGP) pide verbos frecuentes + to-infinitivo (want to, need to, would like to). Salen de forma natural al hacer la compra.",
+      "donde": "Módulo 5, Unidad 19",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u19",
+          "campos": {
+            "grammar": "Cuantificadores I (Some, any, much, many, a lot of, How much / How many) y verbos + to-infinitivo (want to, need to, would like to: I need to buy some milk)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G30",
+      "evidencia": "",
+      "titulo": "Verbos con preposición en la ciudad",
+      "porque": "El punto A1-G30 (EGP) pide verbos con preposición frecuentes (listen to, look at, go to, wait for). Se usan al moverse por la ciudad.",
+      "donde": "Módulo 4, Unidad 13",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u13",
+          "campos": {
+            "grammar": "There is / There are (Afirmativo, negativo e interrogativo) y verbos con preposición frecuentes (go to, wait for, look at, listen to: I wait for the bus)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G31",
+      "evidencia": "",
+      "titulo": "Mayúsculas y sustantivos compuestos con las fechas",
+      "porque": "El punto A1-G31 (EGP) pide nombres propios con mayúscula (Monday, May, Spain) y sustantivos compuestos (birthday party). Encaja con días, meses y fechas.",
+      "donde": "Módulo 2, Unidad 7",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u7",
+          "campos": {
+            "grammar": "Preposiciones de tiempo (In, On, At), expresiones para decir la hora (What time is it? / It's...), nombres propios con mayúscula (Monday, May, Spain, Spanish) y sustantivos compuestos frecuentes (birthday party, bus station)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "tipo": "falta",
+      "clase": "error",
+      "criterio": "A1-G32",
+      "evidencia": "",
+      "titulo": "Something y everything con los objetos",
+      "porque": "El punto A1-G32 (EGP) pide pronombres indefinidos frecuentes (I want something. Everything is fine.). Encajan con la identificación de objetos.",
+      "donde": "Módulo 2, Unidad 5",
+      "estado": "pendiente",
+      "cambios": [
+        {
+          "op": "editar_unidad",
+          "unidad_id": "u5",
+          "campos": {
+            "grammar": "Demostrativos (This, that, these, those) y pronombres indefinidos frecuentes (something, everything: I want something. Everything is fine.)."
+          }
+        }
+      ]
+    }
+  ]
+}

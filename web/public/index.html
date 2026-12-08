@@ -13,21 +13,30 @@
       <span class="marca-logo" aria-hidden="true"></span>
       <span>Presentaciones</span>
     </a>
+    <button id="plegar" class="plegar" type="button" aria-expanded="true" aria-controls="nav" aria-label="Plegar menú" title="Plegar menú">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="txt">Plegar menú</span>
+    </button>
     <nav id="nav" aria-label="Secciones">
-      <a href="#/" data-ruta="inicio">Crear</a>
-      <a href="#/mis" data-ruta="mis">Mis presentaciones</a>
-      <a href="#/pendientes" data-ruta="pendientes">Pendientes <span id="cuenta" class="cuenta" hidden></span></a>
+      <a href="#/" data-ruta="inicio" title="Crear"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="txt">Crear</span></a>
+      <a href="#/temarios" data-ruta="temarios" title="Temarios"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="txt">Temarios</span></a>
+      <a href="#/mis" data-ruta="mis" title="Mis presentaciones"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg><span class="txt">Mis presentaciones</span></a>
+      <a href="#/pendientes" data-ruta="pendientes" title="Pendientes"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2"/></svg><span class="txt">Pendientes</span> <span id="cuenta" class="cuenta" hidden></span></a>
+      <a href="#/estilos" data-ruta="estilos" title="Estilos"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-1.2-1-1.6-1-2.7 0-.9.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5c0-3.6-4-7-9-7zM7.5 11h0M10 7.5h0M14.5 7.5h0"/></svg><span class="txt">Estilos</span></a>
     </nav>
     <button id="tema" class="tema" type="button" aria-label="Cambiar entre claro y oscuro"></button>
   </aside>
+  <script>try { if (localStorage.getItem('menuPlegado') === '1') document.querySelector('.lateral').classList.add('plegado'); } catch (e) {}</script>
   <div class="principal">
     <div id="avisos" class="avisos"></div>
     <main>
       <section id="vista-inicio" class="vista" hidden></section>
       <section id="vista-deck" class="vista" hidden></section>
       <section id="vista-curso" class="vista" hidden></section>
+      <section id="vista-temarios" class="vista" hidden></section>
+      <section id="vista-temario" class="vista" hidden></section>
       <section id="vista-mis" class="vista" hidden></section>
       <section id="vista-pendientes" class="vista" hidden></section>
+      <section id="vista-estilos" class="vista" hidden></section>
     </main>
   </div>
   <script type="module" src="main.js"></script>

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Unidad_7_Organizacion_del_Tiempo_y_Fechas",
-  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado.course.json", "kind": "course"},
   "mode": "retocar",
   "template": null,
   "meta": {"topic": "Organización del Tiempo y Fechas", "class": 7, "module": "Unidad 7", "level": "A1", "teacher": "Maria Farias"},

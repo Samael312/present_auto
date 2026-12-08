@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Unidad_5_Identificacion_de_Objetos_Cercanos_y_Lejanos",
-  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado.course.json", "kind": "course"},
   "mode": "retocar",
   "template": null,
   "meta": {"topic": "Identificación de Objetos Cercanos y Lejanos", "class": 5, "module": "Unidad 5", "level": "A1", "teacher": "Maria Farias"},

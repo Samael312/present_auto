@@ -45,23 +45,48 @@ export function toast(texto, tipo = 'info') {
 }
 
 // ---------- confirmación (sin diálogos del navegador) ----------
-export function confirmar({titulo, texto, si = 'Sí', no = 'Volver'}) {
+/** Con `opciones: [{valor, texto, clase?}]` pinta un botón por opción y devuelve el valor elegido (o false). */
+/** `seguro: true` pone el foco en «Volver» (para lo que no se deshace). Tab no sale del diálogo y al cerrar el foco
+ *  vuelve a donde estaba. */
+export function confirmar({titulo, texto, si = 'Sí', no = 'Volver', opciones = null, seguro = false}) {
   return new Promise((resolve) => {
+    const antes = document.activeElement;
     const cerrar = (v) => {
       fondo.classList.add('saliendo');
       setTimeout(() => fondo.remove(), 200);
       document.removeEventListener('keydown', tecla);
+      if (antes && antes.isConnected && typeof antes.focus === 'function') antes.focus();
       resolve(v);
     };
-    const tecla = (e) => e.key === 'Escape' && cerrar(false);
-    const bSi = el('button', {class: 'primario', type: 'button', onclick: () => cerrar(true)}, si);
+    const tecla = (e) => {
+      if (e.key === 'Escape') return cerrar(false);
+      if (e.key !== 'Tab') return;
+      const focos = [...fondo.querySelectorAll('button:not(:disabled)')];
+      if (!focos.length) return;
+      const [primero, ultimo] = [focos[0], focos[focos.length - 1]];
+      if (!fondo.contains(document.activeElement)) {
+        e.preventDefault();
+        primero.focus();
+      } else if (e.shiftKey && document.activeElement === primero) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primero.focus();
+      }
+    };
+    const botones = opciones
+      ? opciones.map((o) => el('button', {class: o.clase || '', type: 'button', onclick: () => cerrar(o.valor)}, o.texto))
+      : [el('button', {class: 'primario', type: 'button', onclick: () => cerrar(true)}, si)];
+    const bSi = botones[0];
+    const bNo = el('button', {type: 'button', onclick: () => cerrar(false)}, no);
     const fondo = el('div', {class: 'modal-fondo', onclick: (e) => e.target === fondo && cerrar(false)},
       el('div', {class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': titulo},
         el('h2', {}, titulo), el('p', {}, texto),
-        el('div', {class: 'botones'}, bSi, el('button', {type: 'button', onclick: () => cerrar(false)}, no))));
+        el('div', {class: opciones ? 'botones botones-col' : 'botones'}, ...botones, bNo)));
     document.addEventListener('keydown', tecla);
     document.body.append(fondo);
-    bSi.focus();
+    (opciones || seguro ? bNo : bSi).focus(); // en lo destructivo, el foco va a «Volver»
   });
 }
 

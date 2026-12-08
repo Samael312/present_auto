@@ -83,3 +83,15 @@ def ensure_dir(p: Path) -> Path:
 
 def course_path(name: str) -> Path:
     return ROOT / "decks" / f"{name}.course.json"
+
+
+def temario_path(name: str) -> Path:
+    return ROOT / "decks" / f"{name}.temario.json"
+
+
+def revision_path(name: str) -> Path:
+    return ROOT / "decks" / f"{name}.revision.json"
+
+
+def temario_output_dir(name: str) -> Path:
+    return ROOT / "media" / "output" / "Temarios" / name

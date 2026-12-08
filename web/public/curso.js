@@ -1,10 +1,12 @@
 // Un curso: propuesta (pausa), progreso y clases por módulo con sus descargas. Se refresca solo (segundo plano).
-import {FASES_PENDIENTES, agrupar, api, el, escuchar, ir, resumenCurso, textoDeFase} from './comun.js';
+import {FASES_PENDIENTES, agrupar, api, el, escuchar, ir, presentacionesDe, resumenCurso, textoCambioSync, textoDeFase} from './comun.js';
+import {pedirEliminar} from './eliminar.js';
 import {confirmar, esqueleto, progreso, registro, toast} from './ui.js';
 
 export async function vistaCurso(cont, nombre) {
   let limpiar = [];
   let viva = true;
+  let verCambios = false; // lista "Ver cambios" del temario abierta
   const soltar = () => {
     for (const f of limpiar) f();
     limpiar = [];
@@ -31,6 +33,42 @@ export async function vistaCurso(cont, nombre) {
     return b;
   };
 
+  /** Aviso de que el temario cambió y, si se pidió, la lista de cambios con "Llevar cambios". */
+  async function avisoTemario(t) {
+    if (!t || !t.cambios) {
+      verCambios = false;
+      return [];
+    }
+    const enc = encodeURIComponent(nombre);
+    const banner = el('div', {class: 'aviso sync-aviso'},
+      el('strong', {}, `El temario cambió: ${t.cambios} ${t.cambios === 1 ? 'cambio' : 'cambios'}.`),
+      el('div', {class: 'botones'}, el('button', {type: 'button', onclick: () => {
+        verCambios = !verCambios;
+        pintar();
+      }}, verCambios ? 'Ocultar cambios' : 'Ver cambios')));
+    if (!verCambios) return [banner];
+    let s;
+    try {
+      s = await api(`/api/cursos/${enc}/sync`);
+    } catch (e) {
+      return [banner, el('div', {class: 'aviso error'}, el('span', {}, e.message))];
+    }
+    const lista = el('ul', {class: 'sync-lista'}, s.cambios.map((c) => el('li', {class: c.hecha ? 'sync-hecha' : `sync-${c.tipo}`},
+      el('span', {}, textoCambioSync(c)),
+      c.hecha ? el('span', {class: 'suave'}, 'ya hecha, no se toca') : null,
+      c.nota ? el('span', {class: 'suave'}, c.nota) : null)));
+    const llevar = btn('Llevar cambios', async () => {
+      await api(`/api/cursos/${enc}/sync`, {method: 'POST'});
+      verCambios = false;
+      toast('Curso al día con el temario.', 'ok');
+      await pintar();
+    });
+    return [banner, el('section', {class: 'bloque-seccion sync'},
+      el('h2', {}, 'Cambios del temario'),
+      el('p', {class: 'suave'}, `Vienen del temario «${s.temario.replace(/_/g, ' ')}». Las clases ya hechas no cambian.`),
+      lista, el('div', {class: 'botones'}, llevar))];
+  }
+
   async function pintar() {
     if (!viva) return;
     soltar();
@@ -41,11 +79,17 @@ export async function vistaCurso(cont, nombre) {
       cont.replaceChildren(el('header', {class: 'cabecera'}, el('h1', {}, 'No encuentro ese curso'), el('p', {class: 'suave'}, e.message)));
       return;
     }
+    const sync = await avisoTemario(d.temario);
     if (!viva) return;
     const cargado = Date.now();
     const {estado: e, clases} = d;
     const reg = registro(d.log || [], {abierto: e.fase === 'error'});
-    const partes = [el('header', {class: 'cabecera'}, el('h1', {}, d.titulo || nombre.replace(/_/g, ' ')), el('p', {class: 'suave'}, `Curso con ${clases.length || 'sus'} clases`))];
+    const tituloCurso = d.titulo || nombre.replace(/_/g, ' ');
+    const eliminar = el('button', {type: 'button', class: 'peligro', onclick: async () => {
+      if (await pedirEliminar({tipo: 'curso', nombre, titulo: tituloCurso, clases: presentacionesDe(clases)})) ir('#/mis');
+    }}, 'Eliminar curso');
+    const partes = [el('header', {class: 'cabecera cabecera-fila'}, el('div', {}, el('h1', {}, tituloCurso), el('p', {class: 'suave'}, `Curso con ${clases.length || 'sus'} clases`,
+      d.temario ? [' · Temario: ', el('a', {href: `#/temario/${d.temario.nombre}`}, d.temario.nombre.replace(/_/g, ' '))] : null)), eliminar), ...sync];
     let prog = null;
 
     if (e.fase === 'estructurando') {

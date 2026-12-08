@@ -8,6 +8,7 @@ const jobs = require('./jobs');
 const est = require('./estado');
 const requisitos = require('./requisitos');
 const {crearFlujo} = require('./flujo');
+const {crearPapelera} = require('./papelera');
 const {crearRutas} = require('./rutas');
 const {crearFondo, avisarWindows} = require('./fondo');
 
@@ -40,7 +41,7 @@ if (require.main === module) {
     return cache.lista;
   };
   const faltantes = async (ids) => (await revisarRequisitos()).filter((r) => !r.ok && ids.includes(r.id));
-  const flujo = crearFlujo({root: ROOT, gestor, faltantes});
+  const flujo = crearFlujo({root: ROOT, gestor, faltantes, papelera: crearPapelera()});
   const abrirCarpeta = (dir) => execFile('explorer.exe', [dir], {windowsHide: false}, () => {});
 
   const cambiados = alArrancar(ROOT);

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Unidad_20_Estados_y_Situaciones_Pasadas",
-  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado.course.json", "kind": "course"},
   "mode": "retocar",
   "template": null,
   "meta": {"topic": "Estados y Situaciones Pasadas", "class": 20, "module": "Unidad 20", "level": "A1", "teacher": "Maria Farias"},

@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "paletas": [
+    {
+      "id": "original",
+      "nombre": "Original",
+      "principal": "#E91E8C",
+      "oscuro": "#C0166F",
+      "claro": "#F06DB3",
+      "tinte50": "#FDF2F8",
+      "tinte100": "#FCE7F3",
+      "fondo": [
+        "#FFF5FA",
+        "#FDF2F8",
+        "#F5F3FF"
+      ],
+      "acentos": [
+        "#E91E8C",
+        "#9333EA",
+        "#3B82F6",
+        "#22C55E",
+        "#F59E0B"
+      ],
+      "rosa": "#FB7185",
+      "word": {
+        "banda": "1B365D",
+        "titulo": "D4E3EB",
+        "zebra": "F0F4F8",
+        "borde": "CBD5E0"
+      }
+    },
+    {
+      "id": "oceano",
+      "nombre": "Océano",
+      "principal": "#1E6FA8",
+      "oscuro": "#17537E",
+      "claro": "#629AC2",
+      "tinte50": "#EDF3F8",
+      "tinte100": "#D2E2EE",
+      "fondo": [
+        "#F4F8FB",
+        "#EDF3F8",
+        "#F1F7F8"
+      ],
+      "acentos": [
+        "#1E6FA8",
+        "#C2410C",
+        "#0E7490",
+        "#15803D",
+        "#B45309"
+      ]
+    },
+    {
+      "id": "bosque",
+      "nombre": "Bosque",
+      "principal": "#2E7D4F",
+      "oscuro": "#235E3B",
+      "claro": "#6DA484",
+      "tinte50": "#EEF5F1",
+      "tinte100": "#D5E5DC",
+      "fondo": [
+        "#F5F9F6",
+        "#EEF5F1",
+        "#F1F4FD"
+      ],
+      "acentos": [
+        "#2E7D4F",
+        "#B91C1C",
+        "#1D4ED8",
+        "#7C3AED",
+        "#A16207"
+      ]
+    },
+    {
+      "id": "ciruela",
+      "nombre": "Ciruela",
+      "principal": "#7B3F8C",
+      "oscuro": "#5C2F69",
+      "claro": "#A379AF",
+      "tinte50": "#F4F0F6",
+      "tinte100": "#E5D9E8",
+      "fondo": [
+        "#F8F5F9",
+        "#F4F0F6",
+        "#F0F6F9"
+      ],
+      "acentos": [
+        "#7B3F8C",
+        "#BE123C",
+        "#0369A1",
+        "#047857",
+        "#B45309"
+      ]
+    },
+    {
+      "id": "terracota",
+      "nombre": "Terracota",
+      "principal": "#B5502F",
+      "oscuro": "#883C23",
+      "claro": "#CB856D",
+      "tinte50": "#F9F1EE",
+      "tinte100": "#F0DCD5",
+      "fondo": [
+        "#FBF6F5",
+        "#F9F1EE",
+        "#F1F7F6"
+      ],
+      "acentos": [
+        "#B5502F",
+        "#9F1239",
+        "#0F766E",
+        "#6D28D9",
+        "#A16207"
+      ]
+    },
+    {
+      "id": "pizarra",
+      "nombre": "Pizarra",
+      "principal": "#475569",
+      "oscuro": "#35404F",
+      "claro": "#7E8896",
+      "tinte50": "#F0F1F3",
+      "tinte100": "#DADDE1",
+      "fondo": [
+        "#F6F7F8",
+        "#F0F1F3",
+        "#F2F6FE"
+      ],
+      "acentos": [
+        "#475569",
+        "#BE185D",
+        "#2563EB",
+        "#15803D",
+        "#B45309"
+      ]
+    },
+    {
+      "id": "mostaza",
+      "nombre": "Mostaza",
+      "principal": "#8A6608",
+      "oscuro": "#684D06",
+      "claro": "#AD9452",
+      "tinte50": "#F6F3EB",
+      "tinte100": "#E8E0CE",
+      "fondo": [
+        "#F9F7F3",
+        "#F6F3EB",
+        "#F1F7F8"
+      ],
+      "acentos": [
+        "#8A6608",
+        "#B91C1C",
+        "#0E7490",
+        "#4D7C0F",
+        "#7C3AED"
+      ]
+    },
+    {
+      "id": "turquesa",
+      "nombre": "Turquesa",
+      "principal": "#0F766E",
+      "oscuro": "#0B5953",
+      "claro": "#579F9A",
+      "tinte50": "#ECF4F3",
+      "tinte100": "#CFE4E2",
+      "fondo": [
+        "#F3F8F8",
+        "#ECF4F3",
+        "#F1F4FD"
+      ],
+      "acentos": [
+        "#0F766E",
+        "#C2410C",
+        "#1D4ED8",
+        "#7E22CE",
+        "#A16207"
+      ]
+    }
+  ]
+}

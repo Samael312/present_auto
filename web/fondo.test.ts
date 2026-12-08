@@ -68,6 +68,43 @@ describe('fondo', () => {
     expect(avisos.at(-1)?.texto).toMatch(/descargar/i);
   });
 
+  it('avisa cuando acaba un trabajo de temario (generar, exportar, error), no al arrancar ni al cancelar', async () => {
+    est.guardarEstado(root, 'Viejo', {tipo: 'temario', fase: 'error', error: 'x'});
+    est.guardarEstado(root, 'T', {tipo: 'temario', fase: 'generando', trabajo: 'j1', entrada: {nivel: 'A2'}, ultimaAccion: {accion: 'generar', datos: {}}});
+    const f = crearFondo({root, flujo: flujoFalso(), avisar: (a: never) => avisos.push(a), base: 'http://localhost:3001/'});
+    await f.tick();
+    expect(avisos).toEqual([]);
+    put('decks/T.temario.json', JSON.stringify({title: 'PROGRAMA A2'}));
+    est.guardarEstado(root, 'T', {fase: 'listo', trabajo: null});
+    await f.tick();
+    expect(avisos).toHaveLength(1);
+    expect(avisos[0]).toMatchObject({titulo: 'PROGRAMA A2', url: 'http://localhost:3001/#/temario/T'});
+    expect(avisos[0].texto).toMatch(/temario/i);
+    await f.tick();
+    expect(avisos).toHaveLength(1);
+    // exportar: la fase sigue en listo, solo cambia el trabajo
+    est.guardarEstado(root, 'T', {trabajo: 'j2', ultimaAccion: {accion: 'exportar', datos: {}}});
+    await f.tick();
+    expect(avisos).toHaveLength(1);
+    est.guardarEstado(root, 'T', {trabajo: null});
+    await f.tick();
+    expect(avisos).toHaveLength(2);
+    expect(avisos[1].texto).toMatch(/descargar/i);
+    // revisar que falla
+    est.guardarEstado(root, 'T', {fase: 'revisando', trabajo: 'j3', ultimaAccion: {accion: 'revisar', datos: {}}});
+    await f.tick();
+    est.guardarEstado(root, 'T', {fase: 'error', trabajo: null, error: 'mal'});
+    await f.tick();
+    expect(avisos).toHaveLength(3);
+    expect(avisos[2].texto).toMatch(/falló/);
+    // cancelado: sin aviso
+    est.guardarEstado(root, 'T', {fase: 'cambiando', trabajo: 'j4', ultimaAccion: {accion: 'cambio', datos: {}}});
+    await f.tick();
+    est.guardarEstado(root, 'T', {fase: 'listo', trabajo: null, mensaje: 'Cancelado.'});
+    await f.tick();
+    expect(avisos).toHaveLength(3);
+  });
+
   it('pendientes: lo que espera a la profe', () => {
     est.guardarEstado(root, 'A', {tipo: 'tema', fase: 'estructura'});
     est.guardarEstado(root, 'B', {tipo: 'tema', fase: 'listo'});

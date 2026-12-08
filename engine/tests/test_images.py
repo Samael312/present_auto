@@ -255,3 +255,19 @@ def test_resolve_deck_images_parallel_and_progress(cfg, tmp_path):
     assert 2 <= fake.peak <= 4
     assert sorted(fake.calls) == [f"p{i}" for i in range(6)]  # p0 repetido: una sola generación
     assert seen[-1] == (6, 6) and [i for i, _ in seen] == list(range(1, 7))
+
+
+def test_cache_keys_openai_y_openverse(cfg):
+    ks = images.cache_keys({"prompt": "a cat"}, cfg)
+    assert images._key("openai", cfg.images.model, cfg.images.style, "a cat") in ks
+    assert images._key("openverse", "", "", "a cat") in ks
+
+
+def test_cache_keys_search_y_file(cfg):
+    assert images.cache_keys({"search": "dog"}, cfg) == {images._key("openverse", "", "", "dog")}
+    assert images.cache_keys({"file": "x.png"}, cfg) == set()
+
+
+def test_image_specs_recorre_slides_e_items():
+    deck = {"slides": [{"image": {"prompt": "a"}, "items": [{"image": {"search": "b"}}, "texto"]}, {}]}
+    assert images.image_specs(deck) == [{"prompt": "a"}, {"search": "b"}]

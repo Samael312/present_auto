@@ -34,8 +34,8 @@ export async function vistaPendientes(cont) {
       el('ul', {class: 'pendientes'}, lista.map((d) => el('li', {class: `pendiente fase-borde-${d.fase}`},
         el('div', {class: 'pendiente-texto'},
           el('strong', {}, d.titulo),
-          el('span', {class: 'suave'}, [d.curso ? `${d.curso.replace(/_/g, ' ')} · clase ${d.clase}` : null, textoDeFase(d.fase)].filter(Boolean).join(' — '))),
-        el('a', {class: 'boton primario', href: `#/deck/${d.nombre}`}, QUE_HACER[d.fase] || 'Abrir')))),
+          el('span', {class: 'suave'}, d.tipo === 'temario' ? 'Claude terminó con este temario: ábrelo para verlo' : [d.curso ? `${d.curso.replace(/_/g, ' ')} · clase ${d.clase}` : null, textoDeFase(d.fase)].filter(Boolean).join(' — '))),
+        el('a', {class: 'boton primario', href: d.tipo === 'temario' ? `#/temario/${d.nombre}` : `#/deck/${d.nombre}`}, d.tipo === 'temario' ? 'Abrir' : QUE_HACER[d.fase] || 'Abrir')))),
     );
   }
 

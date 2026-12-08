@@ -20,6 +20,11 @@ describe('allowed', () => {
     expect(allowed(req('POST', {...h, 'content-type': 'application/octet-stream'}), true, cfg)).toBe(true);
     expect(allowed(req('POST', {...h, 'content-type': 'application/json'}), true, cfg)).toBe(false);
   });
+  it('DELETE: exige JSON como POST', () => {
+    const h = {host: 'localhost:3001'};
+    expect(allowed(req('DELETE', {...h, 'content-type': 'application/json'}), false, cfg)).toBe(true);
+    expect(allowed(req('DELETE', h), false, cfg)).toBe(false);
+  });
 });
 
 describe('readJson', () => {

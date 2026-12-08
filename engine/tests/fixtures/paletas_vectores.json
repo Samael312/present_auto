@@ -1,0 +1,291 @@
+[
+  {
+    "paleta": "original",
+    "principal": null,
+    "esperado": {
+      "principal": "#E91E8C",
+      "oscuro": "#C0166F",
+      "claro": "#F06DB3",
+      "tinte50": "#FDF2F8",
+      "tinte100": "#FCE7F3",
+      "colores_word": {
+        "banda": "1B365D",
+        "titulo": "D4E3EB",
+        "zebra": "F0F4F8",
+        "borde": "CBD5E0"
+      }
+    }
+  },
+  {
+    "paleta": "oceano",
+    "principal": null,
+    "esperado": {
+      "principal": "#1E6FA8",
+      "oscuro": "#17537E",
+      "claro": "#629AC2",
+      "tinte50": "#EDF3F8",
+      "tinte100": "#D2E2EE",
+      "colores_word": {
+        "banda": "17537E",
+        "titulo": "D2E2EE",
+        "zebra": "EDF3F8",
+        "borde": "D2E2EE"
+      }
+    }
+  },
+  {
+    "paleta": "mostaza",
+    "principal": null,
+    "esperado": {
+      "principal": "#8A6608",
+      "oscuro": "#684D06",
+      "claro": "#AD9452",
+      "tinte50": "#F6F3EB",
+      "tinte100": "#E8E0CE",
+      "colores_word": {
+        "banda": "684D06",
+        "titulo": "E8E0CE",
+        "zebra": "F6F3EB",
+        "borde": "E8E0CE"
+      }
+    }
+  },
+  {
+    "paleta": "oceano",
+    "principal": "#c0392b",
+    "esperado": {
+      "principal": "#C0392B",
+      "oscuro": "#902B20",
+      "claro": "#D3746B",
+      "tinte50": "#FAEFEE",
+      "tinte100": "#F2D7D5",
+      "colores_word": {
+        "banda": "902B20",
+        "titulo": "F2D7D5",
+        "zebra": "FAEFEE",
+        "borde": "F2D7D5"
+      }
+    }
+  },
+  {
+    "paleta": "bosque",
+    "principal": "#FFD54F",
+    "esperado": {
+      "principal": "#806B28",
+      "oscuro": "#60501E",
+      "claro": "#A69769",
+      "tinte50": "#F5F3EE",
+      "tinte100": "#E6E1D4",
+      "colores_word": {
+        "banda": "60501E",
+        "titulo": "E6E1D4",
+        "zebra": "F5F3EE",
+        "borde": "E6E1D4"
+      }
+    }
+  },
+  {
+    "paleta": "ciruela",
+    "principal": "#87CEEB",
+    "esperado": {
+      "principal": "#517C8D",
+      "oscuro": "#3D5D6A",
+      "claro": "#85A3AF",
+      "tinte50": "#F1F5F6",
+      "tinte100": "#DCE5E8",
+      "colores_word": {
+        "banda": "3D5D6A",
+        "titulo": "DCE5E8",
+        "zebra": "F1F5F6",
+        "borde": "DCE5E8"
+      }
+    }
+  },
+  {
+    "paleta": "pizarra",
+    "principal": "#000000",
+    "esperado": {
+      "principal": "#000000",
+      "oscuro": "#000000",
+      "claro": "#4D4D4D",
+      "tinte50": "#EBEBEB",
+      "tinte100": "#CCCCCC",
+      "colores_word": {
+        "banda": "000000",
+        "titulo": "CCCCCC",
+        "zebra": "EBEBEB",
+        "borde": "CCCCCC"
+      }
+    }
+  },
+  {
+    "paleta": "turquesa",
+    "principal": "#FFFFFF",
+    "esperado": {
+      "principal": "#737373",
+      "oscuro": "#565656",
+      "claro": "#9D9D9D",
+      "tinte50": "#F4F4F4",
+      "tinte100": "#E3E3E3",
+      "colores_word": {
+        "banda": "565656",
+        "titulo": "E3E3E3",
+        "zebra": "F4F4F4",
+        "borde": "E3E3E3"
+      }
+    }
+  },
+  {
+    "paleta": "original",
+    "principal": "#E91E8C",
+    "esperado": {
+      "principal": "#E91E8C",
+      "oscuro": "#C0166F",
+      "claro": "#F06DB3",
+      "tinte50": "#FDF2F8",
+      "tinte100": "#FCE7F3",
+      "colores_word": {
+        "banda": "1B365D",
+        "titulo": "D4E3EB",
+        "zebra": "F0F4F8",
+        "borde": "CBD5E0"
+      }
+    }
+  },
+  {
+    "paleta": "terracota",
+    "principal": "#808080",
+    "esperado": {
+      "principal": "#737373",
+      "oscuro": "#565656",
+      "claro": "#9D9D9D",
+      "tinte50": "#F4F4F4",
+      "tinte100": "#E3E3E3",
+      "colores_word": {
+        "banda": "565656",
+        "titulo": "E3E3E3",
+        "zebra": "F4F4F4",
+        "borde": "E3E3E3"
+      }
+    }
+  },
+  {
+    "paleta": "bosque",
+    "principal": "#0A0A0A",
+    "esperado": {
+      "principal": "#0A0A0A",
+      "oscuro": "#080808",
+      "claro": "#545454",
+      "tinte50": "#EBEBEB",
+      "tinte100": "#CECECE",
+      "colores_word": {
+        "banda": "080808",
+        "titulo": "CECECE",
+        "zebra": "EBEBEB",
+        "borde": "CECECE"
+      }
+    }
+  },
+  {
+    "paleta": "ciruela",
+    "principal": "#060A06",
+    "esperado": {
+      "principal": "#060A06",
+      "oscuro": "#050805",
+      "claro": "#515451",
+      "tinte50": "#EBEBEB",
+      "tinte100": "#CDCECD",
+      "colores_word": {
+        "banda": "050805",
+        "titulo": "CDCECD",
+        "zebra": "EBEBEB",
+        "borde": "CDCECD"
+      }
+    }
+  },
+  {
+    "paleta": "original",
+    "principal": "#e91e8c",
+    "esperado": {
+      "principal": "#E91E8C",
+      "oscuro": "#C0166F",
+      "claro": "#F06DB3",
+      "tinte50": "#FDF2F8",
+      "tinte100": "#FCE7F3",
+      "colores_word": {
+        "banda": "1B365D",
+        "titulo": "D4E3EB",
+        "zebra": "F0F4F8",
+        "borde": "CBD5E0"
+      }
+    }
+  },
+  {
+    "paleta": "oceano",
+    "principal": "#2e7d4f",
+    "esperado": {
+      "principal": "#2E7D4F",
+      "oscuro": "#235E3B",
+      "claro": "#6DA484",
+      "tinte50": "#EEF5F1",
+      "tinte100": "#D5E5DC",
+      "colores_word": {
+        "banda": "235E3B",
+        "titulo": "D5E5DC",
+        "zebra": "EEF5F1",
+        "borde": "D5E5DC"
+      }
+    }
+  },
+  {
+    "paleta": "bosque",
+    "principal": "rojo",
+    "esperado": {
+      "principal": "#2E7D4F",
+      "oscuro": "#235E3B",
+      "claro": "#6DA484",
+      "tinte50": "#EEF5F1",
+      "tinte100": "#D5E5DC",
+      "colores_word": {
+        "banda": "235E3B",
+        "titulo": "D5E5DC",
+        "zebra": "EEF5F1",
+        "borde": "D5E5DC"
+      }
+    }
+  },
+  {
+    "paleta": "pizarra",
+    "principal": "#FFF",
+    "esperado": {
+      "principal": "#475569",
+      "oscuro": "#35404F",
+      "claro": "#7E8896",
+      "tinte50": "#F0F1F3",
+      "tinte100": "#DADDE1",
+      "colores_word": {
+        "banda": "35404F",
+        "titulo": "DADDE1",
+        "zebra": "F0F1F3",
+        "borde": "DADDE1"
+      }
+    }
+  },
+  {
+    "paleta": "original",
+    "principal": "#1E6FA8",
+    "esperado": {
+      "principal": "#1E6FA8",
+      "oscuro": "#17537E",
+      "claro": "#629AC2",
+      "tinte50": "#EDF3F8",
+      "tinte100": "#D2E2EE",
+      "colores_word": {
+        "banda": "17537E",
+        "titulo": "D2E2EE",
+        "zebra": "EDF3F8",
+        "borde": "D2E2EE"
+      }
+    }
+  }
+]

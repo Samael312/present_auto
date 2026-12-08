@@ -1,6 +1,7 @@
 """Cursos: decks/<curso>.course.json (un esquema = varias clases, una presentación por clase)."""
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 
 from engine import paths
@@ -36,6 +37,15 @@ def _int(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 
 
+def _iso(v) -> bool:
+    """Fecha ISO; 'Z' final vale como +00:00."""
+    try:
+        datetime.fromisoformat(v[:-1] + "+00:00" if v.endswith("Z") else v)
+        return True
+    except ValueError:
+        return False
+
+
 def validate_course(course: dict, config: Config, *, root: Path, name: str) -> list[str]:
     errors: list[str] = []
 
@@ -44,7 +54,7 @@ def validate_course(course: dict, config: Config, *, root: Path, name: str) -> l
 
     if not isinstance(course, dict):
         return ["curso: debe ser un objeto JSON"]
-    if course.get("version") != 1:
+    if type(course.get("version")) is not int or course.get("version") != 1:
         err("version", "debe ser 1")
     if course.get("name") != name:
         err("name", f"debe ser '{name}' (nombre del archivo)")
@@ -52,14 +62,24 @@ def validate_course(course: dict, config: Config, *, root: Path, name: str) -> l
     if src is not None:
         if not isinstance(src, dict):
             err("source", "debe ser un objeto o null")
-        else:
-            if src.get("kind") != "outline":
-                err("source.kind", "debe ser 'outline'")
+        elif src.get("kind") == "outline":
             f = src.get("file")
             if not _text(f):
                 err("source.file", "falta la ruta")
             elif not (root / f).is_file():
                 err("source.file", f"no existe '{f}'")
+        elif src.get("kind") == "temario":
+            t = src.get("temario")
+            # solo la forma: si el temario se elimina, el curso queda como hoy
+            if not _text(t) or not re.fullmatch(r"[A-Za-z0-9_-]+", t):
+                err("source.temario", "debe ser el nombre de un temario")
+            if "file" in src:
+                err("source.file", "no se usa con un temario")
+            s = src.get("synced")
+            if not _text(s) or not _iso(s):
+                err("source.synced", "debe ser una fecha ISO")
+        else:
+            err("source.kind", "debe ser 'outline' o 'temario'")
     meta = course.get("meta")
     if not isinstance(meta, dict):
         err("meta", "falta el objeto meta")
@@ -73,12 +93,20 @@ def validate_course(course: dict, config: Config, *, root: Path, name: str) -> l
     if not isinstance(items, list) or not 1 <= len(items) <= MAX_ITEMS:
         err("items", f"debe tener entre 1 y {MAX_ITEMS} clases")
         return errors
-    decks, classes = set(), set()
+    decks, classes, units = set(), set(), set()
     for i, it in enumerate(items):
         p = f"items[{i}]"
         if not isinstance(it, dict):
             err(p, "debe ser un objeto")
             continue
+        u = it.get("unit_id")
+        if u is not None:
+            if not (isinstance(u, str) and re.fullmatch(r"u[0-9]+", u)):
+                err(f"{p}.unit_id", "debe tener la forma u<n> (p. ej. u1)")
+            elif u in units:
+                err(f"{p}.unit_id", "repetido")
+            else:
+                units.add(u)
         c = it.get("class")
         if not ((_int(c) and c >= 1) or _text(c)):
             err(f"{p}.class", "debe ser un número ≥ 1 o un texto")

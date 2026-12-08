@@ -1,5 +1,6 @@
 // Una presentación: pasos, progreso en vivo, pausas (estructura / preview), miniaturas, descargas y registro.
-import {ESTADOS_EN_CURSO, api, botonesDeFase, el, escuchar, etapaDeFase, textoDeFase} from './comun.js';
+import {ESTADOS_EN_CURSO, api, botonesDeFase, el, escuchar, etapaDeFase, ir, textoDeFase} from './comun.js';
+import {pedirEliminar} from './eliminar.js';
 import {confirmar, esqueleto, miniaturas, progreso, registro, toast} from './ui.js';
 
 const ETAPAS = [['estructura', 'Estructura'], ['preview', 'Preview'], ['exportar', 'Exportar'], ['listo', 'Lista']];
@@ -106,6 +107,7 @@ export async function vistaDeck(cont, nombre) {
       cuerpo.push(el('p', {class: `estado estado-${e.fase}`}, e.mensaje && e.fase !== 'interrumpido' ? e.mensaje : textoDeFase(e.fase)));
     }
     if (e.fase === 'error' && e.error) cuerpo.push(el('div', {class: 'aviso error'}, el('strong', {}, 'Qué pasó'), el('span', {class: 'pre'}, e.error)));
+    if (e.fase === 'listo' && e.error) cuerpo.push(el('div', {class: 'aviso error'}, el('strong', {}, 'No pude volver a exportar con los colores nuevos'), el('span', {class: 'pre'}, e.error)));
     if (e.fase === 'necesita_accion' && e.accion) cuerpo.push(el('div', {class: 'aviso'}, el('strong', {}, 'Claude necesita'), el('span', {class: 'pre'}, e.accion)));
     if (e.fase === 'interrumpido') cuerpo.push(el('div', {class: 'aviso'}, el('strong', {}, 'Se cortó a la mitad'), el('span', {}, e.mensaje === 'Cancelado.' ? 'Lo cancelaste. Pulsa Reintentar para volver a empezar ese paso.' : 'Se cerró la web mientras trabajaba. Pulsa Reintentar.')));
 
@@ -122,8 +124,12 @@ export async function vistaDeck(cont, nombre) {
     if (trabajando && e.fase === 'planificando') cuerpo.push(el('section', {class: 'bloque-seccion'}, el('h2', {}, 'Diapositivas'), esqueleto(4)));
     cuerpo.push(reg.nodo);
 
+    const eliminar = (trabajando || e.fase === 'en_cola') ? null
+      : el('button', {type: 'button', class: 'peligro', onclick: async () => {
+        if (await pedirEliminar({tipo: 'deck', nombre, titulo, curso: (e.entrada && e.entrada.curso) || d.curso || null})) ir('#/mis');
+      }}, 'Eliminar');
     cont.replaceChildren(
-      el('header', {class: 'cabecera'}, el('h1', {}, titulo), el('p', {class: 'suave nombre-deck'}, nombre)),
+      el('header', {class: 'cabecera cabecera-fila'}, el('div', {}, el('h1', {}, titulo), el('p', {class: 'suave nombre-deck'}, nombre)), eliminar),
       pasos(e.fase === 'en_cola' && e.cola ? e.cola.desde : e.fase),
       ...cuerpo,
     );

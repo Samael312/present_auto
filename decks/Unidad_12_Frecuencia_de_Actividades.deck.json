@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Unidad_12_Frecuencia_de_Actividades",
-  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado.course.json", "kind": "course"},
   "mode": "retocar",
   "template": null,
   "meta": {"topic": "Frecuencia de Actividades", "class": 12, "module": "Unidad 12", "level": "A1", "teacher": "Maria Farias"},

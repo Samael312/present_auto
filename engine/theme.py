@@ -31,6 +31,20 @@ class Theme:
         accents = [colors[k] for k in ("primary", "purple", "blue", "green", "amber")]
         return cls(colors=colors, accents=accents)
 
+    @classmethod
+    def from_paleta(cls, p: dict) -> "Theme":
+        """Tema de una paleta de assets/paletas.json (ver engine/paletas.py).
+
+        `rose` es el segundo acento, salvo que la paleta traiga `rosa` («original»).
+        """
+        t = cls.platform()
+        t.colors.update(primary=p["principal"], dark=p["oscuro"], light=p["claro"],
+                        pink50=p["tinte50"], pink100=p["tinte100"],
+                        rose=p.get("rosa") or p["acentos"][1])
+        t.bg_gradient = tuple(p["fondo"])
+        t.accents = list(p["acentos"])
+        return t
+
 
 def font_file(family: str, weight: int) -> Path:
     """Archivo TTF de la familia con el peso disponible más cercano.

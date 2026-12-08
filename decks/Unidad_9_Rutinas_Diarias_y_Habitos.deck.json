@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Unidad_9_Rutinas_Diarias_y_Habitos",
-  "source": {"file": "decks/Temario_Ingles_A1_Integrado_2.course.json", "kind": "course"},
+  "source": {"file": "decks/Temario_Ingles_A1_Integrado.course.json", "kind": "course"},
   "mode": "retocar",
   "template": null,
   "meta": {"topic": "Rutinas Diarias y Hábitos", "class": 9, "module": "Unidad 9", "level": "A1"},

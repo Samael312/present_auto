@@ -16,6 +16,8 @@ function readJson(req, max = MAX_BODY) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
+    // si ya sabemos que es demasiado grande, se responde sin cortar la conexión
+    if (Number(req.headers && req.headers['content-length']) > max) return reject(new Error('Petición demasiado grande'));
     req.on('data', (c) => {
       size += c.length;
       if (size > max) {
@@ -40,7 +42,7 @@ function allowed(req, esSubida, {host, port}) {
   if (h !== `localhost:${port}` && h !== `${host}:${port}`) return false;
   const origin = req.headers.origin;
   if (origin && origin !== `http://localhost:${port}` && origin !== `http://${host}:${port}`) return false;
-  if (req.method === 'POST') {
+  if (req.method === 'POST' || req.method === 'PUT' || req.method === 'DELETE') {
     const tipo = String(req.headers['content-type'] || '');
     if (!(esSubida ? tipo.startsWith('application/octet-stream') : tipo.startsWith('application/json'))) return false;
   }

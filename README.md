@@ -76,5 +76,6 @@ Siempre hay pausa de estructura (antes del plan) y pausa de preview (antes de ex
 | `export N` | build + `.pdf` junto al `.pptx` |
 | `validate-course C` | valida `decks/C.course.json` |
 | `course C` | estado de cada clase del curso y la siguiente |
+| `limpiar [--si]` | lista lo que sobra; con `--si` lo manda a la papelera |
 
 Tests: `.venv\Scripts\python -m pytest engine/tests -q`.
